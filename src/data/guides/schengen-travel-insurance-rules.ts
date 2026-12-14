@@ -2,7 +2,7 @@ import type { Guide } from "./types";
 
 export const schengenTravelInsuranceRules: Guide = {
   slug: "schengen-travel-insurance-rules",
-  title: "Schengen travel insurance: the €30,000 rule explained",
+  title: "Schengen visa travel insurance from India: the €30,000 rule",
   headline: "Schengen insurance, explained",
   eyebrow: "Visa and insurance",
   description:

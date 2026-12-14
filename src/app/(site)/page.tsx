@@ -10,6 +10,7 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CorporateAndLeisureBanners } from "@/components/sections/CorporateAndLeisureBanners";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { PopularTrips } from "@/components/sections/PopularTrips";
 import { DestinationGallerySection } from "@/components/sections/DestinationGallery";
 import { CTABand } from "@/components/sections/CTABand";
 import { Container, Section } from "@/components/ui/Layout";
@@ -19,7 +20,7 @@ import { Icon } from "@/components/ui/Icon";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Europe & Asia Tour Packages from Mumbai | Travel Magazine Tours",
+  title: "Europe & Asia Tour Packages from Mumbai | Travel Magazine (Travzine)",
   description:
     "A travel house designing Premium Luxury circuits across Europe and Easy & Affordable journeys across Asia and the Gulf, with one consultant from visa to ticket.",
   path: "/",
@@ -105,6 +106,7 @@ export default function HomePage() {
       <ServicesSection />
       <CorporateAndLeisureBanners />
       <Testimonials />
+      <PopularTrips />
       <FAQSection />
       <DestinationGallerySection />
       <CTABand />

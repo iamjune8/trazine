@@ -4,6 +4,9 @@ import { vietnam } from "./vietnam";
 import { dubai } from "./dubai";
 import { thailand } from "./thailand";
 import { singapore } from "./singapore";
+import { kenya } from "./kenya";
+import { kazakhstan } from "./kazakhstan";
+import { saudiArabia } from "./saudiArabia";
 
 export type { DestinationSeo, SeoSection, SeoItem, SeoLink } from "./types";
 
@@ -13,6 +16,9 @@ const seoBySlug: Readonly<Record<string, DestinationSeo>> = {
   dubai,
   thailand,
   singapore,
+  kenya,
+  kazakhstan,
+  "saudi-arabia": saudiArabia,
 };
 
 export function getDestinationSeo(slug: string): DestinationSeo | undefined {
