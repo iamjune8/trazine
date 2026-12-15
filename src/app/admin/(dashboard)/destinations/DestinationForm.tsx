@@ -20,6 +20,8 @@ import {
   type SuggestedItineraryDayInput,
   type FaqInput,
 } from "@/lib/admin/textBlocks";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
+import type { AdminFormAction } from "@/lib/admin/formState";
 
 const TIERS = ["premium", "easy"] as const;
 
@@ -83,7 +85,7 @@ export function DestinationForm({
   submitLabel,
   lockSlug = false,
 }: {
-  action: (formData: FormData) => void;
+  action: AdminFormAction;
   defaultValues?: DestinationValues;
   submitLabel: string;
   lockSlug?: boolean;
@@ -94,7 +96,7 @@ export function DestinationForm({
         <FormSectionNav sections={SECTIONS} />
       </div>
 
-      <form action={action} className="space-y-6 lg:col-span-9">
+      <AdminActionForm action={action} className="space-y-6 lg:col-span-9">
         <SectionCard id="basics" icon="grid" title="The basics" accent="violet">
           <AdminTextField
             label="Slug"
@@ -405,7 +407,7 @@ export function DestinationForm({
             </AdminButton>
           </div>
         </div>
-      </form>
+      </AdminActionForm>
     </div>
   );
 }

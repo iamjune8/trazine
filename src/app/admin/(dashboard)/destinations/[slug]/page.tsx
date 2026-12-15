@@ -5,6 +5,7 @@ import { AdminDeleteButton } from "@/components/admin/ui/AdminDeleteButton";
 import { Icon } from "@/components/ui/Icon";
 import { DestinationForm } from "../DestinationForm";
 import { updateDestination, deleteDestination } from "../actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -38,9 +39,9 @@ export default async function EditDestinationPage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-admin-text sm:text-3xl">
           Edit {destination.name}
         </h1>
-        <form action={boundDelete}>
+        <AdminActionForm action={boundDelete}>
           <AdminDeleteButton confirmText={`Delete ${destination.name}? This can't be undone.`} />
-        </form>
+        </AdminActionForm>
       </div>
 
       <DestinationForm

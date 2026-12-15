@@ -10,6 +10,8 @@ import { CABINS } from "@/lib/flights/types";
 import { allAirports } from "@/data/searchOptions";
 import type { Database } from "@/lib/supabase/types";
 import { ARRIVAL_DAYS, STOP_OPTIONS } from "./fareLabels";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
+import type { AdminFormAction } from "@/lib/admin/formState";
 
 type FareRow = Database["public"]["Tables"]["flight_fares"]["Row"];
 
@@ -25,7 +27,7 @@ export function FlightFareForm({
   submitLabel,
   defaultValues,
 }: {
-  action: (formData: FormData) => Promise<void>;
+  action: AdminFormAction;
   submitLabel: string;
   defaultValues?: FareRow;
 }) {
@@ -34,7 +36,7 @@ export function FlightFareForm({
   const durationMins = d ? d.duration_minutes % 60 : undefined;
 
   return (
-    <form action={action} className="mt-8 space-y-6">
+    <AdminActionForm action={action} className="mt-8 space-y-6">
       <datalist id={AIRPORT_LIST_ID}>
         {allAirports.map((airport) => (
           <option key={airport.code} value={airport.code}>
@@ -113,6 +115,6 @@ export function FlightFareForm({
           </AdminButton>
         </div>
       </div>
-    </form>
+    </AdminActionForm>
   );
 }

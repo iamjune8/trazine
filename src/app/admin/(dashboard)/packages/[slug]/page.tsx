@@ -17,6 +17,7 @@ import {
   copyPriceToAllDepartures,
 } from "../actions";
 import { getDestinations } from "@/lib/content/destinations";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -65,9 +66,9 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
 
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-2xl font-semibold text-admin-text sm:text-3xl">Edit {pkg.name}</h1>
-        <form action={boundDelete}>
+        <AdminActionForm action={boundDelete}>
           <AdminDeleteButton confirmText={`Delete ${pkg.name}? This can't be undone.`} />
-        </form>
+        </AdminActionForm>
       </div>
 
       {saved ? (
@@ -95,7 +96,7 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
         {/* Bulk price — one price, copied onto every date at once, instead
             of opening and saving each row by hand. */}
         {departures && departures.length > 1 ? (
-          <form
+          <AdminActionForm
             action={boundCopyPrice}
             className="mt-6 flex flex-wrap items-end gap-3 rounded-xl border border-admin-border-soft bg-white/[0.02] p-4"
           >
@@ -111,7 +112,7 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
             <AdminButton type="submit" size="md" variant="outline" icon="sparkle">
               Apply to all {departures.length} dates
             </AdminButton>
-          </form>
+          </AdminActionForm>
         ) : null}
 
         {!departures || departures.length === 0 ? (
@@ -152,7 +153,7 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
                     </summary>
 
                     <div className="border-t border-admin-border-soft px-4 py-4">
-                      <form action={boundUpdateDeparture} className="flex flex-wrap items-end gap-4">
+                      <AdminActionForm action={boundUpdateDeparture} className="flex flex-wrap items-end gap-4">
                         <AdminTextField
                           label="Seats left"
                           name="seats_left"
@@ -177,12 +178,12 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
                         <AdminButton type="submit" size="md" variant="outline">
                           Save
                         </AdminButton>
-                      </form>
-                      <form action={boundDeleteDeparture} className="mt-3">
+                      </AdminActionForm>
+                      <AdminActionForm action={boundDeleteDeparture} className="mt-3">
                         <AdminDeleteButton confirmText="Remove this departure date?">
                           Remove date
                         </AdminDeleteButton>
-                      </form>
+                      </AdminActionForm>
                     </div>
                   </details>
                 </li>
@@ -191,7 +192,7 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
           </ul>
         )}
 
-        <form
+        <AdminActionForm
           action={boundAddDeparture}
           className="mt-6 flex flex-wrap items-end gap-4 border-t border-admin-border-soft pt-6"
         >
@@ -216,7 +217,7 @@ export default async function EditPackagePage({ params, searchParams }: Props) {
           <AdminButton type="submit" size="md" icon="plus" withArrow>
             Add date
           </AdminButton>
-        </form>
+        </AdminActionForm>
       </Card>
 
       <PackageForm

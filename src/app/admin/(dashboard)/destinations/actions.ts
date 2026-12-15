@@ -13,6 +13,7 @@ import {
   parseSuggestedItinerary,
   parseFaqs,
 } from "@/lib/admin/textBlocks";
+import { fail, runAdminAction, type AdminFormState } from "@/lib/admin/formState";
 
 /**
  * Skip on-demand revalidation entirely on Hostinger's shared hosting.
@@ -39,18 +40,18 @@ function readFields(formData: FormData) {
   const cardImage = String(formData.get("card_image") ?? "").trim();
 
   if (!slug || !name || !region || !tagline || !intro || !heroImage) {
-    throw new Error("Slug, name, region, tagline, intro and hero image are all required.");
+    fail("Slug, name, region, tagline, intro and hero image are all required.");
   }
   if (!/^[a-z0-9-]+$/.test(slug)) {
-    throw new Error("Slug must be lowercase letters, numbers and hyphens only.");
+    fail("Slug must be lowercase letters, numbers and hyphens only.");
   }
   if (tier !== "premium" && tier !== "easy") {
-    throw new Error("Tier must be premium or easy.");
+    fail("Tier must be premium or easy.");
   }
 
   const monthlyClimate = parseMonthlyClimate(String(formData.get("monthly_climate") ?? ""));
   if (monthlyClimate.length !== 12) {
-    throw new Error(
+    fail(
       `Monthly weather needs all 12 months filled in — got ${monthlyClimate.length}. ` +
         "The detail page reads these by calendar position, so a gap would shift every month after it.",
     );
@@ -107,74 +108,80 @@ function readFields(formData: FormData) {
   };
 }
 
-export async function createDestination(formData: FormData) {
-  const fields = readFields(formData);
-  const supabase = await createClient();
-  const { error } = await supabase.from("destinations").insert(fields);
+export async function createDestination(_state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const fields = readFields(formData);
+    const supabase = await createClient();
+    const { error } = await supabase.from("destinations").insert(fields);
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateDestinations(fields.slug);
-  redirect("/admin/destinations");
+    revalidateDestinations(fields.slug);
+    redirect("/admin/destinations");
+  });
 }
 
-export async function updateDestination(slug: string, formData: FormData) {
-  const fields = readFields(formData);
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("destinations")
-    // Slug is locked on the edit form (see DestinationForm's lockSlug) and
-    // deliberately excluded here — it's baked into URLs across the site
-    // (nav, footer, sitemap), so renaming it would silently 404 every
-    // existing link. The `.eq("slug", slug)` below always targets the
-    // original, regardless of what the (read-only) field submitted.
-    .update({
-      name: fields.name,
-      tier: fields.tier,
-      region: fields.region,
-      tagline: fields.tagline,
-      intro: fields.intro,
-      hero_image: fields.hero_image,
-      card_image: fields.card_image,
-      body: fields.body,
-      gallery: fields.gallery,
-      departure_code: fields.departure_code,
-      route_city: fields.route_city,
-      ideal_for: fields.ideal_for,
-      places: fields.places,
-      experiences: fields.experiences,
-      facts: fields.facts,
-      seasons: fields.seasons,
-      monthly_climate: fields.monthly_climate,
-      featured: fields.featured,
-      display_order: fields.display_order,
-      currency: fields.currency,
-      language: fields.language,
-      things_to_do: fields.things_to_do,
-      food_and_dining: fields.food_and_dining,
-      shopping: fields.shopping,
-      family_friendly: fields.family_friendly,
-      honeymoon_suitable: fields.honeymoon_suitable,
-      adventure_activities: fields.adventure_activities,
-      suggested_itinerary: fields.suggested_itinerary,
-      travel_tips: fields.travel_tips,
-      faqs: fields.faqs,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("slug", slug);
+export async function updateDestination(slug: string, _state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const fields = readFields(formData);
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("destinations")
+      // Slug is locked on the edit form (see DestinationForm's lockSlug) and
+      // deliberately excluded here — it's baked into URLs across the site
+      // (nav, footer, sitemap), so renaming it would silently 404 every
+      // existing link. The `.eq("slug", slug)` below always targets the
+      // original, regardless of what the (read-only) field submitted.
+      .update({
+        name: fields.name,
+        tier: fields.tier,
+        region: fields.region,
+        tagline: fields.tagline,
+        intro: fields.intro,
+        hero_image: fields.hero_image,
+        card_image: fields.card_image,
+        body: fields.body,
+        gallery: fields.gallery,
+        departure_code: fields.departure_code,
+        route_city: fields.route_city,
+        ideal_for: fields.ideal_for,
+        places: fields.places,
+        experiences: fields.experiences,
+        facts: fields.facts,
+        seasons: fields.seasons,
+        monthly_climate: fields.monthly_climate,
+        featured: fields.featured,
+        display_order: fields.display_order,
+        currency: fields.currency,
+        language: fields.language,
+        things_to_do: fields.things_to_do,
+        food_and_dining: fields.food_and_dining,
+        shopping: fields.shopping,
+        family_friendly: fields.family_friendly,
+        honeymoon_suitable: fields.honeymoon_suitable,
+        adventure_activities: fields.adventure_activities,
+        suggested_itinerary: fields.suggested_itinerary,
+        travel_tips: fields.travel_tips,
+        faqs: fields.faqs,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("slug", slug);
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateDestinations(slug);
-  redirect("/admin/destinations");
+    revalidateDestinations(slug);
+    redirect("/admin/destinations");
+  });
 }
 
-export async function deleteDestination(slug: string) {
-  const supabase = await createClient();
-  const { error } = await supabase.from("destinations").delete().eq("slug", slug);
+export async function deleteDestination(slug: string): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const supabase = await createClient();
+    const { error } = await supabase.from("destinations").delete().eq("slug", slug);
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateDestinations(slug);
-  redirect("/admin/destinations");
+    revalidateDestinations(slug);
+    redirect("/admin/destinations");
+  });
 }

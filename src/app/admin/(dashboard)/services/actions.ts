@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { parseLines } from "@/lib/admin/textLines";
+import { fail, runAdminAction, type AdminFormState } from "@/lib/admin/formState";
 
 function revalidateServices() {
   revalidatePath("/admin/services");
@@ -22,10 +23,10 @@ function readFields(formData: FormData) {
   const displayOrder = Number(formData.get("display_order") ?? 0);
 
   if (!slug || !title || !summary || !detail || !icon) {
-    throw new Error("Slug, title, summary, detail and icon are all required.");
+    fail("Slug, title, summary, detail and icon are all required.");
   }
   if (!/^[a-z0-9-]+$/.test(slug)) {
-    throw new Error("Slug must be lowercase letters, numbers and hyphens only.");
+    fail("Slug must be lowercase letters, numbers and hyphens only.");
   }
 
   return {
@@ -40,36 +41,42 @@ function readFields(formData: FormData) {
   };
 }
 
-export async function createService(formData: FormData) {
-  const supabase = await createClient();
-  const { error } = await supabase.from("services").insert(readFields(formData));
+export async function createService(_state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const supabase = await createClient();
+    const { error } = await supabase.from("services").insert(readFields(formData));
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateServices();
-  redirect("/admin/services");
+    revalidateServices();
+    redirect("/admin/services");
+  });
 }
 
-export async function updateService(slug: string, formData: FormData) {
-  const fields = readFields(formData);
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("services")
-    .update({ ...fields, updated_at: new Date().toISOString() })
-    .eq("slug", slug);
+export async function updateService(slug: string, _state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const fields = readFields(formData);
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("services")
+      .update({ ...fields, updated_at: new Date().toISOString() })
+      .eq("slug", slug);
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateServices();
-  redirect("/admin/services");
+    revalidateServices();
+    redirect("/admin/services");
+  });
 }
 
-export async function deleteService(slug: string) {
-  const supabase = await createClient();
-  const { error } = await supabase.from("services").delete().eq("slug", slug);
+export async function deleteService(slug: string): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const supabase = await createClient();
+    const { error } = await supabase.from("services").delete().eq("slug", slug);
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateServices();
-  redirect("/admin/services");
+    revalidateServices();
+    redirect("/admin/services");
+  });
 }

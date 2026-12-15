@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { formatInr } from "@/lib/flights/format";
 import { formatLongDate, todayIndiaISO } from "@/lib/flights/dates";
 import { updateFlightSeats } from "./actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -115,7 +116,7 @@ export default async function FlightFaresAdminPage({ searchParams }: Props) {
                     <Badge tone={status.tone}>{status.label}</Badge>
                   </Link>
                   <span className="text-sm font-medium text-admin-text">{formatInr(fare.fare_inr)}</span>
-                  <form action={boundSeats} className="flex items-center gap-2">
+                  <AdminActionForm action={boundSeats} className="flex flex-wrap items-center gap-2">
                     <label className="text-xs text-admin-text-3" htmlFor={`seats-${fare.id}`}>
                       Seats
                     </label>
@@ -131,7 +132,7 @@ export default async function FlightFaresAdminPage({ searchParams }: Props) {
                     <AdminButton type="submit" size="sm" variant="outline">
                       Update
                     </AdminButton>
-                  </form>
+                  </AdminActionForm>
                 </li>
               );
             })}

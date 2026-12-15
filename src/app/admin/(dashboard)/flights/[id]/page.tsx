@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { FlightFareForm } from "../FlightFareForm";
 import { updateFlightFare, deleteFlightFare, copyFlightFareToDate } from "../actions";
 import { flightSearchHref } from "@/lib/flights/params";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -52,9 +53,9 @@ export default async function EditFlightFarePage({ params, searchParams }: Props
             View on website
             <Icon name="arrow-up-right" size={14} />
           </a>
-          <form action={deleteFlightFare.bind(null, fare.id)}>
+          <AdminActionForm action={deleteFlightFare.bind(null, fare.id)}>
             <AdminDeleteButton confirmText={`Delete ${title}? This can't be undone.`} />
-          </form>
+          </AdminActionForm>
         </div>
       </div>
 
@@ -66,7 +67,7 @@ export default async function EditFlightFarePage({ params, searchParams }: Props
       ) : null}
 
       <Card className="mt-8 p-6">
-        <form action={copyFlightFareToDate.bind(null, fare.id)} className="flex flex-wrap items-end gap-3">
+        <AdminActionForm action={copyFlightFareToDate.bind(null, fare.id)} className="flex flex-wrap items-end gap-3">
           <AdminTextField
             label="Copy to another date"
             name="copy_date"
@@ -78,7 +79,7 @@ export default async function EditFlightFarePage({ params, searchParams }: Props
           <AdminButton type="submit" variant="outline" icon="plus">
             Copy flight
           </AdminButton>
-        </form>
+        </AdminActionForm>
       </Card>
 
       <FlightFareForm

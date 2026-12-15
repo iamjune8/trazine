@@ -5,6 +5,7 @@ import { AdminDeleteButton } from "@/components/admin/ui/AdminDeleteButton";
 import { Icon } from "@/components/ui/Icon";
 import { FaqForm } from "../FaqForm";
 import { updateFaq, deleteFaq } from "../actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -32,9 +33,9 @@ export default async function EditFaqPage({ params }: Props) {
 
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-2xl font-semibold text-admin-text sm:text-3xl">Edit FAQ</h1>
-        <form action={boundDelete}>
+        <AdminActionForm action={boundDelete}>
           <AdminDeleteButton confirmText="Delete this FAQ? This can't be undone." />
-        </form>
+        </AdminActionForm>
       </div>
 
       <FaqForm action={boundUpdate} defaultValues={faq} submitLabel="Save changes" />

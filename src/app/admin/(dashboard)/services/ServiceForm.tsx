@@ -2,6 +2,8 @@ import { AdminTextField, AdminTextAreaField, AdminSelectField } from "@/componen
 import { AdminButton } from "@/components/admin/ui/AdminButton";
 import { Card } from "@/components/admin/ui/Card";
 import { stringifyLines } from "@/lib/admin/textLines";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
+import type { AdminFormAction } from "@/lib/admin/formState";
 
 const ICONS = ["compass", "stamp", "plane", "shield", "wallet", "headset"] as const;
 
@@ -11,7 +13,7 @@ export function ServiceForm({
   submitLabel,
   lockSlug = false,
 }: {
-  action: (formData: FormData) => void;
+  action: AdminFormAction;
   defaultValues?: {
     slug: string;
     title: string;
@@ -27,7 +29,7 @@ export function ServiceForm({
 }) {
   return (
     <Card className="mt-8 max-w-2xl p-6 sm:p-8">
-      <form action={action} className="space-y-6">
+      <AdminActionForm action={action} className="space-y-6">
         <AdminTextField
           label="Slug"
           name="slug"
@@ -88,7 +90,7 @@ export function ServiceForm({
         <AdminButton type="submit" size="lg">
           {submitLabel}
         </AdminButton>
-      </form>
+      </AdminActionForm>
     </Card>
   );
 }

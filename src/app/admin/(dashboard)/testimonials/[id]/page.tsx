@@ -5,6 +5,7 @@ import { AdminDeleteButton } from "@/components/admin/ui/AdminDeleteButton";
 import { Icon } from "@/components/ui/Icon";
 import { TestimonialForm } from "../TestimonialForm";
 import { updateTestimonial, deleteTestimonial } from "../actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -38,9 +39,9 @@ export default async function EditTestimonialPage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-admin-text sm:text-3xl">
           Edit {testimonial.name}
         </h1>
-        <form action={boundDelete}>
+        <AdminActionForm action={boundDelete}>
           <AdminDeleteButton confirmText={`Delete this testimonial from ${testimonial.name}? This can't be undone.`} />
-        </form>
+        </AdminActionForm>
       </div>
 
       <TestimonialForm action={boundUpdate} defaultValues={testimonial} submitLabel="Save changes" />

@@ -1,12 +1,14 @@
 import { AdminCheckboxField, AdminTextField } from "@/components/admin/ui/AdminField";
 import { AdminButton } from "@/components/admin/ui/AdminButton";
 import { Card } from "@/components/admin/ui/Card";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
+import type { AdminFormAction } from "@/lib/admin/formState";
 
 export function SettingsForm({
   action,
   defaultValues,
 }: {
-  action: (formData: FormData) => void;
+  action: AdminFormAction;
   defaultValues: {
     phone: string;
     email: string;
@@ -22,7 +24,7 @@ export function SettingsForm({
 }) {
   return (
     <Card className="mt-8 max-w-2xl p-6 sm:p-8">
-      <form action={action} className="space-y-6">
+      <AdminActionForm action={action} className="space-y-6">
         <AdminTextField
           label="Phone number"
           name="phone"
@@ -97,7 +99,7 @@ export function SettingsForm({
         <AdminButton type="submit" icon="check" withArrow>
           Save changes
         </AdminButton>
-      </form>
+      </AdminActionForm>
     </Card>
   );
 }

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { fail, runAdminAction, type AdminFormState } from "@/lib/admin/formState";
 
 /**
  * Every public page reads this row (phone, email, address, hours, whether
@@ -27,17 +28,17 @@ function readFields(formData: FormData) {
   const showPackagePrices = formData.get("show_package_prices") === "on";
 
   if (!phone || !email || !addressLine1 || !city || !state || !postalCode || !country) {
-    throw new Error(
+    fail(
       "Phone, email, address line 1, city, state, postal code and country are all required.",
     );
   }
   if (!/^\+?[\d\s]{7,}$/.test(phone)) {
-    throw new Error(
+    fail(
       "Phone should be digits (with spaces) and an optional leading +, e.g. +91 96768 50085.",
     );
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error("Enter a valid email address.");
+    fail("Enter a valid email address.");
   }
 
   return {
@@ -54,15 +55,17 @@ function readFields(formData: FormData) {
   };
 }
 
-export async function updateSiteSettings(formData: FormData) {
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("site_settings")
-    .update(readFields(formData))
-    .eq("id", "default");
+export async function updateSiteSettings(_state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("site_settings")
+      .update(readFields(formData))
+      .eq("id", "default");
 
-  if (error) throw new Error(error.message);
+    if (error) fail(error.message);
 
-  revalidateSiteSettings();
-  redirect("/admin/settings?saved=1");
+    revalidateSiteSettings();
+    redirect("/admin/settings?saved=1");
+  });
 }

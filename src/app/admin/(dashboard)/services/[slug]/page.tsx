@@ -5,6 +5,7 @@ import { AdminDeleteButton } from "@/components/admin/ui/AdminDeleteButton";
 import { Icon } from "@/components/ui/Icon";
 import { ServiceForm } from "../ServiceForm";
 import { updateService, deleteService } from "../actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -34,9 +35,9 @@ export default async function EditServicePage({ params }: Props) {
         <h1 className="text-2xl font-semibold text-admin-text sm:text-3xl">
           Edit {service.title}
         </h1>
-        <form action={boundDelete}>
+        <AdminActionForm action={boundDelete}>
           <AdminDeleteButton confirmText={`Delete ${service.title}? This can't be undone.`} />
-        </form>
+        </AdminActionForm>
       </div>
 
       <ServiceForm action={boundUpdate} defaultValues={service} submitLabel="Save changes" lockSlug />

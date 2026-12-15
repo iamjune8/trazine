@@ -17,6 +17,8 @@ import {
   type ItineraryDayInput,
   type FaqInput,
 } from "@/lib/admin/textBlocks";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
+import type { AdminFormAction } from "@/lib/admin/formState";
 
 const SECTIONS: FormSection[] = [
   { id: "basics", label: "The basics", icon: "grid" },
@@ -74,7 +76,7 @@ export function PackageForm({
   lockSlug = false,
   destinationOptions = [],
 }: {
-  action: (formData: FormData) => void;
+  action: AdminFormAction;
   defaultValues?: PackageValues;
   submitLabel: string;
   lockSlug?: boolean;
@@ -88,7 +90,7 @@ export function PackageForm({
         <FormSectionNav sections={SECTIONS} />
       </div>
 
-      <form action={action} className="space-y-6 lg:col-span-9">
+      <AdminActionForm action={action} className="space-y-6 lg:col-span-9">
         <SectionCard id="basics" icon="grid" title="The basics" accent="violet">
           <AdminTextField
             label="Slug"
@@ -364,7 +366,7 @@ export function PackageForm({
             </AdminButton>
           </div>
         </div>
-      </form>
+      </AdminActionForm>
     </div>
   );
 }

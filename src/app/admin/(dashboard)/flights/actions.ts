@@ -7,6 +7,7 @@ import { CABINS } from "@/lib/flights/types";
 import { isISODate } from "@/lib/flights/dates";
 import { airlineCodeOf, normalizeFlightNumber } from "@/lib/flights/flightNumber";
 import { labelsToNumbers } from "./fareLabels";
+import { fail, runAdminAction, type AdminFormState } from "@/lib/admin/formState";
 
 /**
  * Admin writes for flight fares. Like the other admin sections, nothing is
@@ -116,7 +117,7 @@ function readFare(formData: FormData) {
   });
 
   if (!parsed.success) {
-    throw new Error(parsed.error.issues[0]?.message ?? "Check the flight details.");
+    fail(parsed.error.issues[0]?.message ?? "Check the flight details.");
   }
 
   const { duration_hours, duration_mins, ...fare } = parsed.data;
@@ -130,77 +131,87 @@ function readFare(formData: FormData) {
   };
 }
 
-export async function createFlightFare(formData: FormData) {
-  const fare = readFare(formData);
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("flight_fares").insert(fare).select("id").single();
+export async function createFlightFare(_state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const fare = readFare(formData);
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("flight_fares").insert(fare).select("id").single();
 
-  if (error) throw new Error(`Couldn't save the flight: ${error.message}`);
-  redirect(`/admin/flights/${data.id}?saved=1`);
+    if (error) fail(`Couldn't save the flight: ${error.message}`);
+    redirect(`/admin/flights/${data.id}?saved=1`);
+  });
 }
 
-export async function updateFlightFare(id: string, formData: FormData) {
-  const fare = readFare(formData);
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("flight_fares")
-    .update({ ...fare, updated_at: new Date().toISOString() })
-    .eq("id", id);
+export async function updateFlightFare(id: string, _state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const fare = readFare(formData);
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("flight_fares")
+      .update({ ...fare, updated_at: new Date().toISOString() })
+      .eq("id", id);
 
-  if (error) throw new Error(`Couldn't save the flight: ${error.message}`);
-  redirect(`/admin/flights/${id}?saved=1`);
+    if (error) fail(`Couldn't save the flight: ${error.message}`);
+    redirect(`/admin/flights/${id}?saved=1`);
+  });
 }
 
-export async function deleteFlightFare(id: string) {
-  const supabase = await createClient();
-  const { error } = await supabase.from("flight_fares").delete().eq("id", id);
+export async function deleteFlightFare(id: string): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const supabase = await createClient();
+    const { error } = await supabase.from("flight_fares").delete().eq("id", id);
 
-  if (error?.code === "23503") {
-    throw new Error("This flight has bookings, so it can't be deleted. Switch it off (Show on website: No) instead.");
-  }
-  if (error) throw new Error(`Couldn't delete the flight: ${error.message}`);
-  redirect("/admin/flights");
+    if (error?.code === "23503") {
+      fail("This flight has bookings, so it can't be deleted. Untick “Show on the website” and save instead.");
+    }
+    if (error) fail(`Couldn't delete the flight: ${error.message}`);
+    redirect("/admin/flights");
+  });
 }
 
 /** Quick seat change from the list, e.g. after confirming a booking. */
-export async function updateFlightSeats(id: string, formData: FormData) {
-  const seats = z.coerce.number().int().min(0).max(500).safeParse(formData.get("seats_available"));
-  if (!seats.success) throw new Error("Seats must be a number from 0 to 500.");
+export async function updateFlightSeats(id: string, _state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const seats = z.coerce.number().int().min(0).max(500).safeParse(formData.get("seats_available"));
+    if (!seats.success) fail("Seats must be a number from 0 to 500.");
 
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("flight_fares")
-    .update({ seats_available: seats.data, updated_at: new Date().toISOString() })
-    .eq("id", id);
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("flight_fares")
+      .update({ seats_available: seats.data, updated_at: new Date().toISOString() })
+      .eq("id", id);
 
-  if (error) throw new Error(`Couldn't update seats: ${error.message}`);
-  redirect("/admin/flights?saved=1");
+    if (error) fail(`Couldn't update seats: ${error.message}`);
+    redirect("/admin/flights?saved=1");
+  });
 }
 
 /**
  * Same flight, fare and seats on another date: the usual way a series is
  * loaded. The PNR isn't copied, since each date sits on its own PNR.
  */
-export async function copyFlightFareToDate(id: string, formData: FormData) {
-  const date = String(formData.get("copy_date") ?? "");
-  if (!isISODate(date)) throw new Error("Pick the date to copy this flight to.");
+export async function copyFlightFareToDate(id: string, _state: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  return runAdminAction(async () => {
+    const date = String(formData.get("copy_date") ?? "");
+    if (!isISODate(date)) fail("Pick the date to copy this flight to.");
 
-  const supabase = await createClient();
-  const { data: source, error: readError } = await supabase
-    .from("flight_fares")
-    .select("*")
-    .eq("id", id)
-    .single();
-  if (readError || !source) throw new Error("Couldn't find the flight to copy.");
+    const supabase = await createClient();
+    const { data: source, error: readError } = await supabase
+      .from("flight_fares")
+      .select("*")
+      .eq("id", id)
+      .single();
+    if (readError || !source) fail("Couldn't find the flight to copy.");
 
-  // Undefined keys are dropped from the request, so the copy gets its own
-  // id and timestamps.
-  const { data, error } = await supabase
-    .from("flight_fares")
-    .insert({ ...source, id: undefined, created_at: undefined, updated_at: undefined, depart_date: date, pnr: "" })
-    .select("id")
-    .single();
+    // Undefined keys are dropped from the request, so the copy gets its own
+    // id and timestamps.
+    const { data, error } = await supabase
+      .from("flight_fares")
+      .insert({ ...source, id: undefined, created_at: undefined, updated_at: undefined, depart_date: date, pnr: "" })
+      .select("id")
+      .single();
 
-  if (error) throw new Error(`Couldn't copy the flight: ${error.message}`);
-  redirect(`/admin/flights/${data.id}?saved=1`);
+    if (error) fail(`Couldn't copy the flight: ${error.message}`);
+    redirect(`/admin/flights/${data.id}?saved=1`);
+  });
 }

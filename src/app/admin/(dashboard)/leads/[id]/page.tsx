@@ -6,6 +6,7 @@ import { AdminButton } from "@/components/admin/ui/AdminButton";
 import { Card } from "@/components/admin/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { updateLead } from "../actions";
+import { AdminActionForm } from "@/components/admin/ui/AdminActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -114,7 +115,7 @@ export default async function LeadDetailPage({ params }: Props) {
             <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-admin-violet">
               Manage
             </p>
-            <form action={boundUpdate} className="mt-6 space-y-6">
+            <AdminActionForm action={boundUpdate} className="mt-6 space-y-6">
               <AdminSelectField
                 label="Status"
                 name="status"
@@ -132,7 +133,7 @@ export default async function LeadDetailPage({ params }: Props) {
               <AdminButton type="submit" size="lg" className="w-full">
                 Save
               </AdminButton>
-            </form>
+            </AdminActionForm>
           </Card>
         </div>
       </div>
