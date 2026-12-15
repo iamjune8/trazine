@@ -19,7 +19,7 @@ import {
   TravellersCell,
 } from "./SearchFields";
 import { addDaysISO, todayISO } from "./types";
-import { airportOptions, resolveAirport, labelFor } from "./airports";
+import { airportOptions, destinationOptions, resolveAirport, labelFor } from "./airports";
 
 const TRIP_TYPES = ["One way", "Round trip"] as const;
 type TripType = (typeof TRIP_TYPES)[number];
@@ -66,6 +66,10 @@ export function FlightSearch({
   });
   const [cabin, setCabin] = useState<string>(initial?.cabin ?? cabinClasses[0]);
   const [error, setError] = useState<string | null>(null);
+  const toSuggestions = useMemo(
+    () => destinationOptions(resolveAirport(from, options)?.code, options).map((option) => option.label),
+    [from, options],
+  );
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -126,7 +130,7 @@ export function FlightSearch({
             label="To"
             value={to}
             onChange={setTo}
-            suggestions={options.map((option) => option.label)}
+            suggestions={toSuggestions}
             placeholder="City or airport"
             hint="Arrival city"
             className="sm:border-b sm:border-line sm:pl-8 lg:border-b-0"

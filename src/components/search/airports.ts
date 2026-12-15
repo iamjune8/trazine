@@ -1,4 +1,4 @@
-import { allAirports } from "@/data/searchOptions";
+import { allAirports, popularSectors } from "@/data/searchOptions";
 import type { LiveRoute } from "@/lib/flights/types";
 
 export type AirportOption = { readonly code: string; readonly city: string; readonly label: string };
@@ -22,7 +22,24 @@ export function airportOptions(routes: readonly LiveRoute[]): AirportOption[] {
   return all.filter((option, index) => all.findIndex((o) => o.code === option.code) === index);
 }
 
-/** "Mumbai (BOM)", "BOM", "bom" or "mumbai" → the BOM option. */
+/**
+ * Suggestions for "To": the popular sectors from this origin first (Gulf
+ * routes from Mumbai), then every other airport.
+ */
+export function destinationOptions(originCode: string | undefined, options: readonly AirportOption[]): AirportOption[] {
+  const popular = (originCode && popularSectors[originCode]) || [];
+  const first = popular.flatMap((code) => options.filter((o) => o.code === code));
+  return [...first, ...options.filter((o) => !popular.includes(o.code))];
+}
+
+/** "Bali (Denpasar)" → ["bali (denpasar)", "bali", "denpasar"], so any of them finds it. */
+function cityNames(city: string): string[] {
+  const lower = city.toLowerCase();
+  const [, outside, inside] = lower.match(/^(.*?)\s*\((.*)\)$/) ?? [];
+  return outside ? [lower, outside, inside] : [lower];
+}
+
+/** "Mumbai (BOM)", "BOM", "bom", "mumbai" or "qassim" → the matching option. */
 export function resolveAirport(input: string, options: readonly AirportOption[]): AirportOption | null {
   const value = input.trim();
   if (!value) return null;
@@ -32,7 +49,7 @@ export function resolveAirport(input: string, options: readonly AirportOption[])
   if (code) return options.find((o) => o.code === code) ?? toOption(code, code);
 
   const lower = value.toLowerCase();
-  return options.find((o) => o.city.toLowerCase() === lower) ?? null;
+  return options.find((o) => cityNames(o.city).includes(lower)) ?? null;
 }
 
 /** The text the From/To box shows for a code. */

@@ -19,9 +19,22 @@ export const indianAirports: readonly Airport[] = [
   { code: "COK", city: "Kochi" },
 ];
 
-/** International airports for the destinations the agency sells. */
+/**
+ * International airports for the destinations the agency sells, Gulf
+ * sectors from Mumbai first. Any other airport still works: a fare loaded
+ * in admin adds its airports to the search, and a typed 3-letter code is
+ * searched as is.
+ */
 export const internationalAirports: readonly Airport[] = [
   { code: "DXB", city: "Dubai" },
+  { code: "SHJ", city: "Sharjah" },
+  { code: "FJR", city: "Fujairah" },
+  { code: "RKT", city: "Ras Al Khaimah" },
+  { code: "MCT", city: "Muscat" },
+  { code: "RUH", city: "Riyadh" },
+  { code: "JED", city: "Jeddah" },
+  { code: "DMM", city: "Dammam" },
+  { code: "ELQ", city: "Qassim (Buraidah)" },
   { code: "SIN", city: "Singapore" },
   { code: "BKK", city: "Bangkok" },
   { code: "HKT", city: "Phuket" },
@@ -35,8 +48,6 @@ export const internationalAirports: readonly Airport[] = [
   { code: "NRT", city: "Tokyo (Narita)" },
   { code: "NBO", city: "Nairobi" },
   { code: "ALA", city: "Almaty" },
-  { code: "RUH", city: "Riyadh" },
-  { code: "JED", city: "Jeddah" },
   { code: "CDG", city: "Paris" },
   { code: "LHR", city: "London" },
   { code: "FRA", city: "Frankfurt" },
@@ -47,6 +58,11 @@ export const internationalAirports: readonly Airport[] = [
 ];
 
 export const allAirports: readonly Airport[] = [...indianAirports, ...internationalAirports];
+
+/** Sectors the agency sells most from each departure city, listed first in "To". */
+export const popularSectors: Readonly<Record<string, readonly string[]>> = {
+  BOM: ["DXB", "SHJ", "FJR", "RKT", "RUH", "JED", "DMM", "MCT", "ELQ"],
+};
 
 export function airportLabel(airport: Airport): string {
   return `${airport.city} (${airport.code})`;
