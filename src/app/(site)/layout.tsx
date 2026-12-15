@@ -89,7 +89,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17140f",
+  themeColor: "#111214",
   // Never disable zoom — pinch-to-zoom is an accessibility requirement.
   width: "device-width",
   initialScale: 1,

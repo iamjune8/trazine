@@ -34,6 +34,16 @@ export type PackageEnquirySummary = {
   showPrice: boolean;
   currency: string;
   slug: string;
+  /** Optional overrides so the same dialog can confirm a homepage search
+   * (flights, visa, insurance) rather than a fixed package. All default to
+   * the package wording, so existing callers are unchanged. */
+  heading?: string;
+  dateLabel?: string;
+  /** Lead source sent to the API and analytics. Defaults to `package-<slug>`. */
+  source?: string;
+  /** Extra search details: shown in the summary box and sent with the lead. */
+  details?: readonly string[];
+  successText?: string;
   /** Set fresh each time the modal opens — used as a React key so the form
    * panel below remounts with clean field state instead of carrying over
    * whatever was typed into a previous enquiry. */
@@ -158,6 +168,22 @@ export function PackageEnquiryModal({
  * Remounted (via the `key` above) every time the dialog opens, so its field
  * state always starts clean without needing a setState-in-effect reset.
  */
+/**
+ * The free-text part of the lead. For a package page it is just the note.
+ * For a homepage search it also carries the search itself, the travel month
+ * included (the API only stores an exact date), joined with " · " because the
+ * API folds line breaks into spaces.
+ */
+function searchRequestText(summary: PackageEnquirySummary, notes: string): string {
+  if (!summary.details?.length) return notes;
+  const when = summary.departureDateLabel
+    ? `${summary.dateLabel ?? "Departure"}: ${summary.departureDateLabel}`
+    : "";
+  return [when, ...summary.details, notes ? `Note: ${notes}` : ""]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function PackageEnquiryPanel({
   summary,
   onClose,
@@ -177,6 +203,7 @@ function PackageEnquiryPanel({
   const [serverError, setServerError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const captchaRequired = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const leadSource = summary.source ?? `package-${summary.slug}`;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -216,14 +243,15 @@ function PackageEnquiryPanel({
           customerName: name,
           phone,
           email,
-          specialRequests: notes,
+          specialRequests: searchRequestText(summary, notes),
           packageName: summary.packageName,
           departureCode: summary.departureCode,
           departureDate: summary.departureDateISO,
           pax: String(summary.pax),
-          estTotal: String(summary.estTotal),
+          // A search has no price yet: send nothing rather than "0 INR".
+          estTotal: summary.estTotal > 0 ? String(summary.estTotal) : "",
           currency: summary.currency,
-          source: `package-${summary.slug}`,
+          source: leadSource,
           company: honeypotRef.current?.value ?? "",
           turnstileToken,
         }),
@@ -232,7 +260,7 @@ function PackageEnquiryPanel({
       if (!response.ok) throw new Error(`Request failed (${response.status})`);
 
       trackEvent("generate_lead", {
-        source: `package-${summary.slug}`,
+        source: leadSource,
         destination: summary.packageName,
       });
       trackConversion(process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_LEAD, {
@@ -265,8 +293,8 @@ function PackageEnquiryPanel({
         </span>
         <h2 className="font-display mt-6 text-xl text-ink">Enquiry sent — we&rsquo;ve got it.</h2>
         <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ink-2">
-          A consultant will call or email you within one working day to confirm this departure
-          and lock your seats.
+          {summary.successText ??
+            "A consultant will call or email you within one working day to confirm this departure and lock your seats."}
         </p>
         <Button type="button" onClick={onClose} className="mt-7">
           Done
@@ -278,7 +306,7 @@ function PackageEnquiryPanel({
   return (
     <>
       <h2 id="package-enquiry-title" className="font-display pr-8 text-xl text-ink">
-        Enquire about this trip
+        {summary.heading ?? "Enquire about this trip"}
       </h2>
 
       <div className="mt-5 border border-line-2 bg-paper-2 p-5">
@@ -288,7 +316,7 @@ function PackageEnquiryPanel({
         </p>
         <div className="mt-4 flex items-start justify-between gap-4 text-sm">
           <div>
-            <p className="text-ink-3">Departure</p>
+            <p className="text-ink-3">{summary.dateLabel ?? "Departure"}</p>
             <p className="mt-0.5 font-medium text-ink">{summary.departureDateLabel}</p>
           </div>
           <div className="text-right">
@@ -296,6 +324,13 @@ function PackageEnquiryPanel({
             <p className="mt-0.5 font-medium text-ink">{summary.pax}</p>
           </div>
         </div>
+        {summary.details?.length ? (
+          <ul className="mt-4 space-y-1 border-t border-line-2 pt-4 text-sm text-ink-2">
+            {summary.details.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        ) : null}
         {summary.showPrice ? (
           <div className="mt-4 flex items-baseline justify-between border-t border-line-2 pt-4">
             <p className="text-sm text-ink-3">Estimated price</p>

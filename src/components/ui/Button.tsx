@@ -27,7 +27,7 @@ export const sizes: Record<Size, string> = {
 };
 
 export const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-brass-deep",
+  primary: "bg-brass text-ink hover:bg-ink hover:text-brass-light",
   outline:
     "border border-line-2 text-ink hover:border-ink hover:bg-ink hover:text-paper",
   ghost: "text-ink hover:text-brass-deep px-0 min-h-[44px]",

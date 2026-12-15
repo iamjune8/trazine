@@ -148,6 +148,242 @@ export type Database = {
         }
         Relationships: []
       }
+      flight_booking_passengers: {
+        Row: {
+          booking_id: string
+          created_at: string
+          date_of_birth: string
+          first_name: string
+          id: string
+          last_name: string
+          nationality: string
+          passport_expiry_date: string
+          passport_issue_date: string
+          passport_number: string
+          pax_type: string
+          position: number
+          ticket_numbers: string[]
+          title: string
+        }
+        Insert: {
+          booking_id: string
+          created_at?: string
+          date_of_birth: string
+          first_name: string
+          id?: string
+          last_name: string
+          nationality: string
+          passport_expiry_date: string
+          passport_issue_date: string
+          passport_number: string
+          pax_type: string
+          position: number
+          ticket_numbers?: string[]
+          title: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          date_of_birth?: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          nationality?: string
+          passport_expiry_date?: string
+          passport_issue_date?: string
+          passport_number?: string
+          pax_type?: string
+          position?: number
+          ticket_numbers?: string[]
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "flight_booking_passengers_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "flight_bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      flight_bookings: {
+        Row: {
+          adults: number
+          amount_paid_inr: number | null
+          cancelled_at: string | null
+          children: number
+          contact_email: string
+          contact_phone: string
+          created_at: string
+          id: string
+          outbound_fare_id: string
+          outbound_fare_inr: number
+          paid_at: string | null
+          payment_method: string
+          payment_reference: string
+          reference: string
+          return_fare_id: string | null
+          return_fare_inr: number | null
+          status: string
+          team_notes: string
+          ticket_token: string
+          total_inr: number
+          updated_at: string
+        }
+        Insert: {
+          adults: number
+          amount_paid_inr?: number | null
+          cancelled_at?: string | null
+          children?: number
+          contact_email: string
+          contact_phone: string
+          created_at?: string
+          id?: string
+          outbound_fare_id: string
+          outbound_fare_inr: number
+          paid_at?: string | null
+          payment_method?: string
+          payment_reference?: string
+          reference: string
+          return_fare_id?: string | null
+          return_fare_inr?: number | null
+          status?: string
+          team_notes?: string
+          ticket_token: string
+          total_inr: number
+          updated_at?: string
+        }
+        Update: {
+          adults?: number
+          amount_paid_inr?: number | null
+          cancelled_at?: string | null
+          children?: number
+          contact_email?: string
+          contact_phone?: string
+          created_at?: string
+          id?: string
+          outbound_fare_id?: string
+          outbound_fare_inr?: number
+          paid_at?: string | null
+          payment_method?: string
+          payment_reference?: string
+          reference?: string
+          return_fare_id?: string | null
+          return_fare_inr?: number | null
+          status?: string
+          team_notes?: string
+          ticket_token?: string
+          total_inr?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "flight_bookings_outbound_fare_id_fkey"
+            columns: ["outbound_fare_id"]
+            isOneToOne: false
+            referencedRelation: "flight_fares"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "flight_bookings_return_fare_id_fkey"
+            columns: ["return_fare_id"]
+            isOneToOne: false
+            referencedRelation: "flight_fares"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      flight_fares: {
+        Row: {
+          active: boolean
+          airline_code: string
+          airline_name: string
+          arrive_day_offset: number
+          arrive_time: string
+          baggage: string
+          cabin: string
+          created_at: string
+          depart_date: string
+          depart_time: string
+          destination_city: string
+          destination_code: string
+          duration_minutes: number
+          fare_inr: number
+          fare_label: string
+          flight_number: string
+          id: string
+          market_fare_inr: number | null
+          notes: string
+          origin_city: string
+          origin_code: string
+          pnr: string
+          refundable: boolean
+          seats_available: number
+          stops: number
+          updated_at: string
+          via: string
+        }
+        Insert: {
+          active?: boolean
+          airline_code?: string
+          airline_name: string
+          arrive_day_offset?: number
+          arrive_time: string
+          baggage?: string
+          cabin?: string
+          created_at?: string
+          depart_date: string
+          depart_time: string
+          destination_city: string
+          destination_code: string
+          duration_minutes: number
+          fare_inr: number
+          fare_label?: string
+          flight_number: string
+          id?: string
+          market_fare_inr?: number | null
+          notes?: string
+          origin_city: string
+          origin_code: string
+          pnr?: string
+          refundable?: boolean
+          seats_available?: number
+          stops?: number
+          updated_at?: string
+          via?: string
+        }
+        Update: {
+          active?: boolean
+          airline_code?: string
+          airline_name?: string
+          arrive_day_offset?: number
+          arrive_time?: string
+          baggage?: string
+          cabin?: string
+          created_at?: string
+          depart_date?: string
+          depart_time?: string
+          destination_city?: string
+          destination_code?: string
+          duration_minutes?: number
+          fare_inr?: number
+          fare_label?: string
+          flight_number?: string
+          id?: string
+          market_fare_inr?: number | null
+          notes?: string
+          origin_city?: string
+          origin_code?: string
+          pnr?: string
+          refundable?: boolean
+          seats_available?: number
+          stops?: number
+          updated_at?: string
+          via?: string
+        }
+        Relationships: []
+      }
       landing_poster: {
         Row: {
           active: boolean
@@ -556,7 +792,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      cancel_flight_booking: {
+        Args: { p_booking_id: string; p_return_seats: boolean }
+        Returns: undefined
+      }
+      confirm_flight_booking: {
+        Args: {
+          p_amount_paid_inr: number
+          p_booking_id: string
+          p_payment_method: string
+          p_payment_reference: string
+        }
+        Returns: undefined
+      }
+      create_flight_booking: {
+        Args: {
+          p_adults: number
+          p_children: number
+          p_contact_email: string
+          p_contact_phone: string
+          p_outbound_fare_id: string
+          p_passengers: Json
+          p_reference: string
+          p_return_fare_id: string | null
+          p_ticket_token: string
+        }
+        Returns: undefined
+      }
+      get_flight_ticket: {
+        Args: { p_ticket_token: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

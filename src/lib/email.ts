@@ -80,7 +80,7 @@ function renderLeadEmail(lead: LeadNotification): string {
 
   return `
     <div style="font-family:Georgia,'Times New Roman',serif;max-width:480px;margin:0 auto;padding:24px;">
-      <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#a97a2b;margin:0 0 8px;">Travel Magazine Tours &amp; Travels</p>
+      <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8a6400;margin:0 0 8px;">Travel Magazine Tours &amp; Travels</p>
       <h1 style="font-size:22px;color:#17140f;margin:0 0 20px;">New enquiry</h1>
       <table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
         ${row("Name", lead.name)}
@@ -168,7 +168,7 @@ function renderPackageEnquiryEmail(enquiry: PackageEnquiryNotification): string 
 
   return `
     <div style="font-family:Georgia,'Times New Roman',serif;max-width:480px;margin:0 auto;padding:24px;">
-      <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#a97a2b;margin:0 0 8px;">Travel Magazine Tours &amp; Travels</p>
+      <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8a6400;margin:0 0 8px;">Travel Magazine Tours &amp; Travels</p>
       <h1 style="font-size:22px;color:#17140f;margin:0 0 20px;">New package enquiry</h1>
       <table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
         ${row("Package", `${enquiry.packageName}${enquiry.departureCode ? ` (${enquiry.departureCode})` : ""}`)}
@@ -196,3 +196,10 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
+/**
+ * Shared with the flight booking emails (src/lib/flights/booking/emails.ts),
+ * so every email goes out through the same client, sender and team inbox.
+ */
+export const emailConfig = { resend, from: FROM, teamEmail: NOTIFY_TO } as const;
+export { escapeHtml };

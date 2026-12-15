@@ -6,15 +6,16 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
-import type { NavLink } from "./AdminSidebar";
+import { activeNavHref, type NavLink } from "./AdminSidebar";
 
 export function AdminMobileNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  const current = activeNavHref(links, pathname);
+
   function isActive(href: string) {
-    if (href === "/admin") return pathname === "/admin";
-    return pathname === href || pathname.startsWith(`${href}/`);
+    return href === current;
   }
 
   return (

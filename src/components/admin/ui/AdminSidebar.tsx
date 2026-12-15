@@ -8,12 +8,25 @@ import { cn } from "@/lib/utils";
 
 export type NavLink = { href: string; label: string; icon: IconName };
 
+/**
+ * The one link to highlight: the longest href the path sits under, so
+ * /admin/flights/bookings lights up "Flight bookings", not "Flight fares" too.
+ */
+export function activeNavHref(links: readonly NavLink[], pathname: string): string | null {
+  return links
+    .filter((link) =>
+      link.href === "/admin" ? pathname === "/admin" : pathname === link.href || pathname.startsWith(`${link.href}/`),
+    )
+    .reduce<string | null>((best, link) => (best === null || link.href.length > best.length ? link.href : best), null);
+}
+
 export function AdminSidebar({ links, email }: { links: NavLink[]; email: string }) {
   const pathname = usePathname();
 
+  const current = activeNavHref(links, pathname);
+
   function isActive(href: string) {
-    if (href === "/admin") return pathname === "/admin";
-    return pathname === href || pathname.startsWith(`${href}/`);
+    return href === current;
   }
 
   return (

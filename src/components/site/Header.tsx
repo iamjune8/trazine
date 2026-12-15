@@ -27,6 +27,7 @@ function hasDarkHero(pathname: string): boolean {
   return (
     pathname === "/" ||
     pathname.startsWith("/destinations") ||
+    pathname.startsWith("/flights") ||
     pathname.startsWith("/demo")
   );
 }

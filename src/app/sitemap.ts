@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { path: "/destinations", priority: 0.9, lastModified: latest(destinationDates) },
     { path: "/packages", priority: 0.9, lastModified: latest(packageDates) },
+    { path: "/flights", priority: 0.8 },
     { path: "/services", priority: 0.8 },
     { path: "/guides", priority: 0.7, lastModified: latest(guideDates) },
     { path: "/b2b-partners", priority: 0.6 },

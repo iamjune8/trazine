@@ -1,136 +1,100 @@
-import Link from "next/link";
 import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
-import { renderRisingWords, WORD_STAGGER } from "@/components/motion/AnimatedHeading";
-import { RotatingClause } from "@/components/motion/RotatingClause";
-import { EnquireButton } from "@/components/enquiry/EnquireButton";
-import { ButtonLink } from "@/components/ui/Button";
+import { HeroSearch } from "@/components/search/HeroSearch";
+import { TrackedExternalButton } from "@/components/ui/TrackedExternalButton";
+import { TrackedAnchor } from "@/components/analytics/TrackedAnchor";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { heroSlides } from "@/data/heroSlides";
-import { getFeaturedDestinations } from "@/lib/content/destinations";
+import { whatsappLink } from "@/data/site";
+import { getDestinations } from "@/lib/content/destinations";
+import { getSiteSettings } from "@/lib/content/siteSettings";
+import { getLiveRoutes } from "@/lib/content/flights";
 
-/**
- * The headline reads as one sentence, set across three deliberate lines
- * rather than left to wrap wherever the viewport happens to break it:
- *
- *   Two ways to travel,
- *   planned as though we
- *   ⟨rotating ending⟩
- *
- * The first two lines are static (word-by-word CSS rise, identical to every
- * other animated heading on the site). The third keeps retyping itself
- * through a short list of endings — see RotatingClause for why that's
- * hand-rolled rather than a dependency, and why it never starts cycling
- * without JS or under prefers-reduced-motion.
- *
- * That third line is deliberately set smaller than the first two, not the
- * same giant size — every ending is short enough to fit on one line at that
- * size on any phone, so the line's height never changes as the words retype,
- * which is the actual point: a wrapping or resizing line was what made the
- * whole block visibly jump while cycling.
- *
- * Screen readers get one clean, complete sentence (the first ending, sr-only)
- * rather than the word-by-word spans or the live retyping — both of those are
- * `aria-hidden`.
- */
-const HERO_LINE_1 = "Two ways to travel,";
-const HERO_LINE_2 = "planned as though we";
-const HERO_ENDINGS = [
-  "were coming with you.",
-  "knew where to stop.",
-  "packed the bags ourselves.",
-  "were part of the family.",
-  "had done this before.",
+/** Facts already stated elsewhere on the site (stats band, About, Contact). */
+const PROMISES: readonly { icon: IconName; title: string; text: string }[] = [
+  { icon: "headset", title: "One named consultant", text: "From first call to home" },
+  { icon: "receipt", title: "Itemised quote", text: "Within one working day" },
+  { icon: "stamp", title: "Visa filed for you", text: "Documents checked first" },
+  { icon: "pin", title: "Kurla West, Mumbai", text: "Office visits welcome" },
 ];
 
 /**
- * Homepage hero — a server component wrapping one client island
- * (`HeroSlideshow`). The copy, buttons and destination rail are plain server
- * markup animated in CSS, so the LCP block paints and animates with no
- * hydration; only the slideshow's crossfade timing and dot controls need JS.
+ * Homepage hero, rebuilt around a search bar: the photograph and a short
+ * headline set the tone, and the tabbed card underneath gives every visitor
+ * an obvious next step (packages, flights, visa, insurance and forex). Each
+ * search ends in a short, pre-filled enquiry rather than a checkout.
  *
- * Every source photograph carries its main subject in the right two-thirds of
- * the frame, which is why the copy sits bottom-left: the scrim only has to
- * darken the side that was already open sky, water or meadow, so the
- * photography itself stays the most visible thing on the screen.
+ * The slideshow stays a client island; everything else is server markup.
  */
 export async function Hero() {
-  const featuredDestinations = await getFeaturedDestinations();
+  const [destinations, settings, flightRoutes] = await Promise.all([
+    getDestinations(),
+    getSiteSettings(),
+    getLiveRoutes(),
+  ]);
+  const destinationNames = destinations.map((destination) => destination.name);
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
+    <section className="relative isolate overflow-hidden bg-ink">
       <HeroSlideshow slides={heroSlides} />
-
-      {/* Two-pass scrim: vertical for the copy block, horizontal because the
-          type is left-aligned and the right of the frame — where every one of
-          these photographs puts its subject — stays open. */}
       <div className="photo-scrim absolute inset-0" aria-hidden="true" />
-      <div className="photo-scrim-side absolute inset-0" aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink/35" aria-hidden="true" />
 
-      <div className="relative mx-auto w-full max-w-[92rem] px-5 pb-14 pt-36 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
-        <p className="eyebrow eyebrow-on-dark animate-rise" style={{ animationDelay: "0.1s" }}>
-          International journeys since 2020
-        </p>
-
-        <h1 className="font-display mt-7 text-paper">
-          <span className="sr-only">
-            {HERO_LINE_1} {HERO_LINE_2} {HERO_ENDINGS[0]}
-          </span>
-          <span aria-hidden="true">
-            <span className="block text-[length:var(--step-display)]">
-              {renderRisingWords(HERO_LINE_1.split(" "), 0.28)}
-            </span>
-            <span className="block text-[length:var(--step-display)]">
-              {renderRisingWords(HERO_LINE_2.split(" "), 0.28 + 4 * WORD_STAGGER, [], 4)}
-            </span>
-            <RotatingClause
-              phrases={HERO_ENDINGS}
-              delay={0.28 + 8 * WORD_STAGGER}
-              className="mt-2 block whitespace-nowrap text-xl sm:text-2xl lg:text-4xl"
-            />
-          </span>
-        </h1>
-
-        <div className="animate-rise mt-9 max-w-xl" style={{ animationDelay: "0.95s" }}>
-          <p className="text-lg leading-relaxed text-paper/85">
-            Grand circuits across Europe, or easy, affordable escapes across Asia
-            and the Gulf — private itineraries, visa paperwork guided end to
-            end, and one consultant with you from the first call until you are
-            home.
+      <div className="relative mx-auto w-full max-w-[84rem] px-4 pb-16 pt-28 sm:px-8 sm:pt-36 lg:px-12 lg:pb-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow eyebrow-on-dark animate-rise" style={{ animationDelay: "0.05s" }}>
+            Mumbai travel house · International journeys since 2020
           </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <EnquireButton size="lg" glass source="hero" withArrow>
-              Plan your journey
-            </EnquireButton>
-            <ButtonLink
-              href="/destinations"
-              size="lg"
-              variant="ghost"
-              className="px-6 text-paper/85 hover:text-paper sm:px-6"
-            >
-              See the destinations
-            </ButtonLink>
-          </div>
+          <h1
+            className="font-display animate-rise mt-5 text-[clamp(2.1rem,5vw,3.75rem)] leading-[1.08] text-paper"
+            style={{ animationDelay: "0.15s" }}
+          >
+            Tour packages, flights and visas from Mumbai,{" "}
+            <em className="text-brass-light">planned by one consultant.</em>
+          </h1>
         </div>
 
-        {/* Destination rail — doubles as a table of contents for the site. */}
-        <nav
-          aria-label="Featured destinations"
-          className="animate-fade mt-14 border-t border-paper/20 pt-6 lg:mt-20"
-          style={{ animationDelay: "1.25s" }}
+        <div className="animate-rise mt-8 sm:mt-12" style={{ animationDelay: "0.3s" }}>
+          <HeroSearch destinations={destinationNames} flightRoutes={flightRoutes} />
+        </div>
+
+        <div
+          className="animate-fade mt-14 grid gap-px overflow-hidden rounded-2xl border border-paper/15 bg-paper/10 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[repeat(4,1fr)_auto]"
+          style={{ animationDelay: "0.55s" }}
         >
-          <ul className="flex flex-wrap gap-x-8 gap-y-1 sm:gap-x-12">
-            {featuredDestinations.map((destination) => (
-              <li key={destination.slug}>
-                <Link
-                  href={`/destinations/${destination.slug}`}
-                  className="link-underline inline-flex min-h-[44px] items-center text-sm uppercase tracking-[0.16em] text-paper/75 transition-colors duration-200 hover:text-paper"
-                >
-                  {destination.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          {PROMISES.map((promise) => (
+            <div key={promise.title} className="flex items-center gap-3.5 bg-ink/40 px-5 py-4">
+              <Icon name={promise.icon} size={22} className="shrink-0 text-brass-light" />
+              <div>
+                <p className="text-sm font-semibold text-paper">{promise.title}</p>
+                <p className="text-sm text-paper/65">{promise.text}</p>
+              </div>
+            </div>
+          ))}
+          <div className="flex items-center justify-center gap-2 bg-ink/40 px-4 py-3 sm:col-span-2 lg:col-span-1">
+            <TrackedExternalButton
+              href={whatsappLink(settings.whatsapp, "Hello, I'd like help planning an international trip.")}
+              event="whatsapp_click"
+              data={{ source: "hero-strip" }}
+              conversionLabel={process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_WHATSAPP}
+              variant="on-dark"
+              className="px-5"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Icon name="whatsapp" size={17} />
+                WhatsApp
+              </span>
+            </TrackedExternalButton>
+            <TrackedAnchor
+              href={settings.phoneHref}
+              event="call_click"
+              data={{ source: "hero-strip" }}
+              className="inline-flex min-h-[44px] items-center gap-2 px-3 text-sm font-medium text-paper/85 transition-colors hover:text-paper"
+            >
+              <Icon name="phone" size={16} />
+              Call us
+            </TrackedAnchor>
+          </div>
+        </div>
       </div>
     </section>
   );

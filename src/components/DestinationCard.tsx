@@ -77,7 +77,7 @@ export function DestinationCard({
         <span
           className={cn(
             "mt-1 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1",
-            onDark ? "text-brass-light" : "text-brass",
+            onDark ? "text-brass-light" : "text-brass-deep",
           )}
           aria-hidden="true"
         >

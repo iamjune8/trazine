@@ -36,6 +36,8 @@ export type IconName =
   | "facebook"
   | "linkedin"
   | "plus"
+  | "upload"
+  | "download"
   | "minus"
   | "calendar"
   | "users"
@@ -57,7 +59,8 @@ export type IconName =
   | "smartphone"
   | "tablet"
   | "globe"
-  | "sun";
+  | "sun"
+  | "swap";
 
 const paths: Record<IconName, React.ReactNode> = {
   compass: (
@@ -108,6 +111,14 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,
+  swap: (
+    <>
+      <path d="M7 4 3 8l4 4" />
+      <path d="M3 8h14" />
+      <path d="m17 20 4-4-4-4" />
+      <path d="M21 16H7" />
+    </>
+  ),
   "chevron-left": <path d="m15 6-6 6 6 6" />,
   "chevron-right": <path d="m9 6 6 6-6 6" />,
   close: (
@@ -184,6 +195,20 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   minus: <path d="M5 12h14" />,
+  upload: (
+    <>
+      <path d="M12 15V4" />
+      <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+      <path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v11" />
+      <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+      <path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" />
+    </>
+  ),
   calendar: (
     <>
       <rect x="3.5" y="5" width="17" height="16" rx="2" />

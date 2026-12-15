@@ -39,7 +39,7 @@ export function Approach() {
               >
                 <div className="flex gap-6 sm:gap-10">
                   <span
-                    className="font-display shrink-0 text-2xl text-brass sm:text-3xl"
+                    className="font-display shrink-0 text-2xl text-brass-deep sm:text-3xl"
                     aria-hidden="true"
                   >
                     {item.step}

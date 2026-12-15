@@ -239,7 +239,7 @@ export function SuggestedItinerary({
               key={day.day}
               className="grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-8"
             >
-              <span className="font-display text-lg text-brass sm:col-span-2">{day.day}</span>
+              <span className="font-display text-lg text-brass-deep sm:col-span-2">{day.day}</span>
               <h3 className="font-display text-lg text-ink sm:col-span-3">{day.title}</h3>
               <p className="text-ink-2 sm:col-span-7">{day.description}</p>
             </StaggerItem>

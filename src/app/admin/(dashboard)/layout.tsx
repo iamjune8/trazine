@@ -18,6 +18,8 @@ const navLinks: NavLink[] = [
   { href: "/admin/leads", label: "Leads", icon: "mail" },
   { href: "/admin/destinations", label: "Destinations", icon: "pin" },
   { href: "/admin/packages", label: "Packages", icon: "suitcase" },
+  { href: "/admin/flights", label: "Flight fares", icon: "plane" },
+  { href: "/admin/flights/bookings", label: "Flight bookings", icon: "receipt" },
   { href: "/admin/services", label: "Services", icon: "wrench" },
   { href: "/admin/testimonials", label: "Testimonials", icon: "quote" },
   { href: "/admin/faqs", label: "FAQs", icon: "help-circle" },

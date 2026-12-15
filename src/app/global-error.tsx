@@ -37,7 +37,7 @@ export default function GlobalError({
           textAlign: "center",
           fontFamily: "Georgia, 'Times New Roman', serif",
           background: "#faf8f4",
-          color: "#17140f",
+          color: "#111214",
         }}
       >
         <h1 style={{ fontSize: "1.5rem", fontWeight: 600, margin: 0 }}>
@@ -50,8 +50,8 @@ export default function GlobalError({
           onClick={reset}
           style={{
             padding: "0.75rem 1.5rem",
-            border: "1px solid #17140f",
-            background: "#17140f",
+            border: "1px solid #111214",
+            background: "#111214",
             color: "#faf8f4",
             fontSize: "0.8125rem",
             fontWeight: 500,
