@@ -14,7 +14,7 @@ import { travellersLabel, type Travellers } from "@/data/searchOptions";
  */
 
 const CELL =
-  "group relative flex min-h-[74px] flex-col justify-center gap-0.5 rounded-xl border border-line-2 bg-paper px-4 pb-2.5 pt-3.5 text-left sm:min-h-[96px] sm:px-5 transition-[border-color,box-shadow] duration-200 hover:border-navy-line focus-within:border-navy focus-within:shadow-[0_0_0_3px_rgba(20,42,140,0.12)]";
+  "group relative flex min-h-[74px] flex-col justify-center gap-0.5 rounded-xl border border-line-2 bg-paper px-4 pb-2.5 pt-3.5 text-left sm:min-h-[96px] sm:px-5 shadow-[0_1px_2px_rgba(12,26,99,0.06)] transition-[border-color,box-shadow,transform] duration-200 hover:border-navy-line hover:shadow-[0_12px_22px_-14px_rgba(12,26,99,0.45)] motion-safe:hover:-translate-y-0.5 focus-within:border-navy focus-within:shadow-[0_0_0_3px_rgba(20,42,140,0.12)]";
 const CAPTION =
   "absolute -top-2.5 left-3 flex items-center gap-1 bg-paper px-1.5 text-[0.8125rem] font-semibold leading-5 text-ink-2";
 const VALUE =
@@ -375,7 +375,7 @@ export function ChoicePills<T extends string>({
 }
 
 /**
- * The navy search button. It is the last item of the cell grid: a full-width
+ * The yellow search button. It is the last item of the cell grid: a full-width
  * bar on phones, a tall block at the end of the row on wide screens.
  */
 export function SearchButton({ children, className }: { children: ReactNode; className?: string }) {
@@ -383,7 +383,7 @@ export function SearchButton({ children, className }: { children: ReactNode; cla
     <button
       type="submit"
       className={cn(
-        "inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-brass px-6 text-base font-extrabold uppercase tracking-[0.06em] text-ink shadow-[0_14px_30px_-14px_rgba(176,128,0,0.85)] transition-[transform,background-color] duration-200 hover:bg-brass-light active:scale-[0.98] sm:text-lg xl:min-h-[96px]",
+        "inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-linear-to-b from-brass-light to-brass px-6 text-base font-extrabold uppercase tracking-[0.06em] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_14px_30px_-14px_rgba(176,128,0,0.85)] transition-[transform,box-shadow] duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_18px_34px_-14px_rgba(176,128,0,0.95)] motion-safe:hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] sm:text-lg xl:min-h-[96px]",
         className,
       )}
     >

@@ -16,6 +16,7 @@ import { flightSearchHref, parseFlightSearch, seatsNeeded, type FlightSearch as 
 import { addDaysISO, formatLongDate, formatShortDate, todayIndiaISO } from "@/lib/flights/dates";
 import { travellersLabel } from "@/data/searchOptions";
 import { pageMetadata } from "@/lib/seo";
+import { photo } from "@/lib/images";
 
 // Seats change whenever the team updates them in admin, so results are
 // always read fresh rather than from a cached copy.
@@ -28,8 +29,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const base = pageMetadata({
     title: "Discounted Flight Fares from Mumbai",
     description:
-      "Agency fares on selected international flights from Mumbai, with live seat counts. Search a route, pick a flight and request the seats; a consultant confirms before you pay.",
+      "Agency fares on selected international flights from Mumbai, with live seat counts. Pick a flight and request the seats; our team confirms before you pay.",
     path: "/flights",
+    image: {
+      url: photo("aircraftWing"),
+      width: 2400,
+      height: 1594,
+      alt: "Travel Magazine Tours & Travels — discounted flight fares from Mumbai. An aircraft wing above the clouds at sunrise.",
+    },
   });
   // Individual searches are thin, fast-changing pages: keep them out of the index.
   return searched ? { ...base, robots: { index: false, follow: true } } : base;

@@ -18,7 +18,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = pageMetadata({
   title: "Travel Agency in Kurla West, Mumbai",
   description:
-    "About Travel Magazine Tours & Travels, a Mumbai travel company in Kurla West arranging Europe tours, Asia and Gulf holidays, air tickets, visas and travel insurance since 2020.",
+    "Travel Magazine Tours & Travels is a Kurla West, Mumbai travel company arranging Europe tours, Asia and Gulf holidays, air tickets and visas since 2020.",
   path: "/about",
   image: pageCard("about", "Travel Magazine Tours & Travels — About: a Mumbai travel company since 2020."),
 });

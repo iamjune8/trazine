@@ -9,6 +9,10 @@ import type { DestinationSeo } from "./types";
  *
  * Facts below come from the Vietnam destination page and the Vietnam Getaway
  * package page (/packages/vietnam-getaway). No prices are stated.
+ *
+ * Search Console, 5 Nov to 19 Dec 2026: "vietnam tour packages from mumbai"
+ * 79 impressions at 97.6, "mumbai to vietnam package for couple" 13, "how to
+ * go vietnam from mumbai" 5. The couple and getting-there FAQs answer those.
  */
 export const vietnam: DestinationSeo = {
   title: "Vietnam Tour Packages from Mumbai",
@@ -40,7 +44,7 @@ export const vietnam: DestinationSeo = {
       },
     ],
     closing:
-      "The package page lists the exact hotels, flights and inclusions. For a different route or different dates, send us your plans and a consultant replies within one working day.",
+      "The package page lists the exact hotels, flights and inclusions. For a different route or different dates, send us your plans and our team replies within one working day.",
     links: [
       { href: "/packages/vietnam-getaway", label: "Vietnam Getaway 7-night package" },
       { href: "/services", label: "Visa, flights and on-ground arrangements" },
@@ -79,6 +83,16 @@ export const vietnam: DestinationSeo = {
     cta: "Get a Vietnam proposal",
   },
   extraFaqs: [
+    {
+      question: "Can you plan a Vietnam package for a couple from Mumbai?",
+      answer:
+        "Yes. Vietnam is one of our honeymoon and couples' trips: an overnight cabin cruise through Ha Long Bay, Hoi An's ancient town lit with lanterns at dusk, and Hanoi's old quarter on foot. We plan it as a private trip around your dates, or you can join the fixed 7-night Vietnam Getaway.",
+    },
+    {
+      question: "How do I get to Vietnam from Mumbai?",
+      answer:
+        "By air, about 6 to 7 hours to Hanoi, typically with one connection. Most trips fly into Hanoi in the north and home from Ho Chi Minh City in the south, so no day is spent travelling back on yourself. Our team books the flights as part of the trip.",
+    },
     {
       question: "How much does a Vietnam tour package from Mumbai cost?",
       answer:

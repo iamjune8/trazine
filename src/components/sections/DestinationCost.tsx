@@ -25,7 +25,7 @@ export function DestinationCost({
   slug: string;
   section: SeoSection;
   /** Distinguishes this block in enquiry and click tracking. */
-  sectionKey: "plan" | "cost";
+  sectionKey: "plan" | "cost" | `extra-${number}`;
   tone?: "paper" | "paper-2";
   /** When set, a WhatsApp button sits beside the enquiry button. */
   whatsappHref?: string;

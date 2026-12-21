@@ -136,7 +136,7 @@ export function SeasonalPlanner() {
             </h2>
             <p className="mt-5 text-lg text-ink-2">
               Not sure where to go yet? Start with the season. These picks follow
-              typical weather for the coming months. Your consultant will check
+              typical weather for the coming months. Our team will check
               current conditions for your dates.
             </p>
           </Reveal>

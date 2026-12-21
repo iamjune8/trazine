@@ -67,7 +67,25 @@ export default async function PackagesPage() {
           title="Packages ready to book"
           lede={`Flights, stay and sightseeing bundled ${showPackagePrices ? "into one price" : "together"}, with real departure dates and seat counts — pick one and enquire, and we confirm it within a working day.`}
         />
-        <div className="prose-body mt-10 max-w-3xl text-lg text-ink-2">
+        {/* Packages first: on a phone the explanation below used to push the
+            first card about six screens down. */}
+        <h2 className="sr-only">Packages with upcoming departures</h2>
+        {packages.length === 0 ? (
+          <p className="mt-10 text-ink-2">No packages published yet — check back soon.</p>
+        ) : (
+          <Stagger
+            as="ul"
+            className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {packages.map((pkg) => (
+              <StaggerItem as="li" key={pkg.slug}>
+                <PackageCard pkg={pkg} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        )}
+
+        <div className="prose-body mt-20 max-w-3xl text-lg text-ink-2">
           <p>
             Fixed departures are group trips with set dates, a set itinerary and a
             limited number of seats. They suit travellers who would rather not plan
@@ -123,21 +141,6 @@ export default async function PackagesPage() {
             ))}
           </ul>
         </section>
-
-        {packages.length === 0 ? (
-          <p className="mt-16 text-ink-2">No packages published yet — check back soon.</p>
-        ) : (
-          <Stagger
-            as="ul"
-            className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {packages.map((pkg) => (
-              <StaggerItem as="li" key={pkg.slug}>
-                <PackageCard pkg={pkg} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        )}
 
         <div className="mt-20 max-w-3xl">
           <h2 className="font-display text-[length:var(--step-h2)]">Common questions</h2>

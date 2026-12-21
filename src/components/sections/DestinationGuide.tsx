@@ -230,7 +230,7 @@ export function SuggestedItinerary({
         <SectionHeading
           eyebrow="One way to plan it"
           title={`A suggested ${destinationName} itinerary`}
-          lede="A realistic starting outline, not a fixed or booked itinerary — your consultant adjusts the pace, order and length once they know your dates."
+          lede="A realistic starting outline, not a fixed or booked itinerary — our team adjusts the pace, order and length once they know your dates."
         />
         <Stagger as="ol" className="mt-14 border-t border-line">
           {days.map((day) => (

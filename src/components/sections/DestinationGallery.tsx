@@ -23,10 +23,9 @@ import { cn } from "@/lib/utils";
  * canvas or JS-only gallery — this degrades to a perfectly normal, fully
  * crawlable set of photo links with no script at all.
  *
- * Below `sm`, the three columns collapse into one plain vertical list
- * (`display: contents` on the column wrappers): three narrow columns would
- * make every photo too small to read on a phone, so mobile gets the literal
- * "vertical" version rather than a cramped facsimile of the desktop one.
+ * Below `sm`, the three columns collapse into a plain two-column grid
+ * (`display: contents` on the column wrappers): three columns would make each
+ * photo too small on a phone, and one column ran to about ten screens.
  */
 
 type Shot = { slug: string; name: string; image: PhotoKey };
@@ -87,28 +86,28 @@ export function DestinationGallerySection() {
       <Container className="mb-10 lg:mb-12">
         <SectionHeading
           align="center"
-          eyebrow="The whole map"
-          title="Every destination, one long scroll"
-          lede="A frame from every place we send you — keep scrolling and the middle column holds its ground while the rest moves past it."
+          eyebrow="Gallery"
+          title="Every destination we cover"
+          lede="A photo from each destination we arrange trips to."
         />
       </Container>
 
-      <div className={cn("grid grid-cols-1 gap-2 px-2", "sm:grid-cols-12 sm:px-3 lg:px-4")}>
+      <div className={cn("grid grid-cols-2 gap-2 px-2", "sm:grid-cols-12 sm:px-3 lg:px-4")}>
         <div className="contents sm:col-span-4 sm:grid sm:auto-rows-[22rem] sm:gap-2">
           {left.map((shot, i) => (
-            <Frame key={`l-${i}`} shot={shot} sizes="(max-width: 640px) 100vw, 33vw" />
+            <Frame key={`l-${i}`} shot={shot} sizes="(max-width: 640px) 50vw, 33vw" />
           ))}
         </div>
 
         <div className="contents sm:sticky sm:top-[4.5rem] sm:col-span-4 sm:grid sm:h-[calc(100vh-4.5rem)] sm:grid-rows-4 sm:gap-2">
           {middle.map((shot, i) => (
-            <Frame key={`m-${i}`} shot={shot} sizes="(max-width: 640px) 100vw, 33vw" />
+            <Frame key={`m-${i}`} shot={shot} sizes="(max-width: 640px) 50vw, 33vw" />
           ))}
         </div>
 
         <div className="contents sm:col-span-4 sm:grid sm:auto-rows-[22rem] sm:gap-2">
           {right.map((shot, i) => (
-            <Frame key={`r-${i}`} shot={shot} sizes="(max-width: 640px) 100vw, 33vw" />
+            <Frame key={`r-${i}`} shot={shot} sizes="(max-width: 640px) 50vw, 33vw" />
           ))}
         </div>
       </div>

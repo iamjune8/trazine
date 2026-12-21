@@ -40,7 +40,7 @@ export const dubai: DestinationSeo = {
       },
     ],
     closing:
-      "Send us your dates and who is travelling, and a consultant replies within one working day with an itemised Dubai proposal.",
+      "Send us your dates and who is travelling, and our team replies within one working day with an itemised Dubai proposal.",
     links: [
       { href: "/services", label: "Visa, flights and on-ground arrangements" },
       { href: "/destinations", label: "Browse every destination" },

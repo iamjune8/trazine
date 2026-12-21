@@ -42,5 +42,10 @@ export type DestinationSeo = {
   readonly plan?: SeoSection;
   /** What moves the price. States no figures. */
   readonly cost: SeoSection;
+  /**
+   * Further blocks for the next things people search for, such as trip types
+   * or regions. Rendered after the cost block, in order.
+   */
+  readonly extraSections?: readonly SeoSection[];
   readonly extraFaqs: readonly Faq[];
 };

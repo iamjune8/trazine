@@ -11,7 +11,7 @@ export const schengenTravelInsuranceRules: Guide = {
   image: "swissPeaksAboveCloud",
   imageAlt: "Alpine peaks rising above a sea of cloud",
   published: "2026-11-16",
-  updated: "2026-11-16",
+  updated: "2026-12-22",
   body: [
     {
       type: "p",
@@ -65,6 +65,16 @@ export const schengenTravelInsuranceRules: Guide = {
       question: "Can I use my existing travel insurance for a Schengen visa?",
       answer:
         "Only if it meets the €30,000 medical minimum, covers every Schengen country, and covers your full stay. Many domestic or single-trip policies with lower medical limits do not qualify.",
+    },
+    {
+      question: "How many days of travel insurance do I need for a Schengen visa?",
+      answer:
+        "The policy has to cover the whole stay, from the first day to the last, including any days in transit. Buy it for the exact dates on your visa application.",
+    },
+    {
+      question: "How much does €30,000 Schengen travel insurance cost from India?",
+      answer:
+        "There is no single price. The premium depends on the traveller's age, the length of the trip and the cover chosen. What matters for the visa is that the medical limit reaches €30,000 and the policy covers every Schengen country for the full stay. We check this before we file your visa.",
     },
     {
       question: "When should I buy the policy?",

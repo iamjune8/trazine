@@ -37,16 +37,25 @@ export async function DestinationsShowcase() {
           </Reveal>
         </div>
 
+        {/* Phones get one swipeable row instead of a stack of full-width
+            cards (13 of them ran to about ten screens); sm and up keep the grid. */}
         <Stagger
           as="ul"
-          className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3"
+          className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-16 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-20 lg:grid-cols-3"
         >
           {featuredDestinations.map((destination) => (
-            <StaggerItem as="li" key={destination.slug}>
+            <StaggerItem
+              as="li"
+              key={destination.slug}
+              className="w-[74vw] max-w-[20rem] shrink-0 snap-start sm:w-auto sm:max-w-none"
+            >
               <DestinationCard destination={destination} showTier />
             </StaggerItem>
           ))}
         </Stagger>
+        <p className="mt-3 text-sm text-ink-3 sm:hidden" aria-hidden="true">
+          Swipe for more destinations →
+        </p>
       </Container>
     </Section>
   );

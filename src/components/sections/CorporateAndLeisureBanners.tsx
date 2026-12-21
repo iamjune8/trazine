@@ -42,7 +42,7 @@ export async function CorporateAndLeisureBanners() {
                 href={`/services#${service.slug}`}
                 className="group block focus-visible:outline-offset-4"
               >
-                <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-paper-3">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-3 sm:aspect-[5/4]">
                   <Image
                     src={photo(service.image!, 1200)}
                     alt={service.title}
@@ -53,13 +53,13 @@ export async function CorporateAndLeisureBanners() {
                     blurDataURL={photoBlur(service.image!)}
                     className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
-                  <div className="photo-scrim-soft absolute inset-0" aria-hidden="true" />
+                  <div className="photo-scrim absolute inset-0" aria-hidden="true" />
 
                   <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
                     <h3 className="font-display text-2xl text-paper sm:text-[1.75rem]">
                       {service.title}
                     </h3>
-                    <p className="mt-3 max-w-[38ch] text-paper/80">{service.summary}</p>
+                    <p className="mt-3 max-w-[38ch] text-paper/90">{service.summary}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.12em] text-brass-light">
                       How it works
                       <Icon

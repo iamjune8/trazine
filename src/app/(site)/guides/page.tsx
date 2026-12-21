@@ -60,6 +60,7 @@ export default function GuidesPage() {
               rather we handled it for you.
             </p>
           </div>
+          <h2 className="sr-only">All travel guides</h2>
           <Stagger className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((guide) => (
               <StaggerItem key={guide.slug}>

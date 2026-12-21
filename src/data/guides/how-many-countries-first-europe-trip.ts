@@ -2,7 +2,7 @@ import type { Guide } from "./types";
 
 export const howManyCountriesFirstEuropeTrip: Guide = {
   slug: "how-many-countries-first-europe-trip",
-  title: "How many countries on a first Europe trip?",
+  title: "How many countries should you visit on a first Europe trip?",
   headline: "How many countries, really?",
   eyebrow: "Europe planning",
   description:
@@ -11,7 +11,7 @@ export const howManyCountriesFirstEuropeTrip: Guide = {
   image: "europeOldTown",
   imageAlt: "A European old town at golden hour",
   published: "2026-10-16",
-  updated: "2026-10-16",
+  updated: "2026-12-22",
   body: [
     {
       type: "p",
@@ -101,12 +101,34 @@ export const howManyCountriesFirstEuropeTrip: Guide = {
     },
     {
       type: "p",
-      text: "If you're stuck on the third one, that's what a first conversation with a consultant is for.",
+      text: "If you're stuck on the third one, that's what a first conversation with our team is for.",
     },
     { type: "h2", text: "Want a route built for you?" },
     {
       type: "p",
       text: "We plan Europe as one journey, not a list of cities. Our team chooses the countries with you, shapes the route and handles the visa and tickets. [Tell us your dates](/contact), or see our [Europe destination page](/destinations/europe).",
+    },
+  ],
+  faqs: [
+    {
+      question: "How many countries should I visit on my first Europe trip?",
+      answer:
+        "Two or three for a trip of 10 to 16 nights. Under 10 nights, one country or two that sit close together. Every hotel change costs roughly half a day, so fewer countries leaves more time in the places you came to see.",
+    },
+    {
+      question: "How many days do I need for a Europe tour from India?",
+      answer:
+        "10 to 16 nights on the ground suits a first trip of two or three countries. Count nights in Europe, not the days on the ticket, and plan at least two or three nights in each place you sleep.",
+    },
+    {
+      question: "Which European countries can I cover on one visa?",
+      answer:
+        "Almost every country on the usual first-trip routes, including France, Switzerland, Austria, Germany, Italy, the Netherlands and the Czech Republic, is in the Schengen area, so one Schengen visa covers them. The United Kingdom is not, and a London stop needs its own UK visa.",
+    },
+    {
+      question: "What is the best time for a first Europe trip?",
+      answer:
+        "April to June is our most recommended window. July to September has the warmest weather and the biggest crowds, and November to December is cold but cheaper, with Christmas markets from mid-November.",
     },
   ],
   disclaimer:

@@ -43,7 +43,7 @@ export const saudiArabia: DestinationSeo = {
       },
     ],
     closing:
-      "Tell us your dates and who is travelling, and a consultant replies within one working day with an itemised Saudi Arabia proposal.",
+      "Tell us your dates and who is travelling, and our team replies within one working day with an itemised Saudi Arabia proposal.",
     links: [
       { href: "/destinations/dubai", label: "Dubai tour packages" },
       { href: "/services", label: "Visa, flights and on-ground arrangements" },

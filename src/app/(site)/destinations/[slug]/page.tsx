@@ -333,6 +333,17 @@ export default async function DestinationPage({ params }: Params) {
         />
       ) : null}
 
+      {seo?.extraSections?.map((section, index) => (
+        <DestinationCost
+          key={section.title}
+          destinationName={destination.name}
+          slug={destination.slug}
+          section={section}
+          sectionKey={`extra-${index + 1}`}
+          tone={index % 2 === 0 ? "paper" : "paper-2"}
+        />
+      ))}
+
       <StatsBand />
 
       <GoodToKnow

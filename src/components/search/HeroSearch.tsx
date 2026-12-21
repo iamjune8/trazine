@@ -27,7 +27,8 @@ const TABS: readonly { id: TabId; label: string; short: string; icon: IconName }
  * Indian booking sites lay it out, so visitors know at once what to do.
  * Flights go to the live fare results on /flights; the other tabs end in a
  * short enquiry (name, phone, email) with the search already filled in,
- * which a consultant follows up.
+ * which our team follows up. The tab bar and group button sit on the hero
+ * photo, so they are frosted glass; the card below is solid white.
  */
 export function HeroSearch({
   destinations,
@@ -63,7 +64,7 @@ export function HeroSearch({
         <div
           role="tablist"
           aria-label="What would you like to book?"
-          className="grid w-full grid-cols-4 gap-1 rounded-2xl bg-paper p-1.5 shadow-[0_10px_30px_-18px_rgba(12,26,99,0.45)] sm:flex sm:w-auto sm:rounded-full"
+          className="grid w-full grid-cols-4 gap-1 rounded-2xl bg-paper/90 p-1.5 shadow-[0_18px_40px_-18px_rgba(4,10,40,0.75)] ring-1 ring-white/60 backdrop-blur-md sm:flex sm:w-auto sm:rounded-full"
         >
           {TABS.map((tab, index) => {
             const selected = tab.id === active;
@@ -79,8 +80,10 @@ export function HeroSearch({
                 onClick={() => setActive(tab.id)}
                 onKeyDown={(event) => onTabKey(event, index)}
                 className={cn(
-                  "flex min-h-[48px] min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center transition-colors duration-200 sm:flex-row sm:gap-2 sm:rounded-full sm:px-5",
-                  selected ? "bg-brass text-ink" : "text-ink hover:bg-navy-soft hover:text-navy",
+                  "flex min-h-[48px] min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center transition-colors duration-200 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 2xl:px-5",
+                  selected
+                    ? "bg-brass text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_-6px_rgba(176,128,0,0.8)]"
+                    : "text-ink hover:bg-navy-soft hover:text-navy",
                 )}
               >
                 <Icon name={tab.icon} size={20} className={selected ? "text-ink" : "text-navy"} />
@@ -94,11 +97,11 @@ export function HeroSearch({
         <button
           type="button"
           onClick={() => openGroupEnquiry({ source: "hero-group" })}
-          className="hidden cursor-pointer items-center gap-2.5 rounded-full bg-brass/20 py-1.5 pl-4 pr-1.5 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-brass/30 xl:inline-flex"
+          className="hidden cursor-pointer items-center gap-2.5 rounded-full bg-paper/15 py-1.5 pl-4 pr-1.5 text-[0.9375rem] font-bold text-paper ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-paper/25 xl:inline-flex"
         >
           <Icon name="users" size={18} />
           Travelling as a group of 10 or more?
-          <span className="rounded-full bg-brass px-3.5 py-1.5 text-ink">Ask for a group quote</span>
+          <span className="rounded-full bg-brass px-3.5 py-1.5 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">Ask for a group quote</span>
         </button>
       </div>
 
@@ -106,7 +109,7 @@ export function HeroSearch({
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${active}`}
-        className="mt-4 rounded-3xl border border-line bg-paper p-4 shadow-[0_30px_60px_-34px_rgba(12,26,99,0.45)] sm:p-6 lg:p-7"
+        className="search-card mt-4 rounded-3xl p-4 sm:p-6 lg:p-7"
       >
         {active === "packages" ? <PackageSearch {...panelProps} /> : null}
         {active === "flights" ? <FlightSearch routes={flightRoutes} /> : null}

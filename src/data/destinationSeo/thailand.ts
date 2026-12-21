@@ -44,7 +44,7 @@ export const thailand: DestinationSeo = {
       },
     ],
     closing:
-      "The package page lists the exact hotels, flights and inclusions. For Bangkok or a different route, send us your dates and a consultant replies within one working day.",
+      "The package page lists the exact hotels, flights and inclusions. For Bangkok or a different route, send us your dates and our team replies within one working day.",
     links: [
       {
         href: "/packages/thailand-phuket-krabi-festival",

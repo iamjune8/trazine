@@ -45,7 +45,7 @@ export const kazakhstan: DestinationSeo = {
       },
     ],
     closing:
-      "Tell us your dates and who is travelling, and a consultant replies within one working day with an itemised Kazakhstan proposal.",
+      "Tell us your dates and who is travelling, and our team replies within one working day with an itemised Kazakhstan proposal.",
     links: [
       { href: "/services", label: "Flights, hotels and on-ground arrangements" },
       { href: "/packages", label: "See all tour packages" },

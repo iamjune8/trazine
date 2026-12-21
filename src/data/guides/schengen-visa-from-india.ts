@@ -2,7 +2,7 @@ import type { Guide } from "./types";
 
 export const schengenVisaFromIndia: Guide = {
   slug: "schengen-visa-from-india-guide",
-  title: "Schengen visa from India: the full process",
+  title: "Schengen visa from India: documents, fees and processing time",
   headline: "The Schengen visa, step by step",
   eyebrow: "Visa guide",
   description:
@@ -11,7 +11,7 @@ export const schengenVisaFromIndia: Guide = {
   image: "airportTerminalDusk",
   imageAlt: "A lit airport terminal ceiling at dusk",
   published: "2026-10-16",
-  updated: "2026-10-16",
+  updated: "2026-12-22",
   body: [
     {
       type: "p",
@@ -155,6 +155,21 @@ export const schengenVisaFromIndia: Guide = {
       question: "How early can I apply for a Schengen visa from India?",
       answer:
         "No earlier than six months before your trip, and at least 15 days before. Appointments are usually the bottleneck, so apply as early as the window allows.",
+    },
+    {
+      question: "How long does a Schengen visa take from India?",
+      answer:
+        "Processing normally takes 15 days and can stretch to 45 if the consulate asks for more documents. The appointment is usually the slower part, so for summer travel apply four to five months ahead.",
+    },
+    {
+      question: "What is the Schengen visa fee for Indians?",
+      answer:
+        "€90 for adults, €45 for children aged 6 to 12, and free for children under 6. The visa application centre adds its own service fee, which differs by country.",
+    },
+    {
+      question: "What documents are required for a Schengen visa from India?",
+      answer:
+        "Every applicant needs a passport valid for at least three months after leaving the Schengen area, a signed application form, an ICAO-standard photograph and travel medical insurance of at least €30,000. The consulate then sets the supporting documents, so check its checklist.",
     },
     {
       question: "Can a travel agent submit my application?",

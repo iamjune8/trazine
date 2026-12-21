@@ -17,9 +17,9 @@ import { pageCard } from "@/lib/ogCards";
 export const metadata: Metadata = pageMetadata({
   title: "Contact: Mumbai Travel Agency, Kurla West",
   description:
-    "Visit or contact Travel Magazine Tours & Travels, a travel agency in Kurla West, Mumbai. Call, WhatsApp, email or send an enquiry for Europe, Asia and Gulf holidays.",
+    "Visit or contact Travel Magazine Tours & Travels in Kurla West, Mumbai. Call, WhatsApp, email or send an enquiry for Europe, Asia and Gulf holidays.",
   path: "/contact",
-  image: pageCard("contact", "Travel Magazine Tours & Travels — Contact: talk to a consultant."),
+  image: pageCard("contact", "Travel Magazine Tours & Travels — Contact: talk to our team."),
 });
 
 /** Where a Mumbai traveller is most likely to go next from this page. */

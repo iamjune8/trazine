@@ -10,13 +10,19 @@ import type { DestinationSeo } from "./types";
  *   "kenya packages from india"        50, 31.1
  * Kenya is the site's most-shown page (1.2K impressions) with no click yet.
  *
+ * Search Console, 5 Nov to 19 Dec 2026: 1,578 impressions at position 41.9.
+ * Newer queries: "kenya trip packages" 142, "kenya holiday packages" 79,
+ * "kenya summer holiday from india", "kenya honeymoon packages from india",
+ * "masai mara packages from mumbai". The trip-type and season blocks below
+ * answer those, using only facts from the Kenya page.
+ *
  * There is no Kenya package page. Facts come from the Kenya destination page.
  * No prices are stated.
  */
 export const kenya: DestinationSeo = {
-  title: "Kenya Safari Tour Packages from Mumbai",
+  title: "Kenya Tour Packages from Mumbai",
   description:
-    "Kenya tour packages from Mumbai and India: Maasai Mara safaris of 4 to 6 nights across two camps, balloon flights at sunrise, and the eTA filed for you.",
+    "Kenya tour and safari packages from Mumbai and India: 4 to 6 nights in the Maasai Mara across two camps, a sunrise balloon flight. eTA filed for you.",
   h1: "Kenya safari tour packages from Mumbai",
   answerLead:
     "Looking for a Kenya tour package from Mumbai? Nairobi is about five and a half to six and a half hours away, direct or with one Gulf connection. Most of our Kenya trips are four to six nights on safari in the Maasai Mara, split across two camps, and we prepare and file the Kenya eTA before you fly.",
@@ -47,7 +53,7 @@ export const kenya: DestinationSeo = {
       },
     ],
     closing:
-      "Tell us your dates and who is travelling, and a consultant replies within one working day with an itemised Kenya proposal, camps named.",
+      "Tell us your dates and who is travelling, and our team replies within one working day with an itemised Kenya proposal, camps named.",
     links: [
       { href: "/destinations/dubai", label: "Add a Dubai stopover" },
       { href: "/services", label: "Visa, flights and on-ground arrangements" },
@@ -86,7 +92,86 @@ export const kenya: DestinationSeo = {
     links: [],
     cta: "Get a Kenya proposal",
   },
+  extraSections: [
+    {
+      eyebrow: "Kenya holiday packages",
+      title: "Kenya packages for honeymoons, families and groups",
+      lede: "The same Maasai Mara safari is set up differently depending on who is travelling.",
+      items: [
+        {
+          label: "Honeymoons and anniversaries",
+          text: "A camp deck facing a waterhole or the open plain, dinner under lanterns by the fire, and the sunrise balloon flight finished with breakfast where the balloon lands.",
+        },
+        {
+          label: "Families",
+          text: "Family tents and a private vehicle let the safari run at the pace of the youngest traveller: game drives at dawn and dusk, and quiet afternoons at camp.",
+        },
+        {
+          label: "Small groups",
+          text: "Small-group and private trips are both arranged, with vehicles and camps matched to the size of the group.",
+        },
+        {
+          label: "Photography",
+          text: "Dawn and dusk drives give the best light, and the balloon flight shows the plains from above.",
+        },
+      ],
+      closing:
+        "Tell us who is travelling and your dates, and our team sends an itemised Kenya proposal within one working day.",
+      links: [
+        { href: "/guides/fixed-departure-or-private-tour", label: "Group trip or private tour?" },
+        { href: "/contact", label: "Visit or call our Kurla West office" },
+      ],
+      cta: "Plan a Kenya trip",
+    },
+    {
+      eyebrow: "Best time for a Kenya safari",
+      title: "The best months for a Kenya safari from India",
+      lede: "Kenya's seasons decide how much wildlife you see, how busy the camps are and what the trip costs.",
+      items: [
+        {
+          label: "July to October",
+          text: "The dry season and the Great Migration's river crossings: the best window for wildlife, and the busiest.",
+        },
+        {
+          label: "January to February",
+          text: "A second dry window, quieter than the migration months, with strong game viewing throughout.",
+        },
+        {
+          label: "March to May, and November",
+          text: "The rainy seasons: green landscapes and fewer travellers, at a noticeably better rate.",
+        },
+        {
+          label: "Booking ahead",
+          text: "The migration months and holiday weeks are in highest demand, so camps for July to October are worth requesting early.",
+        },
+      ],
+      closing:
+        "Tell us the months you can travel and we suggest the dates and camps that suit them.",
+      links: [],
+      cta: "Ask about Kenya dates",
+    },
+  ],
   extraFaqs: [
+    {
+      question: "Can you plan a Maasai Mara package from Mumbai?",
+      answer:
+        "Yes. Every Kenya trip we plan is built around the Maasai Mara (also spelled Masai Mara), usually four to six nights across two camps, with the flight from Mumbai to Nairobi and the Kenya eTA handled by our team.",
+    },
+    {
+      question: "What is the best time to visit Kenya from India?",
+      answer:
+        "July to October is the dry season and the time of the Great Migration's river crossings, the best window for wildlife and the busiest. January and February are a quieter dry window. March to May and November are the rainy seasons, with fewer travellers and better rates.",
+    },
+    {
+      question: "Is Kenya good for a honeymoon from India?",
+      answer:
+        "Yes. Kenya is a well-established honeymoon choice for couples who want adventure and scenery over a beach: a private-tented camp in the Maasai Mara, dinner by the fire and a sunrise balloon flight. It also pairs with a Dubai stopover on the way home.",
+    },
+    {
+      question: "What is included in a Kenya safari package?",
+      answer:
+        "Each proposal names the camps and lists the nights on safari, game drives and park fees. Flights from Mumbai and the eTA are included when you ask us to handle them. The balloon flight, a Maasai village visit and a Nairobi day are priced separately, and the proposal says which are included.",
+    },
     {
       question: "How many days do I need for a Kenya safari from Mumbai?",
       answer:

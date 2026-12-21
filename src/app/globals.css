@@ -311,25 +311,75 @@ body {
   transform-origin: left;
 }
 
-/* ── Homepage hero backdrop ──────────────────────────────────────────────
- * A light, faintly tinted band behind the search card: two soft glows (navy
- * and yellow) over the cool grey, and a dot grid that fades out downwards. */
-.hero-backdrop {
+/* ── Homepage hero stage and search card ─────────────────────────────────
+ * The stage scrim shades the photo navy: strongest behind the headline on
+ * the left and along the bottom edge where the tab bar sits, lightest at the
+ * top right so the peaks still read as a photograph. */
+.hero-stage-scrim {
+  pointer-events: none;
   background:
-    radial-gradient(60rem 26rem at 88% -8%, rgb(20 42 140 / 0.1), transparent 70%),
-    radial-gradient(40rem 22rem at 0% 0%, rgb(245 184 0 / 0.12), transparent 70%),
-    linear-gradient(to bottom, var(--color-paper-2), var(--color-paper));
+    linear-gradient(to right, rgb(12 26 99 / 0.82) 0%, rgb(12 26 99 / 0.5) 45%, rgb(12 26 99 / 0.12) 80%, transparent 100%),
+    linear-gradient(to top, rgb(8 16 64 / 0.75) 0%, rgb(8 16 64 / 0.2) 45%, transparent 70%);
 }
 
-.hero-backdrop::before {
+/* The search card lifts off the photo in three layers: a hairline ring, a
+ * navy-tinted shadow stack (contact, key and ambient light), and two paler
+ * sheets stacked underneath that show at the bottom edge. The sheets sit at
+ * z-index -1 and -2, behind the card, because the card itself sets no
+ * z-index and so opens no stacking context of its own. */
+.search-card {
+  position: relative;
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px rgb(12 26 99 / 0.07),
+    0 1px 2px rgb(12 26 99 / 0.08),
+    0 14px 28px -12px rgb(12 26 99 / 0.22),
+    0 44px 90px -30px rgb(6 14 60 / 0.55);
+}
+
+.search-card::before,
+.search-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  height: 4rem;
+  border-radius: 1.5rem;
   pointer-events: none;
-  background-image: radial-gradient(rgb(20 42 140 / 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.search-card::before {
+  z-index: -1;
+  left: 1rem;
+  right: 1rem;
+  bottom: -0.625rem;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 0 0 1px rgb(12 26 99 / 0.06),
+    0 16px 28px -16px rgb(12 26 99 / 0.4);
+}
+
+.search-card::after {
+  z-index: -2;
+  left: 2.25rem;
+  right: 2.25rem;
+  bottom: -1.25rem;
+  background: rgb(255 255 255 / 0.7);
+  box-shadow:
+    0 0 0 1px rgb(12 26 99 / 0.05),
+    0 14px 24px -14px rgb(12 26 99 / 0.32);
+}
+
+@media (min-width: 640px) {
+  .search-card::before {
+    left: 2rem;
+    right: 2rem;
+    bottom: -0.75rem;
+  }
+
+  .search-card::after {
+    left: 4rem;
+    right: 4rem;
+    bottom: -1.5rem;
+  }
 }
 
 /* ── "What's new" ticker ──────────────────────────────────────────────────

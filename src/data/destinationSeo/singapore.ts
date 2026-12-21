@@ -10,11 +10,16 @@ import type { DestinationSeo } from "./types";
  * destination page. No prices are stated. The Malaysia and Bali links are
  * existing destination pages, so the combination is answered here without
  * creating a new page.
+ *
+ * Search Console, 5 Nov to 19 Dec 2026: 912 impressions at position 30.5.
+ * "singapore tour packages" 248 at 24.8, "singapore travel packages" 108,
+ * "singapore visit package" 79, "singapore tour package from india" 43.
+ * The trip-type and season blocks below answer the follow-up searches.
  */
 export const singapore: DestinationSeo = {
-  title: "Singapore Tour Packages from Mumbai",
+  title: "Singapore Tour Packages from Mumbai & India",
   description:
-    "Singapore tour packages from Mumbai: direct flights of about 5.5 hours, 4 to 6 night trips, or paired with Malaysia or Bali. We file the e-Visa for you.",
+    "Singapore tour and travel packages from Mumbai: a 5.5-hour direct flight, 4 to 6 nights for families and couples, or with Malaysia or Bali. e-Visa filed.",
   h1: "Singapore tour packages from Mumbai",
   answerLead:
     "Looking for a Singapore tour package from Mumbai? Singapore is a direct flight of about five and a half hours, compact enough to see properly in four to six nights, or to pair with Malaysia or Bali for ten to twelve. We plan Singapore holidays for families, couples and first-time Asia travellers, and we file the e-Visa.",
@@ -41,7 +46,7 @@ export const singapore: DestinationSeo = {
       },
     ],
     closing:
-      "Tell us your dates and who is travelling, and a consultant replies within one working day with an itemised Singapore proposal. A trip that adds Malaysia or Bali is planned as a single itinerary.",
+      "Tell us your dates and who is travelling, and our team replies within one working day with an itemised Singapore proposal. A trip that adds Malaysia or Bali is planned as a single itinerary.",
     links: [
       { href: "/destinations/malaysia", label: "Malaysia tour packages" },
       { href: "/destinations/bali", label: "Bali tour packages" },
@@ -80,7 +85,80 @@ export const singapore: DestinationSeo = {
     links: [],
     cta: "Get a Singapore proposal",
   },
+  extraSections: [
+    {
+      eyebrow: "Singapore holiday packages",
+      title: "Singapore packages for families, couples and first-time travellers",
+      lede: "Singapore suits almost every kind of traveller. What changes is where the days go.",
+      items: [
+        {
+          label: "Families with children",
+          text: "Sentosa Island with Universal Studios makes a full family day, and the short distances keep the rest of the trip easy on younger travellers.",
+        },
+        {
+          label: "Couples and honeymoons",
+          text: "Gardens by the Bay's Supertree light show in the evening and the Marina Bay Sands deck timed for blue hour.",
+        },
+        {
+          label: "First trip abroad",
+          text: "A direct flight, English everywhere and a city small enough to see properly in four or five days without feeling rushed.",
+        },
+        {
+          label: "Food-led trips",
+          text: "A hawker-centre trail, walked with someone who knows which stall is worth the queue.",
+        },
+        {
+          label: "Short breaks and stopovers",
+          text: "Four to six nights on its own, or the city start to a longer trip through Malaysia or Bali.",
+        },
+      ],
+      closing:
+        "Tell us who is travelling and your dates, and our team sends an itemised Singapore proposal within one working day.",
+      links: [
+        { href: "/destinations/malaysia", label: "Malaysia tour packages" },
+        { href: "/destinations/bali", label: "Bali tour packages" },
+      ],
+      cta: "Plan a Singapore trip",
+    },
+    {
+      eyebrow: "Best time to visit Singapore",
+      title: "When to visit Singapore from India",
+      lede: "Singapore is warm and humid all year, so the best time is usually the time your dates allow.",
+      items: [
+        {
+          label: "Year-round",
+          text: "There is no real off-season, so we plan around your dates rather than the weather.",
+        },
+        {
+          label: "June to September",
+          text: "Marginally drier, and one of the more comfortable windows for full outdoor days.",
+        },
+        {
+          label: "November to January",
+          text: "The wettest stretch, with short, heavy showers most days. Still very manageable.",
+        },
+      ],
+      closing: "Tell us the dates you have and we plan the days around them.",
+      links: [],
+      cta: "Ask about Singapore dates",
+    },
+  ],
   extraFaqs: [
+    {
+      question: "What are the best Singapore tour packages from India?",
+      answer:
+        "The best package depends on who is travelling. Most first visits cover Gardens by the Bay, Marina Bay Sands and a hawker-centre trail; families add a Sentosa and Universal Studios day; longer trips add Malaysia or Bali. We build the package around your dates and send it itemised.",
+    },
+    {
+      question: "How many days are enough for a Singapore trip?",
+      answer:
+        "Four to six nights is enough to see Singapore properly without rushing. Paired with Malaysia or Bali, a trip usually runs ten to twelve nights.",
+    },
+    {
+      question: "Is Singapore good for a family trip with children?",
+      answer:
+        "Yes. The flight from Mumbai is direct, English is spoken everywhere, and Sentosa Island with Universal Studios makes a full family day.",
+    },
     {
       question: "What affects the cost of a Singapore tour package from Mumbai?",
       answer:

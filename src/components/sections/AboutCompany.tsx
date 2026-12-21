@@ -22,7 +22,7 @@ export function AboutCompany() {
             <ParallaxImage
               image="officeInterior"
               alt="The office in Kurla West, with glass partitions and meeting rooms"
-              aspect="aspect-[4/5]"
+              aspect="aspect-[16/10] lg:aspect-[4/5]"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
           </Reveal>
@@ -49,13 +49,13 @@ export function AboutCompany() {
             </Reveal>
 
             <Reveal delay={0.16}>
-              <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+              <dl className="mt-8 grid grid-cols-2 gap-3">
                 {FACTS.map((fact) => (
-                  <div key={fact.label} className="rounded-2xl border border-line bg-paper-2 px-5 py-4">
+                  <div key={fact.label} className="rounded-2xl border border-line bg-paper-2 px-4 py-3.5 sm:px-5 sm:py-4">
                     <dt className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-ink-3">
                       {fact.label}
                     </dt>
-                    <dd className="mt-1 font-bold leading-snug text-ink">{fact.value}</dd>
+                    <dd className="mt-1 text-[0.9375rem] font-bold leading-snug text-ink sm:text-base">{fact.value}</dd>
                   </div>
                 ))}
               </dl>

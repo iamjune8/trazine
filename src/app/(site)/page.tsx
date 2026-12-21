@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Europe & Asia Tour Packages from Mumbai | Travel Magazine (Travzine)",
   description:
-    "Travel Magazine Tours & Travels, Mumbai: Premium Luxury tours across Europe and Easy & Affordable holidays across Asia and the Gulf, with air tickets, visas and insurance.",
+    "Travel Magazine Tours & Travels, Mumbai: Europe tour packages and Asia and Gulf holidays, with air tickets, visas and travel insurance from one office.",
   path: "/",
   image: {
     url: "/og/travzine-home-v2-1200x627.jpg",
