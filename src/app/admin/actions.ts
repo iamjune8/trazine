@@ -2,77 +2,43 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isAdmin } from "@/lib/supabase/isAdmin";
+import type { LoginErrorCode } from "./login/messages";
 
-function fail(path: string, message: string): never {
-  redirect(`${path}?error=${encodeURIComponent(message)}`);
+/**
+ * Back to the login page with a fixed message code. The page shows its own
+ * text for each code, so a link can't put words on the page.
+ */
+function fail(code: LoginErrorCode): never {
+  redirect(`/admin/login?error=${code}`);
 }
 
 /**
- * Self-service signup, restricted to a single pre-agreed address. Anyone
- * else who finds this URL is rejected before Supabase is even called —
- * ADMIN_EMAIL is the only account this form will ever create.
+ * There is no sign-up: admin accounts are added in Supabase (Authentication
+ * → Users) and put on public.admin_users. Signing in only works for those.
  */
-export async function signUp(formData: FormData) {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const password = String(formData.get("password") ?? "");
-  const confirmPassword = String(formData.get("confirmPassword") ?? "");
-
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-
-  if (!adminEmail) {
-    fail("/admin/signup", "Admin signup isn't configured yet — set ADMIN_EMAIL.");
-  }
-  if (email !== adminEmail) {
-    fail("/admin/signup", "That email isn't authorised to create an admin account.");
-  }
-  if (password.length < 8) {
-    fail("/admin/signup", "Password must be at least 8 characters.");
-  }
-  if (password !== confirmPassword) {
-    fail("/admin/signup", "Passwords don't match.");
-  }
-
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
-
-  if (error) {
-    fail("/admin/signup", error.message);
-  }
-
-  if (data.session) {
-    redirect("/admin");
-  }
-
-  // Email confirmation is on for this project — signUp succeeded but there's
-  // no session yet.
-  redirect(
-    `/admin/login?message=${encodeURIComponent(
-      "Check your inbox to confirm your email, then log in.",
-    )}`,
-  );
-}
-
 export async function logIn(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
 
-  let signInFailed = false;
+  let outcome: "ok" | LoginErrorCode = "ok";
   try {
     const supabase = await createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       console.error("[admin/login] signInWithPassword error:", error.status, error.message);
-      signInFailed = true;
+      outcome = "credentials";
+    } else if (!(await isAdmin(supabase))) {
+      // A real account, but not an admin: don't leave it signed in.
+      await supabase.auth.signOut();
+      outcome = "not-admin";
     }
   } catch (err) {
-    console.error("[admin/login] signInWithPassword threw:", err);
-    fail("/admin/login", "Server error during login — check runtime logs.");
+    console.error("[admin/login] sign-in threw:", err);
+    outcome = "server";
   }
 
-  if (signInFailed) {
-    fail("/admin/login", "Incorrect email or password.");
-  }
-
+  if (outcome !== "ok") fail(outcome);
   redirect("/admin");
 }
 

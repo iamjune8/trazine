@@ -6,6 +6,8 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Don't announce the framework in every response header.
+  poweredByHeader: false,
   images: {
     // Every photo the site actually uses (the images.ts catalogue, plus
     // every destination/package/service image field) now lives under

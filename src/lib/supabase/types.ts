@@ -819,6 +819,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      is_admin: {
+        Args: never
+        Returns: boolean
+      }
       get_flight_ticket: {
         Args: { p_ticket_token: string }
         Returns: Json

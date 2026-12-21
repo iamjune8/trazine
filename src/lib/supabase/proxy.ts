@@ -1,10 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "./types";
+import { isAdmin } from "./isAdmin";
 
 /**
  * Refreshes the Supabase session cookie on every request and gates every
- * /admin route behind a logged-in user. Runs in src/proxy.ts (Next.js 16
+ * /admin route behind an admin account (signed in AND on the admin list). Runs in src/proxy.ts (Next.js 16
  * renamed `middleware` to `proxy` — see AGENTS.md).
  */
 export async function updateSession(request: NextRequest) {
@@ -38,9 +39,7 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims;
 
   const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
-  const isAuthRoute =
-    request.nextUrl.pathname.startsWith("/admin/login") ||
-    request.nextUrl.pathname.startsWith("/admin/signup");
+  const isAuthRoute = request.nextUrl.pathname.startsWith("/admin/login");
   // Supabase's password-recovery redirect lands here with the session token
   // in the URL fragment, which the server never sees — only the client-side
   // Supabase SDK can read and exchange it after the page loads. This route
@@ -50,18 +49,30 @@ export async function updateSession(request: NextRequest) {
   // need to still be on this page to set their new password.
   const isResetPasswordRoute = request.nextUrl.pathname.startsWith("/admin/reset-password");
 
-  if (isAdminRoute && !isAuthRoute && !isResetPasswordRoute && !user) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
-    return NextResponse.redirect(url);
+  const needsAdmin = isAdminRoute && !isAuthRoute && !isResetPasswordRoute;
+  // Only ask the database when the answer changes where the request goes.
+  const admin = user && (needsAdmin || isAuthRoute) ? await isAdmin(supabase) : false;
+
+  if (needsAdmin && !admin) {
+    return redirectTo(request, supabaseResponse, "/admin/login", user ? "not-admin" : undefined);
   }
 
-  // Already signed in — no reason to see the login/signup screens again.
-  if (isAuthRoute && user) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin";
-    return NextResponse.redirect(url);
+  // An admin who is already signed in has no reason to see the login screen.
+  // A signed-in account that isn't an admin stays on it (no loop back to
+  // /admin), so it can sign in with the admin account instead.
+  if (isAuthRoute && admin) {
+    return redirectTo(request, supabaseResponse, "/admin");
   }
 
   return supabaseResponse;
+}
+
+/** A redirect that keeps any session cookies the refresh above just set. */
+function redirectTo(request: NextRequest, refreshed: NextResponse, pathname: string, error?: string) {
+  const url = request.nextUrl.clone();
+  url.pathname = pathname;
+  url.search = error ? `?error=${error}` : "";
+  const response = NextResponse.redirect(url);
+  refreshed.cookies.getAll().forEach((cookie) => response.cookies.set(cookie));
+  return response;
 }

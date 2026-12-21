@@ -80,9 +80,7 @@ export default function ResetPasswordPage() {
 
     setStatus("success");
     await supabase.auth.signOut();
-    router.push(
-      `/admin/login?message=${encodeURIComponent("Password updated — log in with your new password.")}`,
-    );
+    router.push("/admin/login?message=password-updated");
   }
 
   return (
@@ -103,7 +101,7 @@ export default function ResetPasswordPage() {
         <div className="admin-glass admin-glow-ring rounded-2xl p-7 sm:p-9">
           <h1 className="text-2xl font-semibold text-admin-text">Set a new password</h1>
           <p className="mt-2 text-sm text-admin-text-3">
-            You're here from a password reset link — choose a new password below.
+            You&apos;re here from a password reset link — choose a new password below.
           </p>
 
           {status === "checking" ? (

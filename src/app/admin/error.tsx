@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { AdminButton, AdminButtonLink } from "@/components/admin/ui/AdminButton";
 
 /**
- * Covers /admin/login and /admin/signup, which sit outside the (dashboard)
+ * Covers /admin/login and /admin/reset-password, which sit outside the (dashboard)
  * route group and so aren't covered by its own error.tsx. Same reasoning as
  * that one: an unhandled throw here previously fell through to Next's
  * generic crash screen instead of a readable message.

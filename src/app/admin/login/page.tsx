@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AdminTextField } from "@/components/admin/ui/AdminField";
 import { AdminButton } from "@/components/admin/ui/AdminButton";
 import { Icon } from "@/components/ui/Icon";
 import { logIn } from "../actions";
+import { loginErrorText, loginMessageText } from "./messages";
 
-export const metadata: Metadata = { title: "Log in" };
+export const metadata: Metadata = { title: "Log in", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ error?: string; message?: string }> };
 
 export default async function AdminLoginPage({ searchParams }: Props) {
-  const { error, message } = await searchParams;
+  const params = await searchParams;
+  const error = loginErrorText(params.error);
+  const message = loginMessageText(params.message);
 
   return (
     <div className="flex min-h-dvh items-center justify-center px-5 py-16">
@@ -57,13 +59,6 @@ export default async function AdminLoginPage({ searchParams }: Props) {
             </AdminButton>
           </form>
         </div>
-
-        <p className="mt-6 text-center text-sm text-admin-text-3">
-          No account yet?{" "}
-          <Link href="/admin/signup" className="font-medium text-admin-violet hover:text-admin-pink">
-            Create the admin account
-          </Link>
-        </p>
       </div>
     </div>
   );
