@@ -13,7 +13,7 @@ import { guides } from "@/data/guides";
 export const metadata: Metadata = pageMetadata({
   title: "Travel Guides for Indian Travellers",
   description:
-    "Plain, sourced guides to Schengen visas and planning a first Europe trip from India, from a Mumbai travel house that files the visas and books the tickets.",
+    "Plain, sourced guides to Schengen visas and planning a first Europe trip from India, from a Mumbai travel company that files the visas and books the tickets.",
   path: "/guides",
   image: photo("planningFlatlay", 1200),
 });

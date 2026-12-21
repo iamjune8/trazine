@@ -60,7 +60,7 @@ export default async function FlightsPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="bg-ink pb-12 pt-28 sm:pt-32">
+      <section className="bg-navy pb-12 pt-8 sm:pt-10">
         <Container size="wide">
           <nav aria-label="Breadcrumb" className="text-sm text-paper/55">
             <Link href="/" className="transition-colors hover:text-paper">
@@ -96,7 +96,7 @@ export default async function FlightsPage({ searchParams }: Props) {
               key={search ? flightSearchHref(search) : "empty"}
               routes={routes}
               initial={search ?? undefined}
-              submitLabel={search ? "Modify search" : "Search flights"}
+              submitLabel="Search"
             />
           </CollapsibleSearch>
         </Container>

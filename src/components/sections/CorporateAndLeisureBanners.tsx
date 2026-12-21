@@ -21,10 +21,9 @@ export async function CorporateAndLeisureBanners() {
   if (services.length === 0) return null;
 
   return (
-    <Section tone="ink">
+    <Section tone="paper-2">
       <Container>
         <SectionHeading
-          onDark
           eyebrow="Beyond the itinerary"
           title="Two more ways we can help"
           lede="Not every trip is a bespoke circuit planned from scratch — some need a company account, others just a good template to start from."
@@ -33,7 +32,7 @@ export async function CorporateAndLeisureBanners() {
         <Stagger
           as="ul"
           className={cn(
-            "mt-16 grid grid-cols-1 gap-8 lg:mt-20",
+            "mt-12 grid grid-cols-1 gap-6 lg:mt-14",
             services.length > 1 ? "sm:grid-cols-2" : "sm:max-w-xl",
           )}
         >
@@ -43,7 +42,7 @@ export async function CorporateAndLeisureBanners() {
                 href={`/services#${service.slug}`}
                 className="group block focus-visible:outline-offset-4"
               >
-                <div className="relative aspect-[5/4] overflow-hidden bg-paper-3">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-paper-3">
                   <Image
                     src={photo(service.image!, 1200)}
                     alt={service.title}

@@ -45,7 +45,7 @@ function Unavailable({ backHref }: { backHref: string }) {
       </p>
       <Link
         href={backHref}
-        className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-brass-light"
+        className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-brass px-6 text-sm font-bold text-ink transition-colors hover:bg-brass-light"
       >
         <Icon name="chevron-left" size={16} />
         Back to flights
@@ -65,7 +65,7 @@ export default async function BookFlightPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="bg-ink pb-10 pt-28 sm:pt-32">
+      <section className="bg-navy pb-10 pt-8 sm:pt-10">
         <Container size="wide">
           <Link
             href={backHref}

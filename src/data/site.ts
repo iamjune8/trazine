@@ -16,7 +16,7 @@ export const site = {
   legalName: "Travel Magazine Tours & Travels",
   slogan: "Capture World, Page by Page",
   positioning:
-    "A travel house designing Premium Luxury circuits across Europe and Easy & Affordable journeys across Asia and the Gulf.",
+    "A Mumbai travel company arranging Premium Luxury circuits across Europe and Easy & Affordable journeys across Asia and the Gulf.",
 
   url: "https://travzine.in",
 

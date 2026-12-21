@@ -39,7 +39,7 @@ export default async function PackagesPage() {
   ]);
 
   return (
-    <Section className="pt-32 sm:pt-40">
+    <Section className="pt-10 sm:pt-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

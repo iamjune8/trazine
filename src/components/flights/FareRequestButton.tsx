@@ -52,7 +52,7 @@ export function FareRequestButton({
       <button
         type="button"
         onClick={open}
-        className="inline-flex min-h-[50px] cursor-pointer items-center justify-center rounded-full bg-brass px-7 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-brass-light"
+        className="inline-flex min-h-[50px] cursor-pointer items-center justify-center rounded-xl bg-brass px-7 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-brass-light"
       >
         Ask us for a fare
       </button>

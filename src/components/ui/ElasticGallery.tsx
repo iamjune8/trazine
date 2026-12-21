@@ -57,7 +57,7 @@ export function ElasticGallery({
             onFocus={() => setActiveId(item.id)}
             onTouchStart={() => setActiveId(item.id)}
             className={cn(
-              "group relative block overflow-hidden border border-line-2 bg-paper-3 outline-none",
+              "group relative block overflow-hidden rounded-2xl border border-line-2 bg-paper-3 outline-none",
               "focus-visible:ring-2 focus-visible:ring-brass-deep focus-visible:ring-offset-2",
               "transition-[flex-grow,filter] duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none",
               // The collapsed share is deliberately generous (1.6 vs the

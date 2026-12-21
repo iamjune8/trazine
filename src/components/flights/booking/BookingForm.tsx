@@ -256,7 +256,7 @@ export function BookingForm({
         <button
           type="submit"
           disabled={submitting}
-          className="mt-5 inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brass px-8 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors duration-200 hover:bg-ink hover:text-brass-light disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+          className="mt-5 inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brass px-8 text-[0.9375rem] font-bold text-ink transition-colors duration-200 hover:bg-brass-light disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
           {submitting ? "Sending…" : "Send booking request"}
           {submitting ? null : <Icon name="arrow-right" size={16} />}

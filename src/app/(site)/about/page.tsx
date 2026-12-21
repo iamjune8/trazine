@@ -10,7 +10,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { getSiteSettings } from "@/lib/content/siteSettings";
 import { pageCard } from "@/lib/ogCards";
 import { site } from "@/data/site";
@@ -18,9 +18,9 @@ import { site } from "@/data/site";
 export const metadata: Metadata = pageMetadata({
   title: "Travel Agency in Kurla West, Mumbai",
   description:
-    "About Travel Magazine Tours & Travels, a small Kurla West team planning Europe circuits and Asia and Gulf holidays from Mumbai, with one named consultant per trip.",
+    "About Travel Magazine Tours & Travels, a Mumbai travel company in Kurla West arranging Europe tours, Asia and Gulf holidays, air tickets, visas and travel insurance since 2020.",
   path: "/about",
-  image: pageCard("about", "Travel Magazine Tours & Travels — About: two disciplined tiers, one named consultant on every trip."),
+  image: pageCard("about", "Travel Magazine Tours & Travels — About: a Mumbai travel company since 2020."),
 });
 
 // Safety net alongside the admin's on-demand revalidatePath() calls: some
@@ -41,22 +41,56 @@ const destinationLinks = [
   { href: "/contact", label: "Contact our Kurla West office" },
 ] as const;
 
-const principles = [
+/** What the company does, one line each. Every item is a service on the site. */
+const services: readonly { icon: IconName; title: string; body: string }[] = [
   {
-    title: "Two tiers, known well",
-    body: "Not forty scattered destinations — two disciplined catalogues, Premium Luxury and Easy & Affordable, each with a clear reason to exist. Every itinerary is drawn by someone who has walked the route, argued about the hotels, and knows which morning to spend where.",
+    icon: "suitcase",
+    title: "Holiday packages",
+    body: "Premium Luxury tours across Europe and Easy & Affordable holidays across Asia and the Gulf, as fixed departures or private itineraries.",
   },
   {
-    title: "Fewer bases, longer stays",
-    body: "The commonest thing we do is talk people out of a fifth city. What replaces it — a slower route, an afternoon with nothing scheduled — is what people describe when they tell us about the trip afterwards.",
+    icon: "plane",
+    title: "Air tickets",
+    body: "International flight tickets from Mumbai, including discounted seats on selected routes.",
+  },
+  {
+    icon: "stamp",
+    title: "Visa assistance",
+    body: "Visa documents prepared and checked before filing, including Schengen visas.",
+  },
+  {
+    icon: "shield",
+    title: "Travel insurance and forex",
+    body: "Travel insurance, currency and forex cards arranged before departure.",
+  },
+  {
+    icon: "users",
+    title: "Group and corporate travel",
+    body: "Group tours, business trips, incentive travel and offsites.",
+  },
+  {
+    icon: "map-route",
+    title: "B2B partners",
+    body: "Itineraries, hotels and ground arrangements for travel agents and their customers.",
+  },
+];
+
+const principles = [
+  {
+    title: "Two clear catalogues",
+    body: "Premium Luxury tours across Europe and Easy & Affordable holidays across Asia and the Gulf, each planned by a team that knows the routes, the hotels and the best time of year to go.",
+  },
+  {
+    title: "Visas and tickets handled",
+    body: "Visa documents are checked before they are filed, and flights, hotels, transfers and attraction tickets are booked and confirmed before departure.",
   },
   {
     title: "Costs stated plainly",
-    body: "Every proposal names the hotels, lists what is included and states what is not. If something is excluded because it is genuinely better bought locally, we say so rather than quietly leaving it out.",
+    body: "Every quote names the hotels, lists what is included and states what is not.",
   },
   {
-    title: "One person, start to finish",
-    body: "The consultant who takes your first call plans the trip, guides your visa paperwork and is reachable while you are travelling. Nobody is handed to a queue once the invoice clears.",
+    title: "Support from start to finish",
+    body: "The team that takes your enquiry plans the trip, guides your visa paperwork and stays reachable on WhatsApp while you are travelling.",
   },
 ];
 
@@ -81,57 +115,51 @@ export default async function AboutPage() {
         imageAlt="A globe and a stack of travel guides on a sunlit desk"
         objectPosition="55% 15%"
         eyebrow="About us"
-        title="A travel house, not a booking counter"
-        lede="We are a small team in Kurla West, Mumbai who spend most of our week on two kinds of journey — grand European circuits and easy, affordable escapes across Asia and the Gulf — and the paperwork that stands between our clients and them."
+        title="A Mumbai travel company since 2020"
+        lede="From our office in Kurla West, Travel Magazine Tours & Travels arranges Premium Luxury tours across Europe and Easy & Affordable holidays across Asia and the Gulf, with the flights, visas and insurance that go with them."
         breadcrumb={[{ label: "Home", href: "/" }]}
         breadcrumbLabel="About"
       />
 
-      {/* Story */}
+      {/* What we do */}
       <Section>
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <Reveal>
-                <p className="font-display text-[length:var(--step-h3)] leading-[1.4] text-ink">
-                  Travel Magazine Tours & Travels began in 2020 with a ticketing desk, a landline
-                  and a stubborn view about how much of a holiday should be left
-                  to chance.
+                <p className="eyebrow">What we do</p>
+                <h2 className="font-display mt-4 text-[length:var(--step-h2)]">
+                  Founded in 2020 in Kurla West, Mumbai
+                </h2>
+                <p className="mt-5 text-lg text-ink-2">
+                  {site.name} arranges holidays, air tickets, visas and travel insurance
+                  for travellers from Mumbai and across India.
                 </p>
               </Reveal>
 
-              <Reveal delay={0.1} className="prose-body mt-9 text-lg text-ink-2">
-                <p>
-                  The business grew the way most good ones in this trade do —
-                  slowly, and almost entirely by referral. A family we sent to
-                  Switzerland told their neighbours. A couple whose Schengen file
-                  we rebuilt after a refusal told their office. Today, the
-                  majority of the people who walk into our Kurla office were
-                  sent by someone we have already travelled.
-                </p>
-                <p>
-                  Along the way we narrowed rather than widened. We used to sell
-                  everywhere. We now sell two clear kinds of journey — Premium
-                  Luxury circuits across Europe, and Easy &amp; Affordable escapes
-                  across Asia and the Gulf — because those are the trips we can
-                  speak about from the inside, country by country, and because a
-                  recommendation is only worth anything if the person making it
-                  knows what they are choosing between.
-                </p>
-                <p>
-                  The rest of the work is unglamorous and it is where most of our
-                  hours go: visa paperwork that is right the first time, fares that
-                  do not need a day of backtracking, and the handful of tickets —
-                  a mountain railway, a studio tour, a sunset deck — that are
-                  gone three months before anyone thinks to ask for them.
-                </p>
-              </Reveal>
+              <Stagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2">
+                {services.map((service) => (
+                  <StaggerItem
+                    as="li"
+                    key={service.title}
+                    className="flex gap-4 rounded-2xl border border-line bg-paper p-5"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-soft text-navy">
+                      <Icon name={service.icon} size={20} />
+                    </span>
+                    <div>
+                      <h3 className="font-bold text-ink">{service.title}</h3>
+                      <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">{service.body}</p>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </Stagger>
             </div>
 
-            <Reveal scale delay={0.15} className="lg:col-span-5 lg:col-start-8">
+            <Reveal scale delay={0.15} className="lg:col-span-5">
               <ParallaxImage
                 image="officeInterior"
-                alt="The studio in Kurla West, glass partitions and quiet meeting rooms"
+                alt="The office in Kurla West, with glass partitions and meeting rooms"
                 aspect="aspect-[4/5]"
                 sizes="(max-width: 1024px) 100vw, 38vw"
               />
@@ -159,7 +187,7 @@ export default async function AboutPage() {
       <Section tone="paper-2">
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="eyebrow">Who runs it</p>
+            <p className="eyebrow">Owner</p>
             <h2 className="font-display mt-4 text-[length:var(--step-h2)]">
               {site.owner.name}
             </h2>
@@ -188,7 +216,7 @@ export default async function AboutPage() {
         <Container>
           <SectionHeading
             eyebrow="How we work"
-            title="Four things we will not compromise on"
+            title="What you can expect from us"
           />
 
           <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-14 md:grid-cols-2">
@@ -215,15 +243,13 @@ export default async function AboutPage() {
       <Section>
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="eyebrow">Where we plan holidays from</p>
+            <p className="eyebrow">Destinations and services</p>
             <h2 className="font-display mt-4 text-[length:var(--step-h2)]">
               Holidays we plan from Mumbai
             </h2>
             <p className="mt-5 text-lg text-ink-2">
-              Our fixed-departure packages leave from Mumbai, and every trip we
-              build starts with a conversation at our Kurla West office. Here
-              is where to begin, whether you are planning a Europe circuit, an
-              escape in Asia or the Gulf, or the paperwork around either.
+              Our fixed-departure packages leave from Mumbai. Choose a
+              destination or service below, or contact our Kurla West office.
             </p>
           </Reveal>
 
@@ -243,9 +269,9 @@ export default async function AboutPage() {
 
       <CTABand
         image="swissPeaksAboveCloud"
-        eyebrow="Say hello"
-        title="Come in, or call. Either works."
-        body="Most of our clients start with a twenty-minute conversation about dates and budget. No obligation, and nothing is drawn up until we understand what you actually want."
+        eyebrow="Contact us"
+        title="Visit our Kurla West office or call us"
+        body="Tell us your destination, travel dates and budget, and we will send an itemised quote within one working day."
         source="about"
       />
     </>

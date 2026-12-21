@@ -31,7 +31,7 @@ const offers: Offer[] = [
     icon: "map-route",
     title: "Land packages",
     summary:
-      "Itineraries, hotels and on-the-ground arrangements for the trips your customers ask you for, planned by a named consultant.",
+      "Itineraries, hotels and on-the-ground arrangements for the trips your customers ask you for, planned by our team.",
     points: [
       "Day-by-day itineraries with hotels named and inclusions listed",
       "Transfers, sightseeing and timed-entry tickets arranged for you",
@@ -153,7 +153,7 @@ export default async function B2BPartnersPage() {
                     <li key={d.slug}>
                       <Link
                         href={`/destinations/${d.slug}`}
-                        className="inline-block border border-line-2 px-4 py-2 text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper"
+                        className="inline-block border border-line-2 px-4 py-2 text-ink transition-colors duration-200 hover:border-brass hover:bg-brass hover:text-ink"
                       >
                         {d.name}
                       </Link>

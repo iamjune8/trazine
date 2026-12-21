@@ -67,7 +67,7 @@ export function StickyMobileBar({
       <button
         type="button"
         onClick={() => open({ destination, source })}
-        className="flex min-h-[52px] flex-[1.4] items-center justify-center gap-2 bg-ink text-sm font-medium text-paper transition-colors active:bg-ink/90"
+        className="flex min-h-[52px] flex-[1.4] items-center justify-center gap-2 bg-brass text-sm font-bold text-ink transition-colors active:bg-brass-light"
       >
         Enquire
       </button>

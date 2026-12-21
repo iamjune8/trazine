@@ -106,7 +106,7 @@ export const howManyCountriesFirstEuropeTrip: Guide = {
     { type: "h2", text: "Want a route built for you?" },
     {
       type: "p",
-      text: "We plan Europe as one journey, not a list of cities. One named consultant chooses the countries with you, shapes the route and handles the visa and tickets. [Tell us your dates](/contact), or see our [Europe destination page](/destinations/europe).",
+      text: "We plan Europe as one journey, not a list of cities. Our team chooses the countries with you, shapes the route and handles the visa and tickets. [Tell us your dates](/contact), or see our [Europe destination page](/destinations/europe).",
     },
   ],
   disclaimer:

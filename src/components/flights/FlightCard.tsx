@@ -37,7 +37,7 @@ export function FlightCard({
       <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-[11rem_1fr_auto] lg:items-center lg:gap-8">
         <div className="flex items-center gap-3">
           <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-sm font-bold tracking-wide text-brass-light"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy text-sm font-bold tracking-wide text-paper"
             aria-hidden="true"
           >
             {fare.airlineCode || fare.airlineName.slice(0, 2).toUpperCase()}
@@ -61,7 +61,7 @@ export function FlightCard({
               {fare.stops > 0 ? (
                 <span className="absolute left-1/2 -top-[3px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-brass" />
               ) : null}
-              <span className="absolute -right-0.5 -top-[3px] h-[7px] w-[7px] rounded-full bg-ink" />
+              <span className="absolute -right-0.5 -top-[3px] h-[7px] w-[7px] rounded-full bg-navy" />
             </div>
             <p className={cn("text-xs", fare.stops === 0 ? "text-success" : "text-ink-3")}>
               {formatStops(fare.stops, fare.via)}
@@ -93,7 +93,7 @@ export function FlightCard({
             aria-pressed={selected || undefined}
             className={cn(
               "inline-flex min-h-[46px] min-w-[7.5rem] cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-200",
-              selected ? "bg-ink text-brass-light" : "bg-brass text-ink hover:bg-ink hover:text-brass-light",
+              selected ? "bg-brass-light text-ink ring-2 ring-ink/15" : "bg-brass text-ink hover:bg-brass-light",
             )}
           >
             {selected ? <Icon name="check" size={16} /> : null}

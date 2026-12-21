@@ -39,7 +39,7 @@ const SERVICE_IMAGES: Partial<Record<string, PhotoKey>> = {
 export const metadata: Metadata = pageMetadata({
   title: "Visa & Flight Services from Mumbai",
   description:
-    "Visa assistance, flight ticketing, travel insurance, forex and custom itinerary design for travellers from Mumbai. One named consultant from start to finish.",
+    "Visa assistance, flight ticketing, travel insurance, forex and custom itinerary design for travellers from Mumbai. Handled by our team in Kurla West, Mumbai.",
   path: "/services",
   image: pageCard("services", "Travel Magazine Tours & Travels — Services: the difficult parts, handled."),
 });
@@ -228,8 +228,8 @@ export default async function ServicesPage() {
               <SectionHeading
                 onDark
                 eyebrow="The process"
-                title="What working with us actually looks like"
-                lede="No account managers, no ticketing queue, no being passed on once the invoice clears."
+                title="How a booking works"
+                lede="Three steps from your first enquiry to confirmed tickets, visas and hotels."
               />
               <Reveal delay={0.15} className="mt-12 hidden lg:block">
                 <ParallaxImage

@@ -49,14 +49,13 @@ export function CoverSearch({ destinations, onSearch }: SearchPanelProps) {
     <form onSubmit={submit} aria-label="Travel insurance and forex">
       <ChoicePills name="What you need" options={coverNeeds} value={need} onChange={setNeed} />
 
-      <CellRow className="mt-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:divide-x lg:divide-line">
+      <CellRow className="mt-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))_auto]">
         <SelectCell
           label="Travelling to"
           value={place}
           options={places}
           onChange={setPlace}
           hint="Schengen cover meets the €30,000 rule"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <DateCell
           label="Leaving on"
@@ -64,18 +63,16 @@ export function CoverSearch({ destinations, onSearch }: SearchPanelProps) {
           min={today}
           onChange={setDepart}
           hint={weekdayOf(depart)}
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <DateCell label="Back on" value={back} min={depart || today} onChange={setBack} hint={weekdayOf(back)} />
         <TravellersCell value={travellers} onChange={setTravellers} />
+        <SearchButton className="sm:col-span-2 lg:col-span-1 lg:min-h-[96px] lg:w-36">Get quote</SearchButton>
       </CellRow>
 
-      <p className="mt-4 inline-flex items-center gap-2 text-sm text-ink-2">
-        <Icon name="check" size={16} className="text-brass" />
+      <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-2">
+        <Icon name="check" size={16} className="text-navy" />
         Cover and currency arranged with the rest of your trip
       </p>
-
-      <SearchButton>Get a quote</SearchButton>
     </form>
   );
 }

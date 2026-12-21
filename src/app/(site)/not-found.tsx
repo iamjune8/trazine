@@ -7,7 +7,7 @@ export default async function NotFound() {
   const destinations = await getDestinations();
 
   return (
-    <div className="pb-24 pt-40 sm:pt-48">
+    <div className="pb-24 pt-16 sm:pt-24">
       <Container>
         <p className="eyebrow">Error 404</p>
         <h1 className="font-display mt-6 max-w-[14ch] text-[length:var(--step-h1)]">

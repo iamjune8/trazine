@@ -14,7 +14,6 @@ import {
   ChoicePills,
   DateCell,
   SearchButton,
-  SelectCell,
   TextCell,
   TravellersCell,
 } from "./SearchFields";
@@ -42,7 +41,7 @@ export type FlightSearchInitial = {
 export function FlightSearch({
   routes = [],
   initial,
-  submitLabel = "Search flights",
+  submitLabel = "Search",
 }: {
   routes?: readonly LiveRoute[];
   initial?: FlightSearchInitial;
@@ -104,7 +103,7 @@ export function FlightSearch({
     <form onSubmit={submit} aria-label="Search flights">
       <ChoicePills name="Trip type" options={TRIP_TYPES} value={tripType} onChange={setTripType} />
 
-      <CellRow className="relative mt-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.5fr_1fr_1fr_0.85fr_0.95fr] lg:divide-x lg:divide-line">
+      <CellRow className="relative mt-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.15fr)_auto]">
         <TextCell
           label="From"
           value={from}
@@ -112,7 +111,6 @@ export function FlightSearch({
           suggestions={options.map((option) => option.label)}
           placeholder="City or airport"
           hint="Departure city"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <div className="relative">
           <button
@@ -122,9 +120,9 @@ export function FlightSearch({
               setTo(from);
             }}
             aria-label="Swap from and to"
-            className="absolute -top-5 right-5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line-2 bg-paper text-ink shadow-sm transition-colors hover:border-brass hover:bg-brass sm:-left-5 sm:right-auto sm:top-1/2 sm:-translate-y-1/2"
+            className="absolute -top-[1.875rem] right-5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-paper bg-brass text-ink shadow-[0_6px_16px_-6px_rgba(176,128,0,0.8)] transition-[transform,background-color] duration-200 hover:bg-brass-light active:scale-95 sm:-left-7 sm:right-auto sm:top-1/2 sm:-translate-y-1/2"
           >
-            <Icon name="swap" size={18} />
+            <Icon name="swap" size={16} />
           </button>
           <TextCell
             label="To"
@@ -133,7 +131,7 @@ export function FlightSearch({
             suggestions={toSuggestions}
             placeholder="City or airport"
             hint="Arrival city"
-            className="sm:border-b sm:border-line sm:pl-8 lg:border-b-0"
+            className="sm:pl-6"
           />
         </div>
         <DateCell label="Departure" value={depart} min={today} onChange={setDepart} hint={weekdayOf(depart)} />
@@ -149,46 +147,56 @@ export function FlightSearch({
           <button
             type="button"
             onClick={() => setTripType("Round trip")}
-            className="flex min-h-[76px] cursor-pointer flex-col justify-center gap-1 px-4 py-3 text-left transition-colors hover:bg-paper-2 sm:min-h-[104px] sm:px-5 sm:py-4"
+            className="relative flex min-h-[74px] cursor-pointer flex-col justify-center rounded-xl border border-dashed border-line-2 px-4 pb-2.5 pt-3.5 text-left transition-colors hover:border-navy hover:bg-navy-soft/50 sm:min-h-[96px] sm:px-5"
           >
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-ink-3">Return</span>
-            <span className="text-sm leading-snug text-ink-3">Tap to add a return date</span>
+            <span className="absolute -top-2.5 left-3 bg-paper px-1.5 text-[0.8125rem] font-semibold leading-5 text-ink-2">
+              Return
+            </span>
+            <span className="text-[0.9375rem] font-semibold leading-snug text-ink-3">Tap to add a return date</span>
           </button>
         )}
-        <TravellersCell value={travellers} onChange={setTravellers} />
-        <SelectCell label="Cabin class" value={cabin} options={cabinClasses} onChange={setCabin} hint="Seat class" />
+        <TravellersCell
+          value={travellers}
+          onChange={setTravellers}
+          cabin={{ value: cabin, options: cabinClasses, onChange: setCabin }}
+          className="sm:col-span-2 lg:col-span-1"
+        />
+        <SearchButton className="sm:col-span-2 lg:col-span-5 xl:col-span-1 xl:w-40">{submitLabel}</SearchButton>
       </CellRow>
 
       {error ? (
-        <p role="alert" className="mt-3 text-sm font-medium text-danger">
+        <p role="alert" className="mt-4 text-sm font-semibold text-danger">
           {error}
         </p>
       ) : routes.length > 0 ? (
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <span className="mr-1 inline-flex items-center gap-1.5 font-medium text-ink">
-            <Icon name="sparkle" size={15} className="text-brass" />
-            Special fares on
-          </span>
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5 rounded-2xl bg-gradient-to-r from-success/10 via-navy-soft to-paper px-4 py-3">
+          <div className="mr-2 leading-tight">
+            <span className="inline-block rounded-md bg-navy px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-paper">
+              Seats left
+            </span>
+            <p className="mt-1 font-extrabold text-ink">Special fares</p>
+          </div>
           {routes.slice(0, 4).map((route) => (
             <Link
               key={`${route.originCode}-${route.destinationCode}`}
               href={flightSearchHref({ from: route.originCode, to: route.destinationCode, date: route.nextDate })}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line-2 px-3 text-ink-2 transition-colors hover:border-brass hover:bg-brass/15 hover:text-ink"
+              className="inline-flex min-h-[48px] flex-col justify-center rounded-xl border border-line bg-paper px-3.5 py-1.5 leading-tight transition-colors hover:border-navy hover:shadow-[0_8px_20px_-12px_rgba(20,42,140,0.6)]"
             >
-              {route.originCode} → {route.destinationCode}
-              <span className="text-ink-3">from</span>
-              <span className="font-semibold text-ink">{formatInr(route.lowestFareInr)}</span>
+              <span className="text-sm font-bold text-ink">
+                {route.originCode} → {route.destinationCode}
+              </span>
+              <span className="text-[0.8125rem] text-ink-3">
+                from <span className="font-bold text-success">{formatInr(route.lowestFareInr)}</span>
+              </span>
             </Link>
           ))}
         </div>
       ) : (
-        <p className="mt-4 inline-flex items-center gap-2 text-sm text-ink-2">
-          <Icon name="check" size={16} className="text-brass" />
+        <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink-2">
+          <Icon name="check" size={16} className="text-navy" />
           Only flights with seats left are shown
         </p>
       )}
-
-      <SearchButton>{submitLabel}</SearchButton>
     </form>
   );
 }

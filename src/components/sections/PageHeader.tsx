@@ -27,10 +27,10 @@ export function PageHeader({
   breadcrumbLabel?: string;
 }) {
   return (
-    <header className="border-b border-line bg-paper pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
+    <header className="border-b border-line bg-paper-2 pb-12 pt-10 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-16">
       <Container>
         {breadcrumb?.length ? (
-          <nav aria-label="Breadcrumb" className="mb-9">
+          <nav aria-label="Breadcrumb" className="mb-7">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-3">
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href} className="flex items-center gap-2">
@@ -58,11 +58,11 @@ export function PageHeader({
           text={title}
           as="h1"
           delay={0.12}
-          className="font-display mt-6 max-w-[16ch] text-[length:var(--step-h1)] text-ink"
+          className="font-display mt-4 max-w-[20ch] text-[length:var(--step-h1)] text-ink"
         />
 
         {lede ? (
-          <Reveal delay={0.3} className="mt-8 max-w-2xl">
+          <Reveal delay={0.3} className="mt-5 max-w-2xl">
             <p className="text-lg leading-relaxed text-ink-2">{lede}</p>
           </Reveal>
         ) : null}

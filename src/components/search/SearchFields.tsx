@@ -1,29 +1,31 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import { travellersLabel, type Travellers } from "@/data/searchOptions";
 
 /**
- * The cells of the homepage search bar: a small caption, a large value and a
- * hint line, in the style of a booking site's search row. Every cell wraps a
- * native control (select, date or text input), so the phone's own picker
- * opens on tap and screen readers get a real labelled form field.
+ * The cells of the search card: each is its own bordered box with the label
+ * sitting on the top border, a large bold value and a hint line, in the
+ * style of a booking site's search row. Every cell wraps a native control
+ * (select, date or text input), so the phone's own picker opens on tap and
+ * screen readers get a real labelled form field.
  */
 
 const CELL =
-  "group relative flex min-h-[76px] flex-col justify-center gap-0.5 px-4 py-3 text-left sm:min-h-[104px] sm:gap-1 sm:px-5 sm:py-4 transition-colors duration-200 hover:bg-paper-2 focus-within:bg-paper-2";
-const CAPTION = "flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-3";
+  "group relative flex min-h-[74px] flex-col justify-center gap-0.5 rounded-xl border border-line-2 bg-paper px-4 pb-2.5 pt-3.5 text-left sm:min-h-[96px] sm:px-5 transition-[border-color,box-shadow] duration-200 hover:border-navy-line focus-within:border-navy focus-within:shadow-[0_0_0_3px_rgba(20,42,140,0.12)]";
+const CAPTION =
+  "absolute -top-2.5 left-3 flex items-center gap-1 bg-paper px-1.5 text-[0.8125rem] font-semibold leading-5 text-ink-2";
 const VALUE =
   "w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent font-display leading-tight text-ink outline-none placeholder:text-ink-3/70";
-const HINT = "hidden truncate text-sm text-ink-3 sm:block";
+const HINT = "truncate text-[0.8125rem] text-ink-3 sm:text-sm";
 
 function Caption({ children, chevron = true }: { children: ReactNode; chevron?: boolean }) {
   return (
     <span className={CAPTION}>
       {children}
-      {chevron ? <Icon name="chevron-down" size={14} className="text-brass" aria-hidden="true" /> : null}
+      {chevron ? <Icon name="chevron-down" size={14} className="text-navy" aria-hidden="true" /> : null}
     </span>
   );
 }
@@ -51,7 +53,7 @@ export function SelectCell({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(VALUE, "text-[1.3rem] sm:text-[1.5rem]")}
+        className={cn(VALUE, "text-[1.2rem] sm:text-[1.3rem] xl:text-[1.4rem]")}
       >
         {placeholder ? (
           <option value="" disabled>
@@ -97,7 +99,7 @@ export function TextCell({
         placeholder={placeholder}
         autoComplete="off"
         onChange={(e) => onChange(e.target.value)}
-        className={cn(VALUE, "cursor-text text-[1.25rem] sm:text-[1.35rem]")}
+        className={cn(VALUE, "cursor-text text-[1.2rem] sm:text-[1.3rem] xl:text-[1.4rem]")}
       />
       <datalist id={listId}>
         {suggestions.map((item) => (
@@ -124,19 +126,53 @@ export function DateCell({
   hint?: string;
   className?: string;
 }) {
+  const parts = dateParts(value);
   return (
-    <label className={cn(CELL, className)}>
+    <label className={cn(CELL, "cursor-pointer", className)}>
       <Caption>{label}</Caption>
+      <span aria-hidden="true" className="font-display flex items-baseline gap-1.5 leading-tight text-ink">
+        {parts ? (
+          <>
+            <span className="text-[1.55rem] sm:text-[1.85rem]">{parts.day}</span>
+            <span className="text-base sm:text-lg">{parts.rest}</span>
+          </>
+        ) : (
+          <span className="text-base text-ink-3">Pick a date</span>
+        )}
+      </span>
+      {/* The real control covers the cell but is invisible: the big date above
+          is what shows, and a tap or click anywhere opens the native picker. */}
       <input
         type="date"
         value={value}
         min={min}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(VALUE, "text-[1.15rem]")}
+        onClick={openPicker}
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-xl opacity-0"
       />
       {hint ? <span className={HINT}>{hint}</span> : null}
     </label>
   );
+}
+
+/** "2027-01-05" → { day: "5", rest: "Jan ’27" } for the big date display. */
+function dateParts(iso: string): { day: string; rest: string } | null {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return null;
+  const monthName = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-IN", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  return { day: String(day), rest: `${monthName} ’${String(year).slice(2)}` };
+}
+
+/** Opens the browser's date picker on a click anywhere in the cell. */
+function openPicker(event: MouseEvent<HTMLInputElement>) {
+  try {
+    event.currentTarget.showPicker();
+  } catch {
+    // Older browsers have no showPicker; the native control still opens on tap.
+  }
 }
 
 function Counter({
@@ -155,11 +191,11 @@ function Counter({
   onChange: (value: number) => void;
 }) {
   const button =
-    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line-2 text-ink transition-colors hover:border-brass disabled:cursor-not-allowed disabled:opacity-40";
+    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line-2 text-navy transition-colors hover:border-navy hover:bg-navy-soft disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <div className="flex items-center justify-between gap-6 py-3">
       <div>
-        <p className="font-medium text-ink">{label}</p>
+        <p className="font-bold text-ink">{label}</p>
         <p className="text-sm text-ink-3">{note}</p>
       </div>
       <div className="flex items-center gap-3">
@@ -172,7 +208,7 @@ function Counter({
         >
           <Icon name="minus" size={16} />
         </button>
-        <span className="w-5 text-center font-medium tabular-nums text-ink" aria-live="polite">
+        <span className="w-5 text-center font-bold tabular-nums text-ink" aria-live="polite">
           {value}
         </span>
         <button
@@ -189,15 +225,24 @@ function Counter({
   );
 }
 
+type CabinChoice = {
+  value: string;
+  options: readonly string[];
+  onChange: (value: string) => void;
+};
+
+/** Travellers, and optionally the cabin class, in one cell with a pop-over. */
 export function TravellersCell({
   value,
   onChange,
   hint,
+  cabin,
   className,
 }: {
   value: Travellers;
   onChange: (value: Travellers) => void;
   hint?: string;
+  cabin?: CabinChoice;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -231,17 +276,19 @@ export function TravellersCell({
         aria-controls={panelId}
         className={cn(CELL, "w-full cursor-pointer")}
       >
-        <Caption>Travellers</Caption>
-        <span className="font-display text-[1.3rem] leading-tight text-ink sm:text-[1.5rem]">
-          {total} <span className="text-lg">{total === 1 ? "Traveller" : "Travellers"}</span>
+        <Caption>{cabin ? "Travellers & class" : "Travellers"}</Caption>
+        <span className="font-display text-[1.2rem] leading-tight text-ink sm:text-[1.3rem] xl:text-[1.4rem]">
+          {total} <span className="text-base sm:text-lg">{total === 1 ? "Traveller" : "Travellers"}</span>
         </span>
-        <span className={HINT}>{hint ?? travellersLabel(value)}</span>
+        <span className={cn(HINT, cabin && "font-semibold uppercase tracking-[0.04em]")}>
+          {cabin ? cabin.value : (hint ?? travellersLabel(value))}
+        </span>
       </button>
 
       {open ? (
         <div
           id={panelId}
-          className="absolute right-0 top-full z-30 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-paper p-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]"
+          className="absolute right-0 top-full z-30 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-paper p-5 shadow-[0_24px_50px_-20px_rgba(12,26,99,0.4)]"
         >
           <div className="divide-y divide-line">
             <Counter
@@ -261,10 +308,18 @@ export function TravellersCell({
               onChange={(children) => onChange({ ...value, children })}
             />
           </div>
+          {cabin ? (
+            <div className="mt-2 border-t border-line pt-4">
+              <p className="font-bold text-ink">Cabin class</p>
+              <div className="mt-3">
+                <ChoicePills name="Cabin class" options={cabin.options} value={cabin.value} onChange={cabin.onChange} />
+              </div>
+            </div>
+          ) : null}
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="mt-3 w-full cursor-pointer rounded-full bg-ink py-3 text-sm font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-ink-2"
+            className="mt-4 w-full cursor-pointer rounded-xl bg-brass py-3 text-sm font-bold text-ink transition-colors hover:bg-brass-light"
           >
             Done
           </button>
@@ -274,7 +329,7 @@ export function TravellersCell({
   );
 }
 
-/** A row of pill-shaped single-choice options, like "One way / Round trip". */
+/** A row of radio-style single-choice options, like "One way / Round trip". */
 export function ChoicePills<T extends string>({
   name,
   options,
@@ -287,7 +342,7 @@ export function ChoicePills<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-1.5">
       {options.map((option) => {
         const checked = option === value;
         return (
@@ -298,20 +353,18 @@ export function ChoicePills<T extends string>({
             aria-checked={checked}
             onClick={() => onChange(option)}
             className={cn(
-              "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-              checked
-                ? "border-brass bg-brass/10 text-ink"
-                : "border-line-2 text-ink-2 hover:border-brass/60",
+              "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-3.5 text-[0.9375rem] font-bold transition-colors",
+              checked ? "bg-navy-soft text-navy" : "text-ink-2 hover:bg-paper-2 hover:text-ink",
             )}
           >
             <span
               className={cn(
-                "flex h-4 w-4 items-center justify-center rounded-full border",
-                checked ? "border-brass bg-brass" : "border-line-2",
+                "flex h-[18px] w-[18px] items-center justify-center rounded-full border-2",
+                checked ? "border-navy" : "border-ink-3/60",
               )}
               aria-hidden="true"
             >
-              {checked ? <span className="h-1.5 w-1.5 rounded-full bg-paper" /> : null}
+              {checked ? <span className="h-2 w-2 rounded-full bg-navy" /> : null}
             </span>
             {option}
           </button>
@@ -321,31 +374,26 @@ export function ChoicePills<T extends string>({
   );
 }
 
-/** The big search button that sits over the bottom edge of the card. */
-export function SearchButton({ children }: { children: ReactNode }) {
+/**
+ * The navy search button. It is the last item of the cell grid: a full-width
+ * bar on phones, a tall block at the end of the row on wide screens.
+ */
+export function SearchButton({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="relative z-10 -mb-7 mt-6 flex justify-center">
-      <button
-        type="submit"
-        className="inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-3 whitespace-nowrap rounded-full bg-brass px-8 text-base sm:w-auto sm:px-12 font-semibold uppercase tracking-[0.16em] text-ink shadow-[0_14px_30px_-12px_rgba(245,184,0,0.7)] transition-[transform,background-color] duration-200 hover:bg-brass-light active:scale-[0.98] lg:px-16 sm:text-lg"
-      >
-        <Icon name="search" size={20} />
-        {children}
-      </button>
-    </div>
-  );
-}
-
-/** Wraps cells into the bordered row. Columns are set by the caller. */
-export function CellRow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div
+    <button
+      type="submit"
       className={cn(
-        "grid divide-y divide-line rounded-2xl border border-line-2 bg-paper sm:divide-y-0",
+        "inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-brass px-6 text-base font-extrabold uppercase tracking-[0.06em] text-ink shadow-[0_14px_30px_-14px_rgba(176,128,0,0.85)] transition-[transform,background-color] duration-200 hover:bg-brass-light active:scale-[0.98] sm:text-lg xl:min-h-[96px]",
         className,
       )}
     >
+      <Icon name="search" size={20} />
       {children}
-    </div>
+    </button>
   );
+}
+
+/** Lays the cells out as a grid of separate boxes. Columns are set by the caller. */
+export function CellRow({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("grid gap-x-3 gap-y-5 sm:gap-x-4", className)}>{children}</div>;
 }

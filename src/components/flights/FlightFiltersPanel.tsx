@@ -86,7 +86,7 @@ export function FlightFiltersPanel({
                 onClick={() => onChange({ ...filters, times: toggle(filters.times, bucket.id) })}
                 className={cn(
                   "min-h-[44px] cursor-pointer rounded-xl border px-2 text-xs font-medium transition-colors",
-                  on ? "border-ink bg-ink text-brass-light" : "border-line-2 text-ink-2 hover:border-ink",
+                  on ? "border-brass bg-brass text-ink" : "border-line-2 text-ink-2 hover:border-navy",
                 )}
               >
                 {bucket.label}

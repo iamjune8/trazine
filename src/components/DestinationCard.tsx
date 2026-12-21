@@ -38,7 +38,7 @@ export function DestinationCard({
       href={`/destinations/${destination.slug}`}
       className={cn("group block focus-visible:outline-offset-4", className)}
     >
-      <div className={cn("relative overflow-hidden bg-paper-3", aspect)}>
+      <div className={cn("relative overflow-hidden rounded-2xl bg-paper-3", aspect)}>
         <Image
           src={photo(destination.cardImage ?? destination.heroImage)}
           alt={`${destination.name} — ${destination.tagline}`}

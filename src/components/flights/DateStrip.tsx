@@ -52,7 +52,7 @@ export function DateStrip({
                   aria-current={current ? "date" : undefined}
                   className={cn(
                     base,
-                    current ? "border-ink bg-ink text-brass-light" : "border-line bg-paper-2 text-ink-3",
+                    current ? "border-brass bg-brass text-ink" : "border-line bg-paper-2 text-ink-3",
                   )}
                 >
                   {content}

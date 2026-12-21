@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Playfair_Display, Nunito } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
 
@@ -20,21 +20,23 @@ import { getSiteSettings } from "@/lib/content/siteSettings";
 import { jsonLdScript } from "@/lib/utils";
 
 /**
- * Playfair Display carries every heading; Inter carries everything else.
- * Both are loaded as variable fonts through next/font, so they are self-hosted
- * with the build, preloaded, and swap without shifting layout.
+ * Nunito carries the whole site, headings and text alike; Playfair Display
+ * is kept only for the "Travel Magazine" wordmark. Both load through
+ * next/font, so they are self-hosted with the build and swap without
+ * shifting layout.
  */
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
   display: "swap",
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description:
-    "A travel house designing a Premium Luxury circuit across the whole of Europe and Easy & Affordable journeys to Dubai, Bali, Thailand, Vietnam, Malaysia, Singapore, the Maldives, Sri Lanka, Nepal and Kenya. Itinerary design, visa assistance, IATA ticketing and support throughout.",
+    "A Mumbai travel company arranging a Premium Luxury circuit across the whole of Europe and Easy & Affordable journeys to Dubai, Bali, Thailand, Vietnam, Malaysia, Singapore, the Maldives, Sri Lanka, Nepal and Kenya. Itinerary design, visa assistance, flight ticketing and support throughout.",
   keywords: [
     "travel agency India",
     "Europe tour packages from India",
@@ -176,7 +178,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${playfair.variable} ${inter.variable}`}
+      className={`${nunito.variable} ${playfair.variable} site-theme`}
       // The js-gate script below adds a class to <html> before hydration.
       suppressHydrationWarning
       // globals.css sets `scroll-behavior: smooth` on <html> for in-page

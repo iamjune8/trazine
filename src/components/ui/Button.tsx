@@ -16,9 +16,9 @@ type Size = "md" | "lg";
 
 export const base =
   "group relative inline-flex items-center justify-center gap-2.5 " +
-  "font-sans text-[0.8125rem] font-medium uppercase tracking-[0.14em] " +
-  "cursor-pointer select-none whitespace-nowrap " +
-  "transition-[background-color,color,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] " +
+  "rounded-xl font-sans text-[0.9375rem] font-bold tracking-[0.01em] " +
+  "cursor-pointer select-none whitespace-nowrap active:scale-[0.98] " +
+  "transition-[background-color,color,border-color,box-shadow,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] " +
   "disabled:cursor-not-allowed disabled:opacity-55";
 
 export const sizes: Record<Size, string> = {
@@ -27,12 +27,13 @@ export const sizes: Record<Size, string> = {
 };
 
 export const variants: Record<Variant, string> = {
-  primary: "bg-brass text-ink hover:bg-ink hover:text-brass-light",
+  primary:
+    "bg-brass text-ink shadow-[0_10px_24px_-14px_rgba(176,128,0,0.85)] hover:bg-brass-light",
   outline:
-    "border border-line-2 text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  ghost: "text-ink hover:text-brass-deep px-0 min-h-[44px]",
+    "border border-line-2 bg-paper text-ink hover:border-navy hover:text-navy",
+  ghost: "text-ink hover:text-navy px-0 min-h-[44px]",
   "on-dark":
-    "border border-brass-light/45 text-paper hover:bg-brass-light hover:text-ink hover:border-brass-light",
+    "border border-paper/45 text-paper hover:bg-paper hover:text-navy hover:border-paper",
 };
 
 type CommonProps = {

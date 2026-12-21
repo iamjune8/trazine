@@ -479,57 +479,56 @@ export default async function DestinationPage({ params }: Params) {
       </Section>
 
       {/* ── When to go ── */}
-      <Section tone="ink">
+      <Section tone="paper-2">
         <Container>
           <SectionHeading
-            onDark
             eyebrow="When to go"
             title="Honest seasons, written for departures out of India"
-            lede="Including the months we would talk you out of."
+            lede="Including the months that are best avoided."
           />
 
           {thisMonthClimate && nextMonthClimate ? (
-            <Stagger as="div" className="mt-16 grid gap-px bg-line-dark sm:grid-cols-2">
+            <Stagger as="div" className="mt-12 grid gap-4 sm:grid-cols-2">
               <StaggerItem
                 as="div"
-                className="flex items-start gap-4 bg-ink p-8 lg:p-9"
+                className="flex items-start gap-4 rounded-2xl border border-line bg-paper p-7 lg:p-8"
               >
-                <Icon name="sun" size={22} className="mt-1 shrink-0 text-brass-light" />
+                <Icon name="sun" size={22} className="mt-1 shrink-0 text-navy" />
                 <div>
-                  <p className="text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-paper/50">
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ink-3">
                     {thisMonthClimate.month} — this month
                   </p>
-                  <p className="font-display mt-2 text-2xl text-paper">
+                  <p className="font-display mt-2 text-2xl text-ink">
                     {thisMonthClimate.tempRange}
                   </p>
-                  <p className="mt-2 text-paper/70">{thisMonthClimate.condition}</p>
+                  <p className="mt-2 text-ink-2">{thisMonthClimate.condition}</p>
                 </div>
               </StaggerItem>
               <StaggerItem
                 as="div"
-                className="flex items-start gap-4 bg-ink p-8 lg:p-9"
+                className="flex items-start gap-4 rounded-2xl border border-line bg-paper p-7 lg:p-8"
               >
-                <Icon name="calendar" size={22} className="mt-1 shrink-0 text-brass-light" />
+                <Icon name="calendar" size={22} className="mt-1 shrink-0 text-navy" />
                 <div>
-                  <p className="text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-paper/50">
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ink-3">
                     {nextMonthClimate.month} — next month
                   </p>
-                  <p className="font-display mt-2 text-2xl text-paper">
+                  <p className="font-display mt-2 text-2xl text-ink">
                     {nextMonthClimate.tempRange}
                   </p>
-                  <p className="mt-2 text-paper/70">{nextMonthClimate.condition}</p>
+                  <p className="mt-2 text-ink-2">{nextMonthClimate.condition}</p>
                 </div>
               </StaggerItem>
             </Stagger>
           ) : null}
 
-          <Stagger as="ul" className="mt-8 grid gap-px bg-line-dark lg:grid-cols-3">
+          <Stagger as="ul" className="mt-4 grid gap-4 lg:grid-cols-3">
             {destination.seasons.map((season) => (
-              <StaggerItem as="li" key={season.window} className="bg-ink p-8 lg:p-9">
-                <h3 className="font-display text-2xl text-brass-light">
+              <StaggerItem as="li" key={season.window} className="rounded-2xl border border-line bg-paper p-7 lg:p-8">
+                <h3 className="font-display text-2xl text-navy">
                   {season.window}
                 </h3>
-                <p className="mt-5 text-paper/70">{season.note}</p>
+                <p className="mt-4 text-ink-2">{season.note}</p>
               </StaggerItem>
             ))}
           </Stagger>

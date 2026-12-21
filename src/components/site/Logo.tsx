@@ -18,7 +18,7 @@ export function Logo({
     <span className={cn("inline-flex flex-col leading-none", className)}>
       <span
         className={cn(
-          "font-display text-xl tracking-[0.02em] sm:text-[1.375rem]",
+          "font-[family-name:var(--font-logo)] text-xl tracking-[0.02em] sm:text-[1.375rem]",
           onDark ? "text-paper" : "text-ink",
         )}
       >
@@ -27,7 +27,7 @@ export function Logo({
       <span
         className={cn(
           "mt-1 text-[0.5625rem] font-medium uppercase tracking-[0.28em]",
-          onDark ? "text-brass-light" : "text-brass-deep",
+          onDark ? "text-brass-light" : "text-navy",
         )}
       >
         Tours &amp; Travels

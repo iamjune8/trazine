@@ -16,7 +16,7 @@ export const dubai: DestinationSeo = {
     "Dubai tour packages from Mumbai: direct flights of about 3 hours 15 minutes, 4 to 7 night trips for families and couples, with visa guidance.",
   h1: "Dubai tour packages from Mumbai",
   answerLead:
-    "Looking for a Dubai tour package from Mumbai? Dubai is a direct flight of about three hours fifteen minutes, so it works for a long weekend or a week. We build Dubai trips to order for families, couples and first-time international travellers, with a named consultant handling flights, hotels, experiences and visa guidance.",
+    "Looking for a Dubai tour package from Mumbai? Dubai is a direct flight of about three hours fifteen minutes, so it works for a long weekend or a week. We build Dubai trips to order for families, couples and first-time international travellers, with our team handling flights, hotels, experiences and visa guidance.",
   plan: {
     eyebrow: "Dubai from Mumbai",
     title: "How a Dubai trip is put together",

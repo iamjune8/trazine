@@ -77,10 +77,10 @@ export async function Footer() {
       }
     >
       <div className="w-full lg:fixed lg:bottom-0 lg:h-(--lg-height)">
-        <div className="bg-ink text-paper lg:sticky lg:top-(--footer-sticky-top) lg:h-full lg:overflow-y-auto">
+        <div className="bg-navy-deep text-paper lg:sticky lg:top-(--footer-sticky-top) lg:h-full lg:overflow-y-auto">
           <Container
             size="wide"
-            className="flex flex-col gap-10 border-t border-line-dark py-14 lg:h-full lg:justify-between lg:py-16"
+            className="flex flex-col gap-10 border-t border-paper/15 py-14 lg:h-full lg:justify-between lg:py-16"
           >
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
               {/* Brand + contact */}
@@ -156,7 +156,7 @@ export async function Footer() {
 
             <div>
               {/* Base line */}
-              <div className="mt-8 flex flex-col gap-6 border-t border-line-dark pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-8 flex flex-col gap-6 border-t border-paper/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
                   <p className="text-sm text-paper/45">
                     © {year} {site.name} — All rights reserved.

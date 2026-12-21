@@ -51,14 +51,13 @@ export function PackageSearch({ destinations, onSearch }: SearchPanelProps) {
 
   return (
     <form onSubmit={submit} aria-label="Search holiday packages">
-      <CellRow className="sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:divide-x lg:divide-line">
+      <CellRow className="sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] xl:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))_auto]">
         <SelectCell
           label="Where to"
           value={destination}
           options={[...destinations, UNDECIDED]}
           onChange={setDestination}
           hint="Europe, Asia, the Gulf and Africa"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <SelectCell
           label="Leaving from"
@@ -66,7 +65,6 @@ export function PackageSearch({ destinations, onSearch }: SearchPanelProps) {
           options={fromOptions}
           onChange={setFrom}
           hint="Flights from your city"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <SelectCell
           label="Travel month"
@@ -84,23 +82,22 @@ export function PackageSearch({ destinations, onSearch }: SearchPanelProps) {
           hint="We tailor the hotels to it"
           className="sm:col-span-2 lg:col-span-1"
         />
+        <SearchButton className="sm:col-span-2 lg:col-span-5 xl:col-span-1 xl:w-40">Get quote</SearchButton>
       </CellRow>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-2">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-ink-2">
         <span className="inline-flex items-center gap-2">
-          <Icon name="check" size={16} className="text-brass" />
+          <Icon name="check" size={16} className="text-navy" />
           Itemised quote within one working day
         </span>
         <Link
           href="/packages"
-          className="link-underline inline-flex min-h-[40px] items-center gap-1.5 font-medium text-brass-deep"
+          className="link-underline inline-flex min-h-[40px] items-center gap-1.5 font-bold text-navy"
         >
           Or browse ready packages
           <Icon name="arrow-right" size={15} />
         </Link>
       </div>
-
-      <SearchButton>Get package quote</SearchButton>
     </form>
   );
 }

@@ -128,7 +128,7 @@ export default async function PackagePage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(productJsonLd) }}
       />
-      <Section className="pb-16 pt-32 sm:pb-20 sm:pt-40">
+      <Section className="pb-16 pt-10 sm:pb-20 sm:pt-14">
         <Container>
           <nav aria-label="Breadcrumb" className="text-sm text-ink-3">
             <Link href="/" className="transition-colors duration-200 hover:text-ink">

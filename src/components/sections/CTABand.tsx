@@ -13,8 +13,9 @@ import { getSiteSettings } from "@/lib/content/siteSettings";
  * Closing call to action. Repeated at the foot of every page — the reader who
  * has scrolled this far should never have to hunt for the way to start.
  *
- * The photograph sits behind a heavy scrim so the white type holds well past
- * the 4.5:1 minimum regardless of what is in frame.
+ * A rounded navy banner on the white page. The photograph sits behind a
+ * heavy navy scrim so the white type holds well past the 4.5:1 minimum
+ * regardless of what is in frame.
  */
 /** Descriptions for the photographs the band is used with across the site. */
 const BAND_ALT: Readonly<Record<string, string>> = {
@@ -46,7 +47,8 @@ export async function CTABand({
   const settings = await getSiteSettings();
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink">
+    <section className="bg-paper px-3 py-10 sm:px-5 sm:py-14 lg:px-8">
+      <div className="relative isolate mx-auto max-w-[84rem] overflow-hidden rounded-3xl bg-navy">
       <Image
         src={photo(image, 2000)}
         alt={imageAlt ?? BAND_ALT[image] ?? "A travel photograph"}
@@ -55,25 +57,24 @@ export async function CTABand({
         quality={70}
         placeholder="blur"
         blurDataURL={photoBlur(image)}
-        className="object-cover opacity-45"
+        className="object-cover opacity-50"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/45"
+        className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy/90 to-navy/40"
         aria-hidden="true"
       />
 
-      <Container className="relative py-24 sm:py-28 lg:py-36">
+      <Container className="relative py-14 sm:py-16 lg:py-20">
         <Reveal className="max-w-2xl">
           <p className="eyebrow eyebrow-on-dark">{eyebrow}</p>
-          <h2 className="font-display mt-6 text-[length:var(--step-h1)] text-paper">
+          <h2 className="font-display mt-4 text-[length:var(--step-h2)] text-paper">
             {title}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-paper/75">{body}</p>
+          <p className="mt-4 text-lg leading-relaxed text-paper/80">{body}</p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <EnquireButton
               size="lg"
-              glass
               destination={destination}
               source={source}
               withArrow
@@ -101,7 +102,7 @@ export async function CTABand({
             </TrackedExternalButton>
           </div>
 
-          <p className="mt-8 text-sm text-paper/50">
+          <p className="mt-6 text-sm text-paper/70">
             Or call{" "}
             <TrackedAnchor
               href={settings.phoneHref}
@@ -115,6 +116,7 @@ export async function CTABand({
           </p>
         </Reveal>
       </Container>
+      </div>
     </section>
   );
 }

@@ -55,7 +55,7 @@ export function ParallaxImage({
     <div
       ref={ref}
       className={cn(
-        "relative overflow-hidden bg-paper-3",
+        "relative overflow-hidden rounded-3xl bg-paper-3",
         aspect,
         rounded && "rounded-sm",
         className,

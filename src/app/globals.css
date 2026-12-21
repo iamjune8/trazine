@@ -54,8 +54,8 @@
    * White, black and yellow: a clean white page, neutral (not cream) bands,
    * near-black text and dark sections, and one bright yellow accent. */
   --color-paper: #ffffff; /* page background */
-  --color-paper-2: #f5f6f8; /* alternating section band — cool, neutral grey */
-  --color-paper-3: #eceef1; /* inset cards, image placeholders */
+  --color-paper-2: #f3f5f9; /* alternating section band — cool, faintly blue grey */
+  --color-paper-3: #e9edf4; /* inset cards, image placeholders */
 
   /* ── Ink (text + dark surfaces) ── */
   --color-ink: #111214; /* 18.6:1 on paper — headings, body, dark bands */
@@ -65,13 +65,20 @@
   /* ── Yellow (the single accent; token names kept from the old brass theme
    * so every component picks the new palette up without a rename) ── */
   --color-brass: #f5b800; /* yellow — buttons, rules, icons, highlights (10.7:1 with ink text on it) */
-  --color-brass-deep: #8a6400; /* deep gold — accent TEXT and links on white, 5.4:1 */
+  --color-brass-deep: #1c2f99; /* accent TEXT and links on white — now the navy, 9.6:1 */
   --color-brass-light: #ffd23f; /* bright yellow — accent on dark surfaces, 14:1 on ink */
+
+  /* ── Navy (the action colour: buttons, selected states, the search) ──
+   * White on navy measures 12:1, so any size of label is safe on it. */
+  --color-navy: #142a8c;
+  --color-navy-deep: #0c1a63; /* hover / pressed */
+  --color-navy-soft: #eef2fc; /* selected backgrounds, tinted strips */
+  --color-navy-line: #c8d2f2; /* borders of selected or tinted surfaces */
 
   /* ── Lines ── */
   --color-line: #e5e7eb; /* hairline dividers on paper */
   --color-line-2: #d1d5db; /* stronger borders, inputs */
-  --color-line-dark: #2a2d33; /* hairlines on ink surfaces */
+  --color-line-dark: #34479f; /* hairlines on navy (and ink) surfaces */
 
   /* ── Feedback ── */
   --color-success: #2f6b45;
@@ -92,8 +99,12 @@
   --color-rose: #9c3a63; /* travel tips */
 
   /* ── Type ── */
-  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* The public site loads Nunito and uses it for everything; the admin,
+   * landing-page and ticket layouts don't, so they fall back to their own
+   * Inter and Playfair. */
+  --font-display: var(--font-nunito, var(--font-playfair)), ui-serif, Georgia, serif;
+  --font-sans: var(--font-nunito, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-playfair), ui-serif, Georgia, serif;
 
   /* ── Spacious rhythm (density 3/10) ── */
   --spacing-section: 6rem;
@@ -148,17 +159,29 @@ body {
 
 /* ── Typographic utilities ────────────────────────────────────────────── */
 
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
+/* In the components layer, so a utility such as font-semibold or leading-snug
+   on the same element still wins. */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight, 400);
+    letter-spacing: var(--display-tracking, -0.015em);
+    line-height: var(--display-leading, 1.08);
+  }
+}
+
+/* Set on <html> by the public site's layout: Nunito headings are bold and a
+   touch looser than the old serif. */
+.site-theme {
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --display-leading: 1.14;
 }
 
 /* The small brass label that opens most sections. */
 .eyebrow {
-  font-size: 0.6875rem; /* 11px — decorative label, always paired with a heading */
-  font-weight: 500;
+  font-size: 0.75rem; /* 12px — decorative label, always paired with a heading */
+  font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-brass-deep);
@@ -286,6 +309,45 @@ body {
 .link-underline[data-active="true"]::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* ── Homepage hero backdrop ──────────────────────────────────────────────
+ * A light, faintly tinted band behind the search card: two soft glows (navy
+ * and yellow) over the cool grey, and a dot grid that fades out downwards. */
+.hero-backdrop {
+  background:
+    radial-gradient(60rem 26rem at 88% -8%, rgb(20 42 140 / 0.1), transparent 70%),
+    radial-gradient(40rem 22rem at 0% 0%, rgb(245 184 0 / 0.12), transparent 70%),
+    linear-gradient(to bottom, var(--color-paper-2), var(--color-paper));
+}
+
+.hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(20 42 140 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+/* ── "What's new" ticker ──────────────────────────────────────────────────
+ * The list holds every item twice, so moving it by half its width lands on
+ * an identical frame and the loop has no seam. Pauses on hover and focus. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
 /* ── Entrance animations (CSS, not JS) ────────────────────────────────────

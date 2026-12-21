@@ -428,7 +428,7 @@ export function ChoiceField({
               className={cn(
                 "flex min-h-[44px] cursor-pointer items-center border px-5 text-sm font-medium transition-colors duration-200",
                 checked
-                  ? "border-ink bg-ink text-paper"
+                  ? "border-brass bg-brass text-ink"
                   : "border-line-2 text-ink-2 hover:border-ink",
               )}
             >

@@ -65,7 +65,7 @@ function HeroCopy() {
       <div className="photo-scrim absolute inset-0" aria-hidden="true" />
       <div className="photo-scrim-side absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto w-full max-w-[92rem] px-5 pb-24 pt-32 sm:px-8 sm:pb-28 lg:px-12">
+      <div className="relative mx-auto w-full max-w-[92rem] px-5 pb-24 pt-16 sm:px-8 sm:pb-28 lg:px-12">
         <p className="eyebrow eyebrow-on-dark animate-rise" style={{ animationDelay: "0.1s" }}>
           Mumbai &middot; Chhatrapati Shivaji International
         </p>

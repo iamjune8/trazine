@@ -61,7 +61,7 @@ function Frame({ shot, sizes }: { shot: Shot; sizes: string }) {
   return (
     <Link
       href={`/destinations/${shot.slug}`}
-      className="group relative block aspect-[3/4] overflow-hidden bg-paper-3/10 focus-visible:outline-offset-4 sm:h-full sm:aspect-auto"
+      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-paper-3/10 focus-visible:outline-offset-4 sm:h-full sm:aspect-auto"
     >
       <Image
         src={photo(shot.image, 700)}
@@ -83,10 +83,9 @@ function Frame({ shot, sizes }: { shot: Shot; sizes: string }) {
 
 export function DestinationGallerySection() {
   return (
-    <section className="bg-ink py-20 sm:py-28 lg:py-36">
-      <Container className="mb-14 lg:mb-16">
+    <section className="bg-paper py-14 sm:py-20 lg:py-24">
+      <Container className="mb-10 lg:mb-12">
         <SectionHeading
-          onDark
           align="center"
           eyebrow="The whole map"
           title="Every destination, one long scroll"
@@ -101,7 +100,7 @@ export function DestinationGallerySection() {
           ))}
         </div>
 
-        <div className="contents sm:sticky sm:top-0 sm:col-span-4 sm:grid sm:h-screen sm:grid-rows-4 sm:gap-2">
+        <div className="contents sm:sticky sm:top-[4.5rem] sm:col-span-4 sm:grid sm:h-[calc(100vh-4.5rem)] sm:grid-rows-4 sm:gap-2">
           {middle.map((shot, i) => (
             <Frame key={`m-${i}`} shot={shot} sizes="(max-width: 640px) 100vw, 33vw" />
           ))}

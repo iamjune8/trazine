@@ -40,18 +40,19 @@ export function Section({
   children: ReactNode;
   className?: string;
   id?: string;
+  /** "ink" is the one dark band a page may use; it is the brand navy. */
   tone?: "paper" | "paper-2" | "ink";
 }) {
   const tones = {
     paper: "bg-paper text-ink",
     "paper-2": "bg-paper-2 text-ink",
-    ink: "bg-ink text-paper",
+    ink: "bg-navy text-paper",
   };
 
   return (
     <section
       id={id}
-      className={cn("py-20 sm:py-28 lg:py-36", tones[tone], className)}
+      className={cn("py-14 sm:py-20 lg:py-24", tones[tone], className)}
     >
       {children}
     </section>

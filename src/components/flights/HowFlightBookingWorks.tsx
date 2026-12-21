@@ -21,7 +21,7 @@ const STEPS: readonly { icon: IconName; title: string; text: string }[] = [
 /** The three-step explainer under the results, so "Book" never surprises anyone. */
 export function HowFlightBookingWorks() {
   return (
-    <section aria-label="How booking works" className="rounded-3xl bg-ink p-8 text-paper sm:p-10">
+    <section aria-label="How booking works" className="rounded-3xl bg-navy p-8 text-paper sm:p-10">
       <p className="eyebrow eyebrow-on-dark">How booking works</p>
       <ol className="mt-6 grid gap-8 sm:grid-cols-3">
         {STEPS.map((step, index) => (

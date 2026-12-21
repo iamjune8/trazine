@@ -10,9 +10,9 @@ import type { DestinationSeo } from "./types";
 export const europe: DestinationSeo = {
   title: "Europe Tour Packages from Mumbai",
   description:
-    "Europe tour packages from Mumbai: private itineraries, Schengen visa filing, flights and a named consultant. Itemised proposal within one working day.",
+    "Europe tour packages from Mumbai: private itineraries, Schengen visa filing, flights and hotels. Itemised proposal within one working day.",
   answerLead:
-    "Looking for Europe tour packages from Mumbai? We design private Europe itineraries around two or three countries, with flights from Mumbai, Schengen visa filing, hotels, transfers and one named consultant from the first call to the flight home.",
+    "Looking for Europe tour packages from Mumbai? We design private Europe itineraries around two or three countries, with flights from Mumbai, Schengen visa filing, hotels and transfers, handled by our team from the first enquiry to the flight home.",
   cost: {
     eyebrow: "Europe tour cost from India",
     title: "What a Europe tour costs, and what moves the price",

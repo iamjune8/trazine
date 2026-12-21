@@ -43,7 +43,8 @@ export function MediaHeader({
   titleClassName?: string;
 }) {
   return (
-    <header className="relative flex min-h-[72svh] flex-col justify-end overflow-hidden bg-ink">
+    <header className="bg-paper px-3 pt-3 sm:px-5 sm:pt-5 lg:px-8">
+      <div className="relative mx-auto flex min-h-[58svh] max-w-[92rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink">
       <div className="animate-ken-burns absolute inset-0">
         <Image
           src={photo(image, 2400)}
@@ -63,7 +64,7 @@ export function MediaHeader({
       <div className="photo-scrim absolute inset-0" aria-hidden="true" />
       <div className="photo-scrim-side absolute inset-0" aria-hidden="true" />
 
-      <Container className="relative pb-14 pt-36 sm:pb-16 lg:pb-20">
+      <Container className="relative pb-10 pt-24 sm:pb-12 lg:pb-14">
         {breadcrumb?.length ? (
           <nav
             aria-label="Breadcrumb"
@@ -128,6 +129,7 @@ export function MediaHeader({
           </dl>
         ) : null}
       </Container>
+      </div>
     </header>
   );
 }

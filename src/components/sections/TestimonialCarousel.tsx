@@ -202,7 +202,7 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
             <AnimatePresence mode="wait">
               <m.blockquote
                 key={activeIndex}
-                className="font-display text-[1.6rem] leading-[1.35] tracking-tight text-ink sm:text-[2.1rem]"
+                className="font-display text-[1.4rem] font-bold leading-[1.4] tracking-tight text-ink sm:text-[1.8rem]"
                 initial="hidden"
                 animate="visible"
                 exit="exit"

@@ -4,7 +4,7 @@ import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import { approach } from "@/data/services";
 
 /**
- * How the company works — a three-step promise beside a photograph that
+ * How a booking works — three steps beside a photograph that
  * drifts gently against the scroll. The parallax is small (8%) on purpose:
  * enough to give the column depth, not enough to notice as an effect.
  */
@@ -15,9 +15,9 @@ export function Approach() {
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="How we work"
-              title="Three conversations, and then we take it from you"
-              lede="Most of what makes an international trip stressful happens before departure. That is the part we take on."
+              eyebrow="How booking works"
+              title="From enquiry to departure in three steps"
+              lede="Our team prepares the quote, handles the paperwork and confirms every booking before you travel."
             />
 
             <Reveal delay={0.2} className="mt-12 hidden lg:block">

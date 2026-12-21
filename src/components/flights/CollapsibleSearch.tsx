@@ -30,7 +30,7 @@ export function CollapsibleSearch({
           className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl bg-paper px-5 text-left lg:hidden"
         >
           <span className="min-w-0 truncate text-sm font-medium text-ink">{summary}</span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brass px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brass px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-ink">
             <Icon name={open ? "close" : "search"} size={14} />
             {open ? "Close" : "Modify"}
           </span>
@@ -38,7 +38,7 @@ export function CollapsibleSearch({
       ) : null}
       <div
         className={cn(
-          "rounded-3xl bg-paper px-4 pb-2 pt-5 sm:px-6 lg:block lg:px-8",
+          "rounded-3xl bg-paper p-4 sm:p-6 lg:block lg:p-7",
           collapsed && "mt-3 lg:mt-0",
           open ? "block" : "hidden",
         )}

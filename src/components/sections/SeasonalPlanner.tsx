@@ -30,7 +30,7 @@ function SeasonCard({ card, hidden }: { card: Card; hidden?: boolean }) {
         tabIndex={hidden ? -1 : undefined}
         className="group block"
       >
-        <div className="relative aspect-[4/5] overflow-hidden">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={card.image}

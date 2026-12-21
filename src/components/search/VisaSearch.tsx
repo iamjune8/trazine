@@ -46,14 +46,13 @@ export function VisaSearch({ destinations, onSearch }: SearchPanelProps) {
 
   return (
     <form onSubmit={submit} aria-label="Visa assistance">
-      <CellRow className="sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:divide-x lg:divide-line">
+      <CellRow className="sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))_auto]">
         <SelectCell
           label="Visa for"
           value={country}
           options={countries}
           onChange={setCountry}
           hint="For Indian passport holders"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <SelectCell
           label="Travel month"
@@ -61,27 +60,25 @@ export function VisaSearch({ destinations, onSearch }: SearchPanelProps) {
           options={months}
           onChange={setMonth}
           hint="Apply early for Schengen"
-          className="sm:border-b sm:border-line lg:border-b-0"
         />
         <TravellersCell value={travellers} onChange={setTravellers} hint="Number of applicants" />
         <SelectCell label="Purpose" value={purpose} options={visaPurposes} onChange={setPurpose} hint="Shapes the documents" />
+        <SearchButton className="sm:col-span-2 lg:col-span-1 lg:min-h-[96px] lg:w-36">Get help</SearchButton>
       </CellRow>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-2">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-ink-2">
         <span className="inline-flex items-center gap-2">
-          <Icon name="check" size={16} className="text-brass" />
+          <Icon name="check" size={16} className="text-navy" />
           Documents checked before you apply
         </span>
         <Link
           href="/guides/schengen-visa-from-india-guide"
-          className="link-underline inline-flex min-h-[40px] items-center gap-1.5 font-medium text-brass-deep"
+          className="link-underline inline-flex min-h-[40px] items-center gap-1.5 font-bold text-navy"
         >
           Read the Schengen visa guide
           <Icon name="arrow-right" size={15} />
         </Link>
       </div>
-
-      <SearchButton>Get visa help</SearchButton>
     </form>
   );
 }

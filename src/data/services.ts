@@ -103,11 +103,11 @@ export const services: Service[] = [
     slug: "support",
     title: "Support while you travel",
     summary:
-      "One named consultant, reachable on Indian time and local time, for the whole journey.",
+      "Our team stays reachable on WhatsApp for the whole journey, on Indian time and local time.",
     detail:
-      "You are not passed to a call centre once the invoice clears. The consultant who planned your trip stays with it — reachable on WhatsApp through the journey, holding your confirmations, and able to rearrange things when a train is cancelled or the weather closes a mountain railway for the day.",
+      "Support continues after the trip is paid for. Our team keeps your confirmations, stays reachable on WhatsApp through the journey, and rearranges bookings when a train is cancelled or the weather closes a mountain railway for the day.",
     points: [
-      "One named consultant from first call to return",
+      "Support from the first enquiry to your return",
       "WhatsApp support across both time zones",
       "All confirmations in a single travel wallet",
       "Live rebooking when plans change on the ground",
@@ -117,22 +117,22 @@ export const services: Service[] = [
   },
 ];
 
-/** The three-step promise shown on the homepage. */
+/** The three booking steps shown on the homepage and the services page. */
 export const approach = [
   {
     step: "01",
-    title: "We listen first",
-    body: "A call, not a form response. Your dates, who is travelling, the pace that suits them, and what the trip has to cost in total. No itinerary is drawn until we understand that.",
+    title: "Send your enquiry",
+    body: "Call, WhatsApp or fill in the enquiry form with your destination, travel dates, number of travellers and budget.",
   },
   {
     step: "02",
-    title: "We design and cost it openly",
-    body: "A day-by-day plan with hotels named, inclusions listed and exclusions stated plainly. You see what each part costs and what it would cost to change it.",
+    title: "Receive an itemised quote",
+    body: "Within one working day you receive a day-by-day itinerary with hotels named, inclusions and exclusions listed, and the cost of each part shown.",
   },
   {
     step: "03",
-    title: "We handle the difficult parts",
-    body: "Visas, insurance, ticketing, transfers and the attractions that sell out early — filed, booked and confirmed while you get on with your work.",
+    title: "Confirm, and we book",
+    body: "Once you approve the quote, we book the flights and hotels, file the visa, arrange insurance and transfers, and send every confirmation before you travel.",
   },
 ] as const;
 
@@ -143,5 +143,5 @@ export const stats = [
   // src/components/motion/Counter.tsx). Keep this slot to claims that can be
   // verified; an accreditation goes here only once its number is issued.
   { value: "Mumbai", suffix: "", label: "Kurla West office, visits welcome" },
-  { value: "1", suffix: "", label: "Named consultant per journey" },
+  { value: "4", suffix: "", label: "Services: packages, flights, visas, insurance & forex" },
 ] as const;

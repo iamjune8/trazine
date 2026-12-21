@@ -149,7 +149,7 @@ export function FlightResults({
               onClick={() => setSort(option.id)}
               className={cn(
                 "min-h-[40px] flex-1 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors sm:flex-none",
-                sort === option.id ? "bg-ink text-brass-light" : "text-ink-2 hover:text-ink",
+                sort === option.id ? "bg-brass text-ink" : "text-ink-2 hover:text-ink",
               )}
             >
               {option.label}
@@ -162,7 +162,7 @@ export function FlightResults({
       </div>
 
       {roundTrip && readyLegs.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-ink text-paper">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-deep bg-navy-deep text-paper">
           <div className="mx-auto flex max-w-[84rem] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 sm:px-8">
             <div className="min-w-0 flex-1 text-sm">
               <p className="truncate">
@@ -182,7 +182,7 @@ export function FlightResults({
               type="button"
               disabled={!chosenOut || !chosenIn}
               onClick={() => chosenOut && chosenIn && book([chosenOut, chosenIn])}
-              className="min-h-[48px] cursor-pointer rounded-full bg-brass px-7 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-brass-light disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-[48px] cursor-pointer rounded-xl bg-brass px-7 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-brass-light disabled:cursor-not-allowed disabled:opacity-50"
             >
               Book both
             </button>
