@@ -23,6 +23,7 @@ export const kenya: DestinationSeo = {
   title: "Kenya Tour Packages from Mumbai",
   description:
     "Kenya tour and safari packages from Mumbai and India: 4 to 6 nights in the Maasai Mara across two camps, a sunrise balloon flight. eTA filed for you.",
+  updated: "2026-12-23", // link to the travel-agent questions guide
   h1: "Kenya safari tour packages from Mumbai",
   answerLead:
     "Looking for a Kenya tour package from Mumbai? Nairobi is about five and a half to six and a half hours away, direct or with one Gulf connection. Most of our Kenya trips are four to six nights on safari in the Maasai Mara, split across two camps, and we prepare and file the Kenya eTA before you fly.",
@@ -89,7 +90,12 @@ export const kenya: DestinationSeo = {
     ],
     closing:
       "We do not publish a single Kenya price. Tell us your dates and who is travelling, and the itemised proposal comes back within one working day.",
-    links: [],
+    links: [
+      {
+        href: "/guides/questions-before-paying-travel-agent",
+        label: "Questions to ask before you pay a travel agent",
+      },
+    ],
     cta: "Get a Kenya proposal",
   },
   extraSections: [

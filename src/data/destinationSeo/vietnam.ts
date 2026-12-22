@@ -18,6 +18,7 @@ export const vietnam: DestinationSeo = {
   title: "Vietnam Tour Packages from Mumbai",
   description:
     "Vietnam tour packages from Mumbai and across India: Hanoi, Da Nang and Ho Chi Minh City, as a fixed 7-night package or a trip built around your dates.",
+  updated: "2026-12-22", // FAQs added
   h1: "Vietnam tour packages from Mumbai",
   answerLead:
     "Looking for a Vietnam tour package from Mumbai? We plan Vietnam holidays for travellers from Mumbai and across India, either as a fixed 7-night package through Hanoi, Da Nang and Ho Chi Minh City or as a trip built around your dates, with our team handling flights, hotels, sightseeing and visa guidance.",

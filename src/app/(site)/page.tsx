@@ -16,7 +16,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Europe & Asia Tour Packages from Mumbai | Travel Magazine (Travzine)",
+  title: "Europe & Asia Tour Packages from Mumbai | Travel Magazine",
   description:
     "Travel Magazine Tours & Travels, Mumbai: Europe tour packages and Asia and Gulf holidays, with air tickets, visas and travel insurance from one office.",
   path: "/",

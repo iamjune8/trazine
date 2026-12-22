@@ -15,6 +15,7 @@ export const kazakhstan: DestinationSeo = {
   title: "Kazakhstan Tour Packages from Mumbai",
   description:
     "Kazakhstan tour packages from Mumbai: Almaty, Charyn Canyon, the alpine lakes and Astana, about 4.5 to 5 hours away, with visa-free entry for Indians.",
+  updated: "2026-12-15", // copy first published
   h1: "Kazakhstan tour packages from Mumbai",
   answerLead:
     "Looking for a Kazakhstan tour package from Mumbai? Almaty is about four and a half to five hours away, and Indian passport holders can enter visa-free for short tourist stays. We plan Kazakhstan trips around Almaty and the Tian Shan mountains, Charyn Canyon and the alpine lakes, with Astana added for travellers who want the capital as well.",

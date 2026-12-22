@@ -85,16 +85,28 @@ export default async function PackagePage({ params }: Params) {
     pkg.departures.length === 0 ||
     pkg.departures.some((d) => !d.soldOut && d.seatsLeft > 0);
 
-  const productJsonLd = {
+  // A package is a guided trip, so it is marked up as a schema.org
+  // TouristTrip rather than a Product: Google rejects Product markup that has
+  // no offers, reviews or ratings, and this site shows no package price
+  // unless the admin turns prices on. TouristTrip has no Google rich result of
+  // its own; it only describes the page accurately.
+  // The admin hero field may hold a path, a full URL or a catalogue key, so
+  // it goes through photo() like the hero itself; a key used to come out as
+  // "https://travzine.in" + key with no slash.
+  const heroSrc = pkg.heroImage ? photo(pkg.heroImage) : "";
+  const tripJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "TouristTrip",
     name: pkg.name,
     description: pkg.overview || `${pkg.name}, ${pkg.nightsSummary}, ex-${pkg.departureCity}.`,
-    image: pkg.heroImage
-      ? pkg.heroImage.startsWith("http")
-        ? pkg.heroImage
-        : `${site.url}${pkg.heroImage}`
-      : undefined,
+    url: `${site.url}/packages/${pkg.slug}`,
+    image: heroSrc.startsWith("http")
+      ? heroSrc
+      : heroSrc.startsWith("/")
+        ? `${site.url}${heroSrc}`
+        : undefined,
+    tripOrigin: pkg.departureCity ? { "@type": "Place", name: pkg.departureCity } : undefined,
+    provider: { "@type": "TravelAgency", name: site.name, url: site.url },
     // Structured-data prices have to match what's visible on the page, so
     // the whole offer is dropped while prices are hidden.
     offers: showPackagePrices
@@ -126,7 +138,7 @@ export default async function PackagePage({ params }: Params) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(tripJsonLd) }}
       />
       <Section className="pb-16 pt-10 sm:pb-20 sm:pt-14">
         <Container>

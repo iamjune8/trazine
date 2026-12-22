@@ -158,14 +158,14 @@ export async function Footer() {
               {/* Base line */}
               <div className="mt-8 flex flex-col gap-6 border-t border-paper/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-                  <p className="text-sm text-paper/45">
+                  <p className="text-sm text-paper/65">
                     © {year} {site.name} — All rights reserved.
                   </p>
                   <ul className="flex items-center gap-5">
                     <li>
                       <Link
                         href="/privacy"
-                        className="text-sm text-paper/45 transition-colors duration-200 hover:text-brass-light"
+                        className="text-sm text-paper/65 transition-colors duration-200 hover:text-brass-light"
                       >
                         Privacy Policy
                       </Link>
@@ -173,7 +173,7 @@ export async function Footer() {
                     <li>
                       <Link
                         href="/terms"
-                        className="text-sm text-paper/45 transition-colors duration-200 hover:text-brass-light"
+                        className="text-sm text-paper/65 transition-colors duration-200 hover:text-brass-light"
                       >
                         Terms of Use
                       </Link>

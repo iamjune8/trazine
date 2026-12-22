@@ -14,6 +14,7 @@ export const sriLanka: DestinationSeo = {
   title: "Sri Lanka Tour Packages from Mumbai",
   description:
     "Sri Lanka tour packages from Mumbai: a 3-hour direct flight, 7 to 10 nights of Sigiriya, Ella, a Yala safari, Galle and the beaches. ETA filed for you.",
+  updated: "2026-12-22", // copy first published
   h1: "Sri Lanka tour packages from Mumbai",
   answerLead:
     "Looking for a Sri Lanka tour package from Mumbai? Colombo is a direct flight of about two and a half to three hours. Most of our Sri Lanka trips run seven to ten nights through Sigiriya, the Ella tea country, a Yala safari, Galle Fort and the coast, and we file the ETA for Indian passport holders.",

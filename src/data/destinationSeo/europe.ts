@@ -17,6 +17,7 @@ export const europe: DestinationSeo = {
   title: "Europe Tour Packages from Mumbai",
   description:
     "Europe tour packages from Mumbai: Western, Central and Eastern Europe and Scandinavia, with Schengen visa filing, flights and hotels arranged by our team.",
+  updated: "2026-12-23", // link to the travel-agent questions guide
   answerLead:
     "Looking for Europe tour packages from Mumbai? We design private Europe itineraries around two or three countries, with flights from Mumbai, Schengen visa filing, hotels and transfers, handled by our team from the first enquiry to the flight home.",
   plan: {
@@ -87,6 +88,10 @@ export const europe: DestinationSeo = {
       {
         href: "/guides/how-many-countries-first-europe-trip",
         label: "How many countries a first Europe trip should cover",
+      },
+      {
+        href: "/guides/questions-before-paying-travel-agent",
+        label: "Questions to ask before you pay a travel agent",
       },
     ],
   },

@@ -15,7 +15,9 @@ import { getSiteSettings } from "@/lib/content/siteSettings";
 import { pageCard } from "@/lib/ogCards";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact: Mumbai Travel Agency, Kurla West",
+  // Written in full: the default " | Travel Magazine Tours" suffix made it 65 characters.
+  title: { absolute: "Contact: Mumbai Travel Agency, Kurla West | Travel Magazine" },
+  socialTitle: "Contact: Mumbai Travel Agency, Kurla West",
   description:
     "Visit or contact Travel Magazine Tours & Travels in Kurla West, Mumbai. Call, WhatsApp, email or send an enquiry for Europe, Asia and Gulf holidays.",
   path: "/contact",
@@ -228,6 +230,16 @@ export default async function ContactPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-8 max-w-3xl text-ink-2">
+              Comparing agencies before you book? These are the{" "}
+              <Link
+                href="/guides/questions-before-paying-travel-agent"
+                className="link-underline text-brass-deep"
+              >
+                questions to ask before you pay a travel agent
+              </Link>
+              , and they apply to us too.
+            </p>
           </Reveal>
         </Container>
       </Section>

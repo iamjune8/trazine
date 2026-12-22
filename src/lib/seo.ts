@@ -32,7 +32,9 @@ export function pageMetadata({
   socialTitle,
   canonicalPath,
 }: {
-  title: string;
+  /** A string gets the layout's " | site name" suffix. `{ absolute }` is
+      used as written, for titles that would pass ~60 characters with it. */
+  title: string | { absolute: string };
   description: string;
   path: string;
   /** Local path under /public, or an already-resolved photo() URL. Pass an
@@ -52,7 +54,7 @@ export function pageMetadata({
   canonicalPath?: string;
 }): Metadata {
   const images = image ? [typeof image === "string" ? { url: image } : image] : undefined;
-  const shareTitle = socialTitle ?? title;
+  const shareTitle = socialTitle ?? (typeof title === "string" ? title : title.absolute);
 
   return {
     title,

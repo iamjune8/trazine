@@ -14,6 +14,7 @@ export const nepal: DestinationSeo = {
   title: "Nepal Tour Packages from India",
   description:
     "Nepal tour packages from India: a 3-hour direct flight from Mumbai to Kathmandu, 5 to 8 nights in Kathmandu and Pokhara, a mountain flight or a short trek.",
+  updated: "2026-12-22", // copy first published
   h1: "Nepal tour packages from India",
   answerLead:
     "Looking for a Nepal tour package from India? Kathmandu is a direct flight of about two and a half to three hours from Mumbai, and entry for Indian passport holders is, in practice, visa-free. Most of our Nepal trips run five to eight nights across Kathmandu and Pokhara, with a mountain flight or a short guided trek.",

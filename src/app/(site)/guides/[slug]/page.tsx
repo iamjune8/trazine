@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!guide) return { title: "Guide not found" };
 
   return pageMetadata({
-    title: guide.title,
+    // Guide titles are full search questions; the site suffix pushed every
+    // one past 60 characters. Google shows the site name separately.
+    title: { absolute: guide.title },
     description: guide.description,
     path: `/guides/${guide.slug}`,
     image: photo(guide.image, 1200),

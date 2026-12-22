@@ -13,6 +13,7 @@ export const malaysia: DestinationSeo = {
   title: "Malaysia Tour Packages from India",
   description:
     "Malaysia tour packages from India: a direct flight from Mumbai to Kuala Lumpur, 6 to 9 nights with Penang, Cameron Highlands or Langkawi, or add Singapore.",
+  updated: "2026-12-22", // copy first published
   h1: "Malaysia tour packages from India",
   answerLead:
     "Looking for a Malaysia tour package from India? Kuala Lumpur is a direct flight of about five and a half to six hours from Mumbai. Most of our Malaysia trips run six to nine nights, with Kuala Lumpur as the anchor and Penang, the Cameron Highlands or Langkawi added, and we file the visa for Indian passport holders.",

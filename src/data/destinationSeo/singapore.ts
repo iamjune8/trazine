@@ -17,9 +17,10 @@ import type { DestinationSeo } from "./types";
  * The trip-type and season blocks below answer the follow-up searches.
  */
 export const singapore: DestinationSeo = {
-  title: "Singapore Tour Packages from Mumbai & India",
+  title: "Singapore Tour Packages from India",
   description:
     "Singapore tour and travel packages from Mumbai: a 5.5-hour direct flight, 4 to 6 nights for families and couples, or with Malaysia or Bali. e-Visa filed.",
+  updated: "2026-12-22", // FAQs and sections added
   h1: "Singapore tour packages from Mumbai",
   answerLead:
     "Looking for a Singapore tour package from Mumbai? Singapore is a direct flight of about five and a half hours, compact enough to see properly in four to six nights, or to pair with Malaysia or Bali for ten to twelve. We plan Singapore holidays for families, couples and first-time Asia travellers, and we file the e-Visa.",

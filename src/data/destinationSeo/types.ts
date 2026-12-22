@@ -31,9 +31,21 @@ export type SeoSection = {
  * none on destination pages, and inventing them would mislead.
  */
 export type DestinationSeo = {
-  /** `<title>` without the site suffix, which the layout appends. */
-  readonly title: string;
+  /**
+   * `<title>` without the site suffix, which the layout appends. Use
+   * `{ absolute }` for a full title, written with its own short brand ending,
+   * when the default suffix would push it past ~60 characters.
+   */
+  readonly title: string | { readonly absolute: string };
   readonly description: string;
+  /**
+   * Last significant change to the copy visitors see from this file (new or
+   * rewritten text, FAQs, sections or links), as YYYY-MM-DD from git history.
+   * Title and description edits and two- or three-word wording swaps do not
+   * count. The sitemap dates the page by the later of this and the
+   * destination's database edit date, so update it in the same change.
+   */
+  readonly updated: string;
   /** Visible H1. Optional: omitted, the page keeps the plain place name. */
   readonly h1?: string;
   /** One plain-language paragraph near the top saying what is on offer. */

@@ -14,6 +14,7 @@ export const thailand: DestinationSeo = {
   title: "Thailand Tour Packages from Mumbai",
   description:
     "Thailand tour packages from Mumbai: Bangkok, Phuket and Krabi, direct flights of about 4 hours, a fixed Phuket + Krabi package or a custom trip.",
+  updated: "2026-11-07", // copy first published
   h1: "Thailand tour packages from Mumbai",
   answerLead:
     "Looking for a Thailand tour package from Mumbai? Thailand is a direct flight of about four to four and a half hours. We plan Thailand holidays from Mumbai and across India, from Bangkok city breaks to Phuket and Krabi beach trips, including a fixed Phuket + Krabi package, with our team handling flights, hotels, sightseeing and visa guidance.",

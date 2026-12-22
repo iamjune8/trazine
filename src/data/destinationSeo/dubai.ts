@@ -14,6 +14,7 @@ export const dubai: DestinationSeo = {
   title: "Dubai Tour Packages from Mumbai",
   description:
     "Dubai tour packages from Mumbai: direct flights of about 3 hours 15 minutes, 4 to 7 night trips for families and couples, with visa guidance.",
+  updated: "2026-12-23", // link to the travel-agent questions guide
   h1: "Dubai tour packages from Mumbai",
   answerLead:
     "Looking for a Dubai tour package from Mumbai? Dubai is a direct flight of about three hours fifteen minutes, so it works for a long weekend or a week. We build Dubai trips to order for families, couples and first-time international travellers, with our team handling flights, hotels, experiences and visa guidance.",
@@ -75,7 +76,12 @@ export const dubai: DestinationSeo = {
     ],
     closing:
       "We do not publish a single Dubai price. Tell us your dates and who is travelling, and the itemised proposal comes back within one working day.",
-    links: [],
+    links: [
+      {
+        href: "/guides/questions-before-paying-travel-agent",
+        label: "Questions to ask before you pay a travel agent",
+      },
+    ],
     cta: "Get a Dubai proposal",
   },
   extraFaqs: [

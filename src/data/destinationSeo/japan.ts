@@ -16,6 +16,7 @@ export const japan: DestinationSeo = {
   title: "Japan Tour Packages from India",
   description:
     "Japan tour packages from India: a 7-night group tour through Osaka, Hakone and Tokyo with the bullet train and Indian veg meals, or a private trip.",
+  updated: "2026-12-22", // copy first published
   h1: "Japan tour packages from India",
   answerLead:
     "Looking for a Japan tour package from India? Tokyo is about six to seven hours from Mumbai. Join our 7-night group tour through Osaka, Hakone and Tokyo, with the bullet train, an English-speaking guide and Indian vegetarian meal options, or let our team plan a private trip around your dates.",

@@ -10,9 +10,11 @@ import type { DestinationSeo } from "./types";
  * destination page. No prices are stated.
  */
 export const saudiArabia: DestinationSeo = {
-  title: "Saudi Arabia Tour Packages from Mumbai",
+  // Matches the top search exactly; the default suffix would make it 62 characters.
+  title: { absolute: "Saudi Arabia Tour Packages from Mumbai | Travel Magazine" },
   description:
     "Saudi Arabia tour packages from Mumbai: AlUla and Hegra, Riyadh, Jeddah and the Aseer highlands, 3 to 3.5 hours away, with the e-visa arranged.",
+  updated: "2026-12-15", // copy first published
   h1: "Saudi Arabia tour packages from Mumbai",
   answerLead:
     "Looking for a Saudi Arabia tour package from Mumbai? Riyadh and Jeddah are three to three and a half hours away, and Indian passport holders can apply for a Saudi e-visa. We plan leisure trips built around AlUla and the Nabataean tombs of Hegra, Riyadh and Diriyah, Jeddah's old town and the green Aseer highlands.",

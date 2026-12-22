@@ -2,7 +2,7 @@ import type { Guide } from "./types";
 
 export const schengenVisaFromIndia: Guide = {
   slug: "schengen-visa-from-india-guide",
-  title: "Schengen visa from India: documents, fees and processing time",
+  title: "Schengen visa from India: documents, fees, processing time",
   headline: "The Schengen visa, step by step",
   eyebrow: "Visa guide",
   description:
