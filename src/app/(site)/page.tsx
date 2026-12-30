@@ -12,6 +12,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { PopularTrips } from "@/components/sections/PopularTrips";
 import { DestinationGallerySection } from "@/components/sections/DestinationGallery";
+import { FindUs } from "@/components/sections/FindUs";
 import { CTABand } from "@/components/sections/CTABand";
 import { pageMetadata } from "@/lib/seo";
 
@@ -50,6 +51,7 @@ export default function HomePage() {
       <PopularTrips />
       <FAQSection />
       <DestinationGallerySection />
+      <FindUs />
       <CTABand />
     </>
   );

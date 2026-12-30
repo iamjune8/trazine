@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { TrackedAnchor } from "@/components/analytics/TrackedAnchor";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { OfficeMap } from "@/components/ui/OfficeMap";
 import { whatsappLink } from "@/data/site";
 import { getSiteSettings } from "@/lib/content/siteSettings";
 import { pageCard } from "@/lib/ogCards";
@@ -185,19 +186,7 @@ export default async function ContactPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 aspect-[4/3] w-full overflow-hidden border border-line-2">
-                  <iframe
-                    // Built from the address in Settings, so editing the
-                    // address there re-pins this map automatically — trades
-                    // away the exact verified-listing pin a Place ID would
-                    // give for a field that can never go stale.
-                    src={settings.mapsEmbedUrl}
-                    title="Map showing the Travel Magazine Tours & Travels office location"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full w-full border-0"
-                  />
-                </div>
+                <OfficeMap src={settings.mapsEmbedUrl} className="mt-6 aspect-[4/3]" />
               </Reveal>
             </div>
           </div>
