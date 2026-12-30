@@ -14,7 +14,7 @@ const STEPS: readonly { icon: IconName; title: string; text: string }[] = [
   {
     icon: "headset",
     title: "We confirm, then ticket",
-    text: "A consultant calls to confirm the seats and the fare. Once you pay, your ticket with the airline PNR is emailed to you.",
+    text: "Our team calls to confirm the seats and the fare. Once you pay, your ticket with the airline PNR is emailed to you.",
   },
 ];
 

@@ -41,7 +41,7 @@ export function CoverSearch({ destinations, onSearch }: SearchPanelProps) {
         back ? `Back on: ${formatTravelDate(back)}` : "",
         `Travellers: ${travellersLabel(travellers)}`,
       ].filter(Boolean),
-      successText: "A consultant will call or email you within one working day with the options and the rates.",
+      successText: "Our team will call or email you within one working day with the options and the rates.",
     });
   }
 

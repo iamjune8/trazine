@@ -23,7 +23,7 @@ export default async function NotFound() {
             Back to the homepage
           </ButtonLink>
           <ButtonLink href="/contact" variant="outline">
-            Talk to a consultant
+            Talk to our team
           </ButtonLink>
         </div>
 

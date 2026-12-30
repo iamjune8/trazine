@@ -147,7 +147,7 @@ export function EnquiryModal() {
               Tell us where you&rsquo;d like to go
             </h2>
             <p className="mt-4 max-w-xl text-ink-2">
-              A consultant replies within one working day with a costed, itemised
+              Our team replies within one working day with a costed, itemised
               proposal — or{" "}
               <a
                 href={settings.phoneHref}

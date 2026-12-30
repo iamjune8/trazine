@@ -127,7 +127,7 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
         </span>
         <h3 className="font-display mt-6 text-2xl text-ink">Thank you — that&rsquo;s with us.</h3>
         <p className="mx-auto mt-3 max-w-sm text-ink-2">
-          A consultant will call within one working day. If your dates are tight,
+          Our team will call within one working day. If your dates are tight,
           call {settings.phone} directly.
         </p>
       </div>

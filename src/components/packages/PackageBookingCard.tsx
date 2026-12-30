@@ -224,7 +224,7 @@ export function PackageBookingCard({
       </Button>
 
       <p className="mt-4 text-center text-xs leading-relaxed text-ink-3">
-        No payment here — a consultant confirms this exact date and seat
+        No payment here — our team confirms this exact date and seat
         count before anything is booked.
       </p>
 

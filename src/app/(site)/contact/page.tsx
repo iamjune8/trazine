@@ -98,7 +98,7 @@ export default async function ContactPage() {
         imageAlt="An open coastal road, the sea alongside it"
         eyebrow="Contact · Kurla West, Mumbai"
         title="Tell us where you'd like to go"
-        lede="Send the form below and a consultant at our Kurla West office will come back within one working day with an itemised proposal — or simply call, and we'll start straight away."
+        lede="Send the form below and our team at the Kurla West office will come back within one working day with an itemised proposal — or simply call, and we'll start straight away."
         breadcrumb={[{ label: "Home", href: "/" }]}
         breadcrumbLabel="Contact"
       />
@@ -182,7 +182,7 @@ export default async function ContactPage() {
                   </address>
                   <p className="mt-5 text-sm text-ink-3">
                     Visitors are welcome, though a call ahead means the right
-                    consultant is at their desk when you arrive.
+                    person from our team is at their desk when you arrive.
                   </p>
                 </div>
 

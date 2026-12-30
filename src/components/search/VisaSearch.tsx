@@ -40,7 +40,7 @@ export function VisaSearch({ destinations, onSearch }: SearchPanelProps) {
       source: "home-search-visa",
       details: [`Purpose: ${purpose}`, `Applicants: ${travellersLabel(travellers)}`],
       successText:
-        "A visa consultant will call or email you within one working day with the document list and the next steps.",
+        "Our team will call or email you within one working day with the document list and the next steps.",
     });
   }
 

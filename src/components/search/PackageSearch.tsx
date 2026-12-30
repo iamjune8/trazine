@@ -45,7 +45,7 @@ export function PackageSearch({ destinations, onSearch }: SearchPanelProps) {
         `Travellers: ${travellersLabel(travellers)}`,
       ],
       successText:
-        "A consultant will call or email you within one working day with an itemised package for your dates.",
+        "Our team will call or email you within one working day with an itemised package for your dates.",
     });
   }
 

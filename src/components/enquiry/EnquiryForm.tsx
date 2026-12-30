@@ -195,7 +195,7 @@ export function EnquiryForm({
           Thank you — that&rsquo;s with us.
         </h3>
         <p className="mx-auto mt-4 max-w-md text-ink-2">
-          A consultant will be in touch within one working day, usually sooner. If
+          Our team will be in touch within one working day, usually sooner. If
           your dates are tight,{" "}
           <a
             href={settings.phoneHref}

@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const title = `${destination.name} Tour Packages From India — Get a Free Itinerary`;
   const description = truncateAtWord(
-    `${destination.tagline}. Tell us your dates and group size — a named consultant sends back a costed, itemised ${destination.name} proposal within one working day.`,
+    `${destination.tagline}. Tell us your dates and group size — our team sends back a costed, itemised ${destination.name} proposal within one working day.`,
     155,
   );
 

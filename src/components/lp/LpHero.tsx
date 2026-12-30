@@ -51,7 +51,7 @@ export async function LpHero({
           {tagline}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-paper/80">
-          Tell us your dates and group size — a named consultant sends back a
+          Tell us your dates and group size — our team sends back a
           costed, itemised {destinationName} proposal within one working day.
         </p>
 

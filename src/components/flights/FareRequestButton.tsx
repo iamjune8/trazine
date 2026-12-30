@@ -43,7 +43,7 @@ export function FareRequestButton({
         `Travellers: ${travellersLabel({ adults: search.adults, children: search.children })} · ${search.cabin}`,
       ],
       successText:
-        "A ticketing consultant will call or WhatsApp you with the fares on this route.",
+        "Our team will call or WhatsApp you with the fares on this route.",
     });
   }
 

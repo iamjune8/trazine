@@ -159,7 +159,7 @@ export default async function FlightsPage({ searchParams }: Props) {
                   <p className="mt-2 max-w-2xl text-ink-2">
                     {results[2].length > 0
                       ? "There are seats on nearby dates; pick one above. Or ask us and we'll quote this date from the airlines."
-                      : "We don't hold seats on this route right now. Ask us and a consultant will quote it from the airlines."}
+                      : "We don't hold seats on this route right now. Ask us and our team will quote it from the airlines."}
                   </p>
                   <div className="mt-6">
                     <FareRequestButton search={search} fromLabel={fromLabel} toLabel={toLabel} />
@@ -177,8 +177,8 @@ export default async function FlightsPage({ searchParams }: Props) {
             <div className="rounded-3xl border border-line bg-paper p-8 sm:p-10">
               <h2 className="text-xl font-semibold text-ink">New fares are being loaded</h2>
               <p className="mt-2 max-w-2xl text-ink-2">
-                There are no discounted seats on sale at the moment. Tell us your route and dates and a
-                consultant will quote it from the airlines.
+                There are no discounted seats on sale at the moment. Tell us your route and dates and our
+                team will quote it from the airlines.
               </p>
               <div className="mt-6">
                 <EnquireButton source="flights-empty">Ask for a fare</EnquireButton>

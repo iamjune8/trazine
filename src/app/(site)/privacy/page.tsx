@@ -39,8 +39,8 @@ function buildSections(
         </p>
         <p>
           We are not a bank or a payment processor — this site does not take payments,
-          store card details, or process bookings directly. It is a way to reach a
-          consultant, who then plans and books the trip with you through a separate
+          store card details, or process bookings directly. It is a way to reach
+          our team, who then plan and book the trip with you through a separate
           conversation.
         </p>
       </>
@@ -64,8 +64,8 @@ function buildSections(
         </p>
         <p>
           We don&rsquo;t ask for payment details, passport numbers or other travel
-          documents through this website. Those are collected later, directly with your
-          consultant, once a trip is actually being booked — never through the enquiry
+          documents through this website. Those are collected later, directly with
+          our team, once a trip is actually being booked — never through the enquiry
           form.
         </p>
       </>
@@ -81,7 +81,7 @@ function buildSections(
           <li>Reach you by phone, email or WhatsApp about the trip you asked about</li>
           <li>
             Keep a record of what was discussed, so you don&rsquo;t have to repeat
-            yourself to a different consultant
+            yourself to a different member of our team
           </li>
         </ul>
         <p>

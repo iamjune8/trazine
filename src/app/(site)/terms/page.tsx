@@ -38,7 +38,7 @@ function buildSections(
         </p>
         <p>
           They are <em>not</em> the terms of a travel booking. This website is where a
-          journey starts — you tell us what you&rsquo;re thinking about, and a consultant
+          journey starts — you tell us what you&rsquo;re thinking about, and our team
           takes it from there. Specific booking conditions — payment schedule,
           cancellation and refund terms, what happens if a supplier changes a
           reservation — are agreed separately, in writing, at the time a trip is actually
@@ -77,8 +77,8 @@ function buildSections(
           written to be genuinely useful and are checked when published, but travel
           information changes — visa rules, flight schedules and opening hours especially.
           Treat everything on this site as a considered starting point, not the final
-          word, and always confirm the specifics that matter for your own trip with your
-          consultant before you rely on them.
+          word, and always confirm the specifics that matter for your own trip with
+          our team before you rely on them.
         </p>
         <p>
           Nothing on this site is immigration or legal advice. For anything visa-related,
@@ -126,7 +126,7 @@ function buildSections(
         We provide this website and its content in good faith, but to the extent the law
         allows, we&rsquo;re not liable for loss arising from your use of it — including
         decisions made on the basis of general content here rather than a confirmed
-        proposal from your consultant. This doesn&rsquo;t limit any liability that
+        proposal from our team. This doesn&rsquo;t limit any liability that
         can&rsquo;t lawfully be excluded, or anything covered separately by your actual
         booking conditions once a trip is confirmed.
       </p>

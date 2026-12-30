@@ -294,7 +294,7 @@ function PackageEnquiryPanel({
         <h2 className="font-display mt-6 text-xl text-ink">Enquiry sent — we&rsquo;ve got it.</h2>
         <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ink-2">
           {summary.successText ??
-            "A consultant will call or email you within one working day to confirm this departure and lock your seats."}
+            "Our team will call or email you within one working day to confirm this departure and lock your seats."}
         </p>
         <Button type="button" onClick={onClose} className="mt-7">
           Done

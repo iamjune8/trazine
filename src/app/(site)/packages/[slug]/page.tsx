@@ -572,7 +572,7 @@ export default async function PackagePage({ params }: Params) {
         imageAlt={pkg.heroImage ? `${pkg.name} — a view from the trip` : undefined}
         eyebrow="Ready to go"
         title={`Let's confirm your ${pkg.name} dates.`}
-        body="Pick a departure, tell us who's travelling, and a consultant confirms availability within one working day."
+        body="Pick a departure, tell us who's travelling, and our team confirms availability within one working day."
         destination={destination?.name ?? pkg.name}
         source={`package-cta-${pkg.slug}`}
       />
