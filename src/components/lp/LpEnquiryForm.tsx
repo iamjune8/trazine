@@ -8,13 +8,32 @@ import { Turnstile } from "@/components/ui/Turnstile";
 import { trackEvent, trackConversion } from "@/lib/analytics";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import { useSiteSettings } from "@/components/site/SiteSettingsContext";
-
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-] as const;
+import { hasErrors, validateInquiry, type FieldErrors, type InquiryInput } from "@/lib/inquiryValidation";
+import { TRAVEL_MONTHS, travelDateForMonth } from "@/lib/travelMonth";
 
 type Status = "idle" | "submitting" | "success" | "error";
+
+/** The fields this form asks for; the rest of the enquiry is filled in below. */
+type Contact = Pick<InquiryInput, "name" | "phone" | "email">;
+
+function buildInquiry(contact: Contact, destination: string, month: string, source: string): InquiryInput {
+  return {
+    ...contact,
+    destination,
+    adults: "2",
+    children: "0",
+    accommodation: "Not specified yet",
+    nights: "7",
+    travelDate: travelDateForMonth(month),
+    transfers: "Not specified yet",
+    // The shared endpoint caps this field at 5 characters (built for
+    // "Yes"/"No"), so a longer placeholder here would just get
+    // silently truncated — "No" is also the safe default assumption
+    // for a fresh lead who hasn't gone through the full form.
+    flightBooked: "No",
+    source,
+  };
+}
 
 /**
  * The short form Google Ads landing pages need: name, phone, email, and an
@@ -36,10 +55,17 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [month, setMonth] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const captchaRequired = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+
+  /** Clears a field's message as soon as the visitor starts correcting it. */
+  function clearError(field: keyof Contact) {
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,8 +76,16 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
     if (status === "submitting") return;
     setServerError(null);
 
-    if (name.trim().length < 2 || !phone.trim() || !email.trim()) {
-      setServerError("Please fill in your name, phone and email.");
+    // Same checks as the server, so a mistake is shown on its own field
+    // instead of coming back as a failed send.
+    const inquiry = buildInquiry({ name, phone, email }, destination, month, source);
+    const nextErrors = validateInquiry(inquiry);
+    setErrors(nextErrors);
+    if (hasErrors(nextErrors)) {
+      const form = event.currentTarget;
+      setTimeout(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      }, 0);
       return;
     }
     if (captchaRequired && !turnstileToken) {
@@ -61,43 +95,12 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
 
     setStatus("submitting");
 
-    // A same-year date roughly two months out when no month is picked —
-    // never used to claim the traveller gave a date, only to satisfy the
-    // shared endpoint's "when do you leave" field with something more
-    // honest than a fabricated exact date.
-    const travelDate = (() => {
-      const now = new Date();
-      if (month) {
-        const monthIndex = MONTHS.indexOf(month as (typeof MONTHS)[number]);
-        const year = monthIndex < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear();
-        return new Date(year, monthIndex, 15).toISOString().slice(0, 10);
-      }
-      const fallback = new Date(now);
-      fallback.setDate(fallback.getDate() + 60);
-      return fallback.toISOString().slice(0, 10);
-    })();
-
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          phone,
-          email,
-          destination,
-          adults: "2",
-          children: "0",
-          accommodation: "Not specified yet",
-          nights: "7",
-          travelDate,
-          transfers: "Not specified yet",
-          // The shared endpoint caps this field at 5 characters (built for
-          // "Yes"/"No"), so a longer placeholder here would just get
-          // silently truncated — "No" is also the safe default assumption
-          // for a fresh lead who hasn't gone through the full form.
-          flightBooked: "No",
-          source,
+          ...inquiry,
           company: honeypotRef.current?.value ?? "",
           turnstileToken,
         }),
@@ -112,7 +115,9 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
       setStatus("success");
     } catch {
       setStatus("error");
+      // Turnstile tokens are single use: get a fresh one for the next try.
       setTurnstileToken(null);
+      setTurnstileKey((key) => key + 1);
       setServerError(
         "We couldn't send that just now. Please try again, or call us directly.",
       );
@@ -152,7 +157,11 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
           name="name"
           required
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          error={errors.name}
+          onChange={(e) => {
+            setName(e.target.value);
+            clearError("name");
+          }}
           placeholder="e.g. Ananya Deshmukh"
         />
         <TextField
@@ -161,7 +170,11 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
           type="tel"
           required
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          error={errors.phone}
+          onChange={(e) => {
+            setPhone(e.target.value);
+            clearError("phone");
+          }}
         />
         <TextField
           label="Email"
@@ -169,14 +182,18 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
           type="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          error={errors.email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            clearError("email");
+          }}
         />
         <SelectField
           label="Preferred travel month"
           name="month"
           value={month}
           onChange={(e) => setMonth(e.target.value)}
-          options={MONTHS}
+          options={TRAVEL_MONTHS}
           placeholder="Not sure yet"
         />
       </div>
@@ -188,6 +205,7 @@ export function LpEnquiryForm({ destination, source }: { destination: string; so
       ) : null}
 
       <Turnstile
+        key={turnstileKey}
         onVerify={(token) => setTurnstileToken(token)}
         onExpire={() => setTurnstileToken(null)}
       />

@@ -96,10 +96,15 @@ const nextConfig = {
       // a real production build, not assumed from docs.
       // ad.doubleclick.net: the Ads conversion tag's own collect beacon,
       // same batch as googleads.g.doubleclick.net above.
+      // www.googleadservices.com: where the Ads conversion tag reports an
+      // enquiry. Without it the request is blocked and Google Ads shows the
+      // conversion as misconfigured. pagead2.googlesyndication.com and
+      // www.google.co.in are on Google's list for the same tag:
+      // https://developers.google.com/tag-platform/security/guides/csp
       // www.facebook.com: Meta Pixel's JS-fired tracking beacon (fbevents.js
       // posts events here) — separate from the img-src entry above, which
       // only covers the <noscript> fallback.
-      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://challenges.cloudflare.com https://www.facebook.com https://*.clarity.ms https://c.bing.com",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.in https://challenges.cloudflare.com https://www.facebook.com https://*.clarity.ms https://c.bing.com",
       // Clarity compresses what it records in a Web Worker built from a blob.
       "worker-src 'self' blob:",
       "frame-src https://www.google.com https://challenges.cloudflare.com",

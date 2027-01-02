@@ -91,6 +91,7 @@ export function EnquiryForm({
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const captchaRequired = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
   const allErrors = validateInquiry(values);
@@ -172,7 +173,9 @@ export function EnquiryForm({
       onSuccess?.();
     } catch {
       setStatus("error");
+      // Turnstile tokens are single use: get a fresh one for the next try.
       setTurnstileToken(null);
+      setTurnstileKey((key) => key + 1);
       setServerError(
         "We couldn't send that just now. Please try again, or call us directly — we'd rather hear from you than lose the enquiry.",
       );
@@ -397,6 +400,7 @@ export function EnquiryForm({
       ) : null}
 
       <Turnstile
+        key={turnstileKey}
         onVerify={(token) => setTurnstileToken(token)}
         onExpire={() => setTurnstileToken(null)}
       />

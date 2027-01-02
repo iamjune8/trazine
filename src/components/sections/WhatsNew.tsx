@@ -47,8 +47,10 @@ export function WhatsNew({ routes }: { routes: readonly LiveRoute[] }) {
             <ul className="marquee-track flex w-max py-3">
               {looped.map((item, index) => {
                 const copy = index >= items.length;
+                // Not built from the link: Google reads "/packages-2" in the
+                // page data as an address and reports it as a 404.
                 return (
-                  <li key={`${item.href}-${index}`} aria-hidden={copy || undefined} className={copy ? "motion-reduce:hidden" : undefined}>
+                  <li key={index} aria-hidden={copy || undefined} className={copy ? "motion-reduce:hidden" : undefined}>
                     <Link
                       href={item.href}
                       tabIndex={copy ? -1 : undefined}
